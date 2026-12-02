@@ -3,12 +3,6 @@ import ArrasReviewCarousel from "./arras-review-carousel";
 const thread = "https://www.reddit.com/r/macapps/comments/1x8yz99/os_arras_v25_native_macos_desktop_photo_widgets/";
 const comments = [
   {
-    author: "Stone-D",
-    subreddit: "r/MacOSApps",
-    quote: "I made a super basic widget to show a png of class schedules on my desktop on Rainmeter and this duplicates that functionality effortlessly.",
-    url: "https://www.reddit.com/r/MacOSApps/comments/1u5bmnt/comment/paxutev/",
-  },
-  {
     author: "AceReviewer",
     subreddit: "r/MacOSApps",
     quote: "This is very nice. Thank you for making it free and accessible.",

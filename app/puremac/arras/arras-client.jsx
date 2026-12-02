@@ -5,6 +5,7 @@ import { ArrasDownloadLink } from "./arras-attribution";
 import ArrasStar from "./arras-star";
 import ArrasAnswer from "./arras-answer";
 import ArrasCommunity from "./arras-community";
+import ArrasNextPreview from "./arras-next-preview";
 import { comparisons } from "./vs/comparison-data";
 import { guides } from "./guides/guide-data";
 import { arrasFaqs } from "@/lib/arras-faqs.mjs";
@@ -38,7 +39,14 @@ export default function ArrasClient({ release, downloads, stars, links, posterPr
     <main id="arras-page">
       <ArrasNavigation links={links} />
       <header id="arras-content" tabIndex={-1} className="ar-wrap ar-hero">
-        <div><p className="ar-label">Arras for Mac · {product.publicRelease.version}</p><h1>Photo widgets <br />for Mac. <br /><em>Keep the whole picture.</em></h1></div>
+        <div>
+          <p className="ar-label ar-hero-eyebrow">
+            <span>Arras for Mac · {product.publicRelease.version}</span>
+            <span className="ar-eyebrow-sep" aria-hidden="true">·</span>
+            <a className="ar-next-anchor" href="#coming-next">Preview the widget suite</a>
+          </p>
+          <h1>Photo widgets <br />for Mac. <br /><em>Keep the whole picture.</em></h1>
+        </div>
         <div className="ar-hero-copy">
           <p>Put photos on your Mac desktop at their natural proportions. Arrange editable collages, create slideshows, and float a reference image above your apps.</p>
           <StoreOffer offer={getArrasAppStoreOffer(product, "site-hero")} />
@@ -103,6 +111,7 @@ export default function ArrasClient({ release, downloads, stars, links, posterPr
           </div>
         </div>
       </section>
+      <ArrasNextPreview storeOffer={getArrasAppStoreOffer(product, "site-next")} />
       <ArrasCommunity />
 
       <section className="ar-wrap ar-comparison-links" aria-labelledby="arras-guides-heading">
