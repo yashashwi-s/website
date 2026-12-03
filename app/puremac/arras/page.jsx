@@ -14,7 +14,7 @@ import { ARRAS_SUPPORT_EMAIL } from "@/lib/arras-support.mjs";
 const SITE_URL = arrasCanonicalUrl;
 const ARRAS_URL = SITE_URL;
 const OFFICIAL_DMG_URL = `${arrasProduct.repositoryUrl}/releases/latest/download/Arras.dmg`;
-const CONTENT_UPDATED_AT = "2026-11-13";
+const CONTENT_UPDATED_AT = "2026-12-03";
 const TITLE = "Arras for Mac | Desktop Photo Widgets Without Cropping";
 const DESCRIPTION =
   "Add uncropped photo widgets to your Mac desktop. Make editable collages, run slideshows, and float reference images. Free download or Mac App Store.";
@@ -44,22 +44,6 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-  keywords: [
-    "Arras",
-    "Arras Widgets",
-    "Mac desktop photo widget without cropping",
-    "single photo widget for Mac",
-    "true aspect ratio desktop photos",
-    "Polaroid and Gallery photo frames",
-    "transparent PNG desktop widget",
-    "animated GIF and APNG widgets",
-    "floating screenshot and PDF reference overlay",
-    "multi-photo Space slideshow",
-    "editable desktop photo collages",
-    "linked Photos albums and folders",
-    "muted video desktop widgets",
-    "saved desktop setups",
-  ],
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,

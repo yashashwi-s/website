@@ -1,8 +1,10 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { arrasCanonicalUrl, arrasProduct } from "@/data/arras-product";
+import { getArrasAppStoreOffer } from "@/lib/arras-installation.mjs";
 import { getArrasLinks } from "../../arras-links";
 import SupportPage, { supportMetadata } from "../../support-page";
-import { comparisonDate, comparisons } from "../comparison-data";
+import { comparisonDate, comparisonPublishedDate, comparisons } from "../comparison-data";
 
 export const revalidate = 3600;
 
@@ -14,7 +16,8 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   if (!Object.hasOwn(comparisons, slug)) notFound();
   const { title, description, image } = comparisons[slug];
-  return supportMetadata(`vs/${slug}`, `${title} | Arras`, description, {
+  const pageTitle = `${title} (2026)`.length <= 60 ? `${title} (2026)` : title;
+  return supportMetadata(`vs/${slug}`, pageTitle, description, {
     ogImage: `/puremac/arras/features/${image}.webp`,
   });
 }
@@ -24,17 +27,42 @@ export default async function ComparisonPage({ params }) {
   if (!Object.hasOwn(comparisons, slug)) notFound();
   const comparison = comparisons[slug];
   const links = await getArrasLinks();
+  const storeOffer = getArrasAppStoreOffer(arrasProduct, "site-vs");
+  const url = `${arrasCanonicalUrl}/vs/${slug}`;
   const displayDate = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(comparisonDate));
+  const article = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    url,
+    mainEntityOfPage: { "@id": `${url}#page` },
+    headline: comparison.title,
+    description: comparison.description,
+    datePublished: comparisonPublishedDate,
+    dateModified: comparisonDate,
+    author: {
+      "@type": "Person",
+      "@id": "https://yashashwi.me/#person",
+      name: arrasProduct.publisher.name,
+      url: arrasProduct.publisher.url,
+      sameAs: ["https://github.com/yashashwi-s"],
+    },
+    publisher: { "@id": "https://yashashwi.me/#person" },
+    image: `${arrasCanonicalUrl}/puremac/arras/features/${comparison.image}.webp`,
+    isAccessibleForFree: true,
+  };
   const sectionLinks = [
     ["at-a-glance", "At a glance"],
     ...comparison.sections.map(([heading], index) => [`workflow-${index + 1}`, heading]),
+    ["how-we-compared", "How we compared"],
     ["sources", "Sources"],
   ];
 
   return (
     <SupportPage links={links} active={`vs/${slug}`} label="Comparison" title={comparison.title}
       intro={comparison.description} sections={sectionLinks}>
-      <p className="ar-fine">By Yashashwi Singhania, maker of Arras. Sources checked <time dateTime={comparisonDate}>{displayDate}</time>.</p>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article).replace(/</g, "\\u003c") }} />
+      <p className="ar-fine">By <a href={arrasProduct.publisher.url}>{arrasProduct.publisher.name}</a>, maker of Arras. Sources checked <time dateTime={comparisonDate}>{displayDate}</time>.</p>
       <section id="at-a-glance">
         <h2>At a glance</h2>
         <div className="ar-table-wrap">
@@ -66,8 +94,32 @@ export default async function ComparisonPage({ params }) {
       {comparison.sections.map(([heading, copy], index) => (
         <section id={`workflow-${index + 1}`} key={heading}><h2>{heading}</h2><p>{copy}</p></section>
       ))}
-      <p><a href={`${links.home}${comparison.guide[0]}`}>{comparison.guide[1]} →</a></p>
-      <p><a className="ar-button" href={`${links.home}#install`}>Get Arras for Mac <span aria-hidden="true">↗</span></a></p>
+      <section id="how-we-compared">
+        <h2>How we compared</h2>
+        <p>
+          We evaluated Arras and {comparison.name} across five practical macOS criteria: aspect-ratio handling and cropping behavior, editable multi-photo collages, floating depth layers above active apps, macOS version and Apple Silicon or Intel support, and pricing or open-source licensing.
+        </p>
+        <p>
+          Arras behavior is verified directly against Arras {arrasProduct.publicRelease.version} and our published feature documentation. Facts for {comparison.name} come from direct testing where available and the official vendor documentation or App Store listings linked in <a href="#sources">Sources</a>, checked on <time dateTime={comparisonDate}>{displayDate}</time>.
+        </p>
+        <p className="ar-fine">
+          Maker disclosure: Written by <a href={arrasProduct.publisher.url}>{arrasProduct.publisher.name}</a>, creator of Arras. Where {comparison.name} fits a workflow better, we state that directly.
+        </p>
+      </section>
+      <div className="ar-download-actions">
+        <a className="ar-button" href={`${links.home}#install`}>Download Arras free <span aria-hidden="true">↗</span></a>
+        {storeOffer && (
+          <a className="ar-button ar-button-secondary" href={storeOffer.url}
+            aria-label={`Get Arras Widgets on the Mac App Store, ${storeOffer.price}`}>
+            Mac App Store · {storeOffer.price} <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
+      <p>
+        <a href={`${links.home}${comparison.guide[0]}`}>{comparison.guide[1]} →</a>
+        {" · "}
+        <a href={`${links.guides}/best-mac-desktop-photo-widget-apps`}>See all Mac photo widget apps compared →</a>
+      </p>
       <section id="sources">
         <h2>Sources</h2>
         {comparison.sources.map(([label, url]) => <p key={url}><a href={url} referrerPolicy={url.startsWith("https://github.com/yashashwi-s/Arras") ? "origin" : undefined}>{label} ↗</a></p>)}

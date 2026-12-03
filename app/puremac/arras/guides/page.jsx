@@ -9,7 +9,7 @@ import "../arras.css";
 export const revalidate = 3600;
 
 const title = "Mac Desktop Photo Widget & Collage Guides | Arras";
-const description = "Step-by-step Mac guides for uncropped photo widgets, editable desktop collages, folder slideshows, animated GIFs, floating references, and monochrome widget fixes.";
+const description = "Step-by-step Mac & MacBook guides for uncropped photo widgets, editable collages, folder slideshows, animated GIFs, floating references, and widget fixes.";
 export const metadata = supportMetadata("guides", title, description);
 
 export default async function GuidesPage() {

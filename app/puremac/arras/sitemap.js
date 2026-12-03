@@ -10,7 +10,7 @@ const GUIDES_UPDATED = Object.values(guides).reduce(
   (latest, { updated }) => updated && updated > latest ? updated : latest,
   comparisonDate,
 );
-const SUPPORT_UPDATED = { faq: "2026-10-24", security: "2026-10-24", support: "2026-10-24" };
+const SUPPORT_UPDATED = { faq: "2026-12-03", security: "2026-12-03", support: "2026-10-24" };
 
 export default async function sitemap() {
   const release = await latestRelease("Arras");
@@ -26,7 +26,7 @@ export default async function sitemap() {
       priority: 1,
       images: ["launch-2.5.0-poster.jpg", "features/collages.webp", "features/slideshow-layers.webp", "features/appearance.webp"].map(path => `${SITE_URL}/puremac/arras/${path}`),
     },
-    { url: `${SITE_URL}/mac-desktop-customization`, lastModified: "2026-10-24", changeFrequency: "monthly", priority: 0.7, images: ["collages", "appearance", "slideshow-layers"].map(name => `${SITE_URL}/puremac/arras/features/${name}.webp`) },
+    { url: `${SITE_URL}/mac-desktop-customization`, lastModified: "2026-12-03", changeFrequency: "monthly", priority: 0.7, images: ["collages", "appearance", "slideshow-layers"].map(name => `${SITE_URL}/puremac/arras/features/${name}.webp`) },
     { url: `${SITE_URL}/guides`, lastModified: GUIDES_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     ...Object.entries(guides).map(([slug, guide]) => ({
       url: `${SITE_URL}/guides/${slug}`,

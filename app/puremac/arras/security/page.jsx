@@ -10,7 +10,7 @@ import { ARRAS_SUPPORT_EMAIL } from "@/lib/arras-support.mjs";
 
 const supportEmail = ARRAS_SUPPORT_EMAIL;
 
-export const metadata = supportMetadata("security", "Arras — Security & Privacy", "Arras keeps photos local. Read about permissions, the direct-download edition’s limited statistics, and the sandboxed Store edition’s storage and updates.");
+export const metadata = supportMetadata("security", "Arras Security, Privacy & macOS Notarization | Open Source", "Verify Arras on Mac: Apple-notarized MIT open-source build, local-only photo storage, checksum verification, and the sandboxed Mac App Store edition.");
 
 export default async function SecurityPage() {
   const [links, product] = await Promise.all([getArrasLinks(), getArrasProduct()]);

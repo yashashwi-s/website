@@ -367,7 +367,7 @@ export default function ArrasNextPreview({ storeOffer }) {
         <div ref={artRef} className="ar-next-art">
           <div className="ar-next-piece ar-next-piece-kyoto">
             <Image
-              src="/puremac/arras/next/clean/kyoto-light.png"
+              src="/puremac/arras/next/clean/kyoto-light.webp"
               width={688}
               height={322}
               sizes="(max-width: 480px) 55vw, (max-width: 959px) 52vw, 354px"
@@ -380,7 +380,7 @@ export default function ArrasNextPreview({ storeOffer }) {
           {!isCompact && (
             <div className="ar-next-piece ar-next-piece-field">
               <Image
-                src="/puremac/arras/next/clean/field-dark.png"
+                src="/puremac/arras/next/clean/field-dark.webp"
                 width={712}
                 height={334}
                 sizes="(max-width: 959px) 54vw, 368px"
@@ -405,7 +405,7 @@ export default function ArrasNextPreview({ storeOffer }) {
           >
             <div className="ar-next-clock-art">
               <Image
-                src="/puremac/arras/next/clean/helvetia-light.png"
+                src="/puremac/arras/next/clean/helvetia-light.webp"
                 width={456}
                 height={454}
                 sizes="(max-width: 480px) 46vw, (max-width: 959px) 34vw, 232px"

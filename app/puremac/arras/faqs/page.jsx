@@ -9,7 +9,7 @@ import ArrasAnswer from "../arras-answer";
 import ArrasContact from "../arras-contact";
 import { getArrasStoreFaqs } from "@/lib/arras-support.mjs";
 
-export const metadata = supportMetadata("faq", "Arras Widgets FAQ — Photo Widgets, Setup & Support", "Answers and developer support for Arras Widgets and the free Mac download. Set up photo widgets, collages and slideshows, or move your existing library.");
+export const metadata = supportMetadata("faq", "Arras Widgets FAQ — Photo Widgets, Setup & Support", "Answers for Arras Widgets and the free open-source Mac download: add, edit, resize, and frame uncropped photo widgets, collages, and slideshows.");
 
 export default async function FaqPage() {
   const [links, product] = await Promise.all([getArrasLinks(), getArrasProduct()]);
@@ -32,7 +32,7 @@ export default async function FaqPage() {
             <li><strong>Find its place.</strong> Drag the picture to move it. Drag a corner to resize it while keeping its proportions.</li>
             <li><strong>Make it yours.</strong> Open a photo’s Appearance controls to choose a look or adjust its mat, border, shape, shadow or tilt. Copy Appearance reuses that look on another photo. Setups keeps an arrangement before you experiment.</li>
           </ol>
-          <p><a href={`${links.guides}/photo-on-mac-desktop-without-cropping`}>Pin a photo to your desktop</a> · <a href={`${links.guides}/reference-images-on-mac-desktop`}>Keep a photo above other windows</a></p>
+          <p><a href={`${links.guides}/photo-on-mac-desktop-without-cropping`}>Pin a photo to your desktop</a> · <a href={`${links.guides}/how-to-add-photo-widgets-on-macbook`}>Add photo widgets on MacBook</a> · <a href={`${links.guides}/reference-images-on-mac-desktop`}>Keep a photo above other windows</a> · <a href={`${links.guides}/best-mac-desktop-photo-widget-apps`}>Compare Mac photo widget apps</a></p>
           <h3>How is Arras different from the macOS Photos widget?</h3>
           <p>Apple’s Photos widget belongs to the macOS widget gallery. Arras places independent photo windows on the desktop: choose a single file, preserve its aspect ratio, arrange an editable collage, or keep a reference floating above your work.</p>
           <p className="ar-fine"><a href="https://support.apple.com/guide/mac-help/add-and-customize-widgets-mchl52be5da5/mac" referrerPolicy="origin">Apple’s widget guide ↗</a> · <a href={featureUrl} referrerPolicy="origin">Arras feature documentation ↗</a></p>

@@ -6,8 +6,8 @@ import SupportPage, { supportMetadata } from "../support-page";
 
 const SLUG = "mac-desktop-customization";
 const TITLE = "Mac Desktop Customization with Photos & Widgets | Arras";
-const DESCRIPTION = "Build an aesthetic Mac desktop with wallpaper, photo widgets, editable collages and slideshows. A visual setup guide with real Arras screenshots.";
-const REVIEWED = "2026-10-24";
+const DESCRIPTION = "Customize your Mac or MacBook desktop with uncropped photo widgets, editable collages, and slideshows. Visual setup guide using free open-source Arras.";
+const REVIEWED = "2026-12-03";
 const APPLE_WIDGETS = "https://support.apple.com/guide/mac-help/add-and-customize-widgets-mchl52be5da5/mac";
 const APPLE_WALLPAPER = "https://support.apple.com/guide/mac-help/choose-your-desktop-picture-mchlp3013/mac";
 
@@ -49,7 +49,7 @@ export default async function DesktopCustomizationPage() {
       title={<>Customize your Mac desktop <br /><em>with photos and widgets.</em></>}
       intro="Build an aesthetic Mac setup around a wallpaper, useful widgets and photos that belong together. This guide shows real desktop arrangements made with Arras."
       sections={[["choose-widgets", "Choose your widgets"], ["wallpaper", "Start with a palette"], ["collage", "Arrange the photos"], ["appearance", "Make the styles match"], ["layers", "Pin a photo"], ["save-setup", "Save your setup"], ["get-started", "Get started"]]}>
-      <p className="ar-fine">By <a href={arrasProduct.publisher.url}>{arrasProduct.publisher.name}</a>, maker of Arras · Reviewed <time dateTime={REVIEWED}>24 October 2026</time> · Arras {arrasProduct.publicRelease.version}</p>
+      <p className="ar-fine">By <a href={arrasProduct.publisher.url}>{arrasProduct.publisher.name}</a>, maker of Arras · Reviewed <time dateTime={REVIEWED}>3 December 2026</time> · Arras {arrasProduct.publicRelease.version}</p>
       <DesktopExample name="collages" alt="Three framed photos in a paper collage beside a transparent photo group, with captions on a real Mac desktop.">A shared background makes a small collection feel intentional. Paper and transparent groups create different kinds of separation.</DesktopExample>
       <section id="choose-widgets">
         <h2>Which widget apps should you use?</h2>
@@ -62,7 +62,7 @@ export default async function DesktopCustomizationPage() {
           </tbody></table>
         </div>
         <p>To add a macOS widget, Control-click the desktop, choose Edit Widgets, then click or drag a widget from the gallery. <a href={APPLE_WIDGETS}>Apple explains the available widget controls.</a></p>
-        <p>Arras uses its own desktop photo windows. Add your photos through Arras in the menu bar; they do not appear as an Arras item in Apple's widget gallery.</p>
+        <p>Arras uses its own desktop photo windows. Add your photos through Arras in the menu bar; they do not appear as an Arras item in Apple's widget gallery. For a side-by-side look at native and third-party choices, read our <a href={`${links.guides}/best-mac-desktop-photo-widget-apps`}>comparison of the best Mac desktop photo widget apps</a>, or follow the step-by-step <a href={`${links.guides}/how-to-add-photo-widgets-on-macbook`}>MacBook photo widget guide</a>.</p>
       </section>
       <section id="wallpaper">
         <h2>Start with a wallpaper and a small palette.</h2>

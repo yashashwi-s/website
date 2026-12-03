@@ -106,6 +106,8 @@ html:has(#arras-page) { scroll-behavior: auto; }
 
 /* Download and repository actions share one calm, wrapping row. */
 .ar-download-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.ar-document-body>.ar-download-actions{margin:24px 0 20px}
+.ar-document-body>.ar-download-actions a{text-decoration:none}
 .ar-store-offer{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin:20px 0}
 .ar-store-offer>a{display:block;padding:10px 10px 10px 0}
 .ar-store-offer img{display:block;width:auto;height:52px}

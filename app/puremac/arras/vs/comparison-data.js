@@ -4,7 +4,8 @@ const referenceGuide = "guides/reference-images-on-mac-desktop";
 const gifGuide = "guides/animated-gif-and-video-on-mac-desktop";
 const arrasSource = ["Arras feature documentation", "https://github.com/yashashwi-s/Arras/blob/main/FEATURES.md"];
 
-export const comparisonDate = "2026-11-25";
+export const comparisonPublishedDate = "2026-11-25";
+export const comparisonDate = "2026-12-03";
 
 export const comparisons = {
   "apple-photos-widget": {
@@ -130,7 +131,7 @@ export const comparisons = {
   },
   "photostickies": {
     name: "PhotoStickies",
-    title: "Arras vs PhotoStickies for Mac",
+    title: "Arras vs PhotoStickies for Mac desktop",
     description: "Compare Arras and PhotoStickies on macOS: modern editable collages, Finder folder slideshows, GIF/video widgets, and saved setups vs. classic image stickies.",
     image: "appearance",
     imageAlt: "Modern styled Arras photo widgets with custom shapes and frames on a Mac desktop",
@@ -150,7 +151,7 @@ export const comparisons = {
   },
   "color-widgets": {
     name: "Color Widgets",
-    title: "Arras vs Color Widgets for Mac",
+    title: "Arras vs Color Widgets for Mac desktop",
     description: "Compare Arras and Color Widgets on Mac: private, uncropped native photo widgets with zero subscription vs. themed cross-device widget packs.",
     image: "collages",
     imageAlt: "Uncropped Arras desktop photo collages with glass and paper styling on macOS",
@@ -169,7 +170,7 @@ export const comparisons = {
   },
   "screenfloat": {
     name: "ScreenFloat 2",
-    title: "Arras vs ScreenFloat 2 for floating references on Mac",
+    title: "Arras vs ScreenFloat 2 for Mac floating references",
     description: "Compare Arras and ScreenFloat 2 on macOS: persistent desktop photo widgets, collages, and pinned snips vs. a dedicated screenshot floating library.",
     image: "slideshow-layers",
     imageAlt: "A floating Arras reference image alongside a desktop slideshow on macOS",
