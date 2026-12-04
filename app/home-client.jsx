@@ -31,6 +31,7 @@ import { getArrasAppStoreOffer } from "@/lib/arras-installation.mjs";
 import "./portfolio.css";
 
 const EASE = [0.23, 1, 0.32, 1];
+const ARRAS_DOWNLOAD_MILESTONE = "3,000";
 const appStoreOffer = getArrasAppStoreOffer(arrasProduct);
 const NAV_ITEMS = [
   { id: "work", label: "The work", number: "01" },
@@ -261,8 +262,8 @@ function Hero({ personal, paused }) {
             </div>
             <div className="ys-hero-downloads">
               <Download size={14} />
-              <strong>1,000+</strong>
-              <span>downloads. And just getting started.</span>
+              <strong>{ARRAS_DOWNLOAD_MILESTONE}+</strong>
+              <span>downloads</span>
             </div>
           </div>
         </div>
@@ -609,7 +610,7 @@ function ProofSection({ paused, achievements }) {
   );
 }
 
-function ArrasShowcase({ project, paused, stars }) {
+function ArrasShowcase({ project, paused }) {
   const visual = useRef(null);
   const { scrollYProgress } = useScroll({
     target: visual,
@@ -670,15 +671,15 @@ function ArrasShowcase({ project, paused, stars }) {
             collages, and slideshows. Built with obsessive attention to how a
             Mac app should feel.
           </p>
-          {appStoreOffer && <p className="ys-arras-support">Buying Arras Widgets supports my independent work. One purchase, updates through Apple, and no Arras usage statistics. The free, open-source download stays available on the Arras website.</p>}
+          <p className="ys-arras-support">
+            <strong>30+ paid supporters.</strong>
+            {appStoreOffer && " Buying Arras Widgets supports my independent work. One purchase, updates through Apple, and no Arras usage statistics. The free, open-source download stays available on the Arras website."}
+          </p>
           <div className="ys-arras-milestone">
             <strong>
-              1k<span>+</span>
+              {ARRAS_DOWNLOAD_MILESTONE}<span>+</span>
             </strong>
-            <span>
-              downloads
-              <br />& counting.
-            </span>
+            <span>downloads</span>
           </div>
         </div>
         <div>
@@ -713,17 +714,10 @@ function ArrasShowcase({ project, paused, stars }) {
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={Number.isSafeInteger(stars) && stars > 0 ? `${stars} stars. Star Arras on GitHub` : "Source: Star Arras on GitHub"}
+              aria-label="50+ GitHub stars. Star Arras on GitHub"
             >
-              <CodeXml size={17} />
-              {Number.isSafeInteger(stars) && stars > 0 ? (
-                <>
-                  <Star size={13} />
-                  <span>{stars}</span>
-                </>
-              ) : (
-                "Source"
-              )}
+              <Star size={13} aria-hidden="true" />
+              <span>50+ GitHub stars</span>
             </a>
           </div>
         </div>
@@ -778,7 +772,7 @@ function PacmanBoard({ paused }) {
   );
 }
 
-function WorkSection({ projects, stars, paused }) {
+function WorkSection({ projects, paused }) {
   const arras = projects.find((project) => project.title === "Arras");
   const fadeo = projects.find((project) => project.title === "Fadeo");
   const pacman = projects.find((project) => project.title === "FFA-Pacman");
@@ -805,7 +799,7 @@ function WorkSection({ projects, stars, paused }) {
           <br />A few other rabbit holes follow.
         </p>
       </div>
-      {arras && <ArrasShowcase project={arras} stars={stars} paused={paused} />}
+      {arras && <ArrasShowcase project={arras} paused={paused} />}
       <div className="ys-work-pair">
         {fadeo && (
           <Reveal className="ys-work-card" paused={paused}>
@@ -1174,7 +1168,6 @@ export default function HomeClient({
   experience,
   achievements,
   skills,
-  arrasStars,
   fontClass,
 }) {
   const prefersReduced = useReducedMotion();
@@ -1341,7 +1334,7 @@ export default function HomeClient({
         <main id="main-content">
           <Hero personal={personal} paused={paused} />
           <DisciplineStrip paused={paused} />
-          <WorkSection projects={projects} stars={arrasStars} paused={paused} />
+          <WorkSection projects={projects} paused={paused} />
           <ProofSection paused={paused} achievements={achievements} />
           <AboutSection
             personal={personal}

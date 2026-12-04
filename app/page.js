@@ -5,7 +5,6 @@ import { projects } from "@/data/projects";
 import { experience } from "@/data/experience";
 import { achievements } from "@/data/achievements";
 import { skills } from "@/data/skills";
-import { repositoryStars } from "@/lib/github-release";
 
 // These faces belong to the personal portfolio; product sites keep their own.
 const studio = Manrope({
@@ -55,13 +54,11 @@ export const metadata = {
   },
 };
 
-export default async function Home() {
+export default function Home() {
   // Featured order drives the work list; everything else falls into "Also built".
   const ordered = [...projects].sort(
     (a, b) => (a.order ?? 999) - (b.order ?? 999),
   );
-  const arrasStars = await repositoryStars("Arras");
-
   const profile = {
     "@context": "https://schema.org",
     "@graph": [
@@ -78,7 +75,6 @@ export default async function Home() {
       experience={experience}
       achievements={achievements}
       skills={skills}
-      arrasStars={arrasStars}
       fontClass={`${studio.variable} ${editorial.variable} ${mono.variable}`}
     />
     </>
