@@ -1,3 +1,19 @@
+const isDev = process.env.NODE_ENV !== 'production';
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://datafa.st https://www.googletagmanager.com https://va.vercel-scripts.com`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://images.unsplash.com https://*.google-analytics.com https://www.googletagmanager.com",
+  "font-src 'self' data:",
+  "media-src 'self' blob:",
+  "connect-src 'self' https://datafa.st https://*.datafa.st https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://vitals.vercel-insights.com https://va.vercel-scripts.com",
+  "frame-src 'self'",
+  "frame-ancestors 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Let legacy URLs (including trailing slashes) reach the one-hop 301 rules.
@@ -16,13 +32,16 @@ const nextConfig = {
   async headers() {
     return [{
       // These filenames are editable: cache briefly, never mark them immutable.
-      source: '/:asset(.*\\.(?:png|jpg|jpeg|webp|avif|svg|gif|mp4|webm))',
+      source: '/:asset(.*\\.(?:png|jpg|jpeg|webp|avif|svg|gif|mp4|webm|vtt))',
       headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
     }, {
-      // Baseline browser protections for every response. Framing is limited to
-      // this site; a full Content-Security-Policy still needs a report-only trial.
+      // Baseline browser protections for every response: HSTS enforces HTTPS,
+      // framing is limited to this site, and CSP allowlists first-party assets
+      // plus the documented analytics providers.
       source: '/:path*',
       headers: [
+        { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
+        { key: 'Content-Security-Policy', value: contentSecurityPolicy },
         { key: 'X-Content-Type-Options', value: 'nosniff' },
         { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
         { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
@@ -81,7 +100,7 @@ const nextConfig = {
       {
         // Prevent duplicate HTTP 200 pages under /puremac/arras on tryarras.tech while
         // keeping static media assets under /puremac/arras/* directly reachable.
-        source: '/puremac/arras/:path((?!.*\\.(?:png|jpg|jpeg|webp|avif|svg|gif|mp4|webm|ico)$).*[^/])?',
+        source: '/puremac/arras/:path((?!.*\\.(?:png|jpg|jpeg|webp|avif|svg|gif|mp4|webm|vtt|ico)$).*[^/])?',
         has: arrasHost,
         destination: 'https://tryarras.tech/:path*',
         statusCode: 301,
@@ -97,13 +116,13 @@ const nextConfig = {
       {
         // Public media already lives at this path. Redirect pages only so
         // posters and demos do not pay an extra network round trip.
-        source: '/puremac/arras/:path((?!.*\\.(?:png|jpg|jpeg|webp|avif|svg|gif|mp4|webm)$).*[^/])?',
+        source: '/puremac/arras/:path((?!.*\\.(?:png|jpg|jpeg|webp|avif|svg|gif|mp4|webm|vtt)$).*[^/])?',
         has: siteHosts,
         destination: 'https://tryarras.tech/:path*',
         statusCode: 301,
       },
       ...['arras\\.yashashwi\\.me', 'www\\.tryarras\\.tech'].map(host => ({
-        source: '/:path((?!api(?:/|$)|_next(?:/|$)|puremac/.*\\.(?:png|jpg|jpeg|webp|avif|svg|gif|mp4|webm)$).*)',
+        source: '/:path((?!api(?:/|$)|_next(?:/|$)|puremac/.*\\.(?:png|jpg|jpeg|webp|avif|svg|gif|mp4|webm|vtt)$).*)',
         has: [{ type: 'host', value: host }],
         destination: 'https://tryarras.tech/:path*',
         statusCode: 301,

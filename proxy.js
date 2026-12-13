@@ -12,7 +12,7 @@ export const config = {
      * - _next/image (image optimization files)
      * - all .pdf files and physical /puremac media assets
      */
-    '/((?!api|_next/static|_next/image|.*\\.pdf|puremac/.*\\.(?:png|jpg|jpeg|webp|avif|svg|gif|mp4|webm)$).*)',
+    '/((?!api|_next/static|_next/image|.*\\.pdf|puremac/.*\\.(?:png|jpg|jpeg|webp|avif|svg|gif|mp4|webm|vtt)$).*)',
   ],
 };
 

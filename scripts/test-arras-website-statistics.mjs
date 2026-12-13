@@ -19,7 +19,19 @@ test('server attribution keeps short campaign labels, never full URLs, emails, u
   }
   assert.equal(websiteObservation(new Request('https://yashashwi.me/')), null);
   for (const req of [request('/', {}, 'HEAD'), request('/api/telemetry/v1'), request('/', {'next-router-prefetch':'1'}), request('/', {'rsc':'1'}), request('/', {'sec-purpose':'prefetch'})]) assert.equal(websiteObservation(req), null);
-  assert.deepEqual(websiteObservation(request('/', {'user-agent':'ExampleBot/1'})), {event:'automated',fields:['event:automated']});
+  for (const botUA of [
+    'ExampleBot/1',
+    'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+    'GPTBot/1.0',
+    'ClaudeBot/1.0',
+    'OAI-SearchBot/1.0',
+    'PerplexityBot/1.0',
+    'curl/8.7.1',
+    'python-requests/2.32.0',
+    'HeadlessChrome/130.0',
+  ]) {
+    assert.equal(websiteObservation(request('/', { 'user-agent': botUA })), null, `crawler ${botUA} should not consume monthly stats budget`);
+  }
 });
 
 test('first-entry UTMs survive same-tab navigation without cookies or arbitrary query fields', () => {

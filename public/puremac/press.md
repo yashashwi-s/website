@@ -5,7 +5,7 @@ Arras section reviewed December 12, 2026 for 2.6.0; Fadeo section retained from 
 ## Arras
 - Arras 2.6 supports Mac, iPhone and iPad in one listing. See https://tryarras.tech/iphone-ipad for framed widgets, https://tryarras.tech/reference for artist tools and https://tryarras.tech/pro for prices and purchase eligibility.
 
-Arras is a free native Mac app for photo widgets and editable desktop collages, with independent photo positioning, reusable appearance and saved setups. It is distributed on the Mac App Store as Arras: Photo Widgets (subtitle: Framed photos for Mac & iPhone).
+Arras is a free native Mac app for photo widgets and editable desktop collages, with independent photo positioning, reusable appearance and saved setups. It is distributed on the Mac App Store as Arras: Photo Widgets (subtitle: Picture frames for your screen).
 
 - Website: https://tryarras.tech/
 - Mac App Store: https://apps.apple.com/app/id6824271927
@@ -19,7 +19,7 @@ Arras is a free native Mac app for photo widgets and editable desktop collages, 
 
 Arras is free on the Mac App Store, and only that edition receives new features. It runs on Apple Silicon and Intel Macs with macOS 14+. Optional Arras Pro is a one-time purchase; people who bought Arras on the Mac App Store before it became free get Pro with Reference for life. Version 2.6.0 is the final direct-download release: its universal DMG and ZIP are Developer ID signed and notarized by Apple, it receives no further updates, and it keeps working without locks. The source code stays open under the MIT License. Fixed-frame photo rotation intentionally crops; dynamic sizing preserves each image's proportions. Do not quote fixed RAM, CPU, install-size, user-count or performance claims without a reproducible measurement. GitHub asset downloads are not unique installations.
 
-Arras 2.6.0 includes uncropped photos, editable collages with independent photo resizing and labels, Copy Appearance, Reference Tools, linked Photos albums and folders, saved desktop setups, removal recovery, transparent PNG, GIF/APNG and Live Photo widgets, muted local videos, Space slideshows and free Googly Eyes. Arras Pro adds Desktop Decorations, Film Lab, Hanging Frames, Frame Materials and Googly Eyes styles. Shared Frames are planned and not yet available. The Mac App Store edition collects no data. The final direct download sends an anonymous migration count when moving to the App Store. Photos stay local unless private iCloud sync is enabled. See Security & Privacy for the complete disclosure.
+Arras 2.6.0 includes uncropped photos, editable collages with independent photo resizing and labels, Copy Appearance, Reference Tools, linked Photos albums and folders, saved desktop setups, removal recovery, transparent PNG, GIF/APNG and Live Photo widgets, muted local videos, Space slideshows and free Googly Eyes. Arras Pro adds Desktop Decorations, Film Lab, Hanging Frames, Frame Materials and Googly Eyes styles. Shared Frames are planned and not yet available. The Mac App Store edition collects no data. The final direct download sends anonymous migration counts when moving to the App Store. Photos stay local unless private iCloud sync is enabled. See Security & Privacy for the complete disclosure.
 
 Former names: Photo Widget OSX, then Tableau. Use Arras for current coverage.
 

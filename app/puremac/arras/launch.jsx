@@ -14,9 +14,20 @@ export function launchMetadata(path) {
   return supportMetadata(path, title, description, { ogImage: `/puremac/arras/2.6/${image}-social.jpg` });
 }
 
-export function Badge({product = arrasProduct}) {
-  const href = getArrasWebsiteStoreUrl(product);
-  return href && <a className="launch-badge" href={href} aria-label="Get Arras free on the App Store">
+function getUniversalStoreUrl(product) {
+  if (!getArrasWebsiteStoreUrl(product) || !product?.appStore?.appleId) return null;
+  const url = new URL(`https://apps.apple.com/app/id${product.appStore.appleId}`);
+  url.searchParams.set("pt", "129614402");
+  url.searchParams.set("ct", "website");
+  return url.href;
+}
+
+export function Badge({product = arrasProduct, universal = false}) {
+  const href = universal ? getUniversalStoreUrl(product) : getArrasWebsiteStoreUrl(product);
+  const label = universal
+    ? "Download Arras free on the App Store for iPhone and iPad"
+    : "Get Arras free on the App Store";
+  return href && <a className="launch-badge" href={href} aria-label={label}>
     <img src="/puremac/arras/mac-app-store-badge.svg" alt="Download on the App Store" width="156" height="52" />
   </a>;
 }
@@ -90,7 +101,7 @@ export async function LaunchPage({path, title, intro, visual, children}) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@graph":graph}).replace(/</g,"\\u003c")}} />
     <header id="arras-content" tabIndex={-1} className="ar-wrap launch-hero">
       <div><p className="launch-kicker">Arras 2.6 &nbsp; / &nbsp; {label}</p><h1>{title}</h1>
-        <p>{intro}</p><Badge /></div>
+        <p>{intro}</p><Badge universal={path === "iphone-ipad"} /></div>
       {visual}
     </header>
     {children}

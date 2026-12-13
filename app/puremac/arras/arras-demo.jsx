@@ -96,7 +96,7 @@ export default function ArrasDemo() {
           aria-label="Arras 2.6 for Mac, iPhone and iPad. Music only, with on-screen titles.">
           <source src={film.webm} type='video/webm; codecs="av01.0.08M.08, opus"' />
           <source src={film.src} type="video/mp4" />
-          <track kind="captions" srcLang="en" label="English" src="/2.6/arras-launch.vtt" />
+          <track kind="captions" srcLang="en" label="English" src={`${base}arras-launch.vtt`} />
         </video>
         <p>Includes Pro effects and iPad tools from Pro with Reference.</p>
         <p><MusicCredit /></p>

@@ -296,3 +296,37 @@ test("US prices switch together on December 25, 2026", () => {
   assert.deepEqual(at("2026-12-24T23:59:59Z"), ["9.99", "14.99", "4.99"]);
   assert.deepEqual(at("2026-12-25T00:00:00Z"), ["12.99", "19.99", "6.99"]);
 });
+
+test("remote product metadata does not overwrite reviewed website telemetryDisclosure", async () => {
+  const staleRemote = structuredClone(fallback);
+  staleRemote.telemetryDisclosure = "only the final direct-download release sends a single anonymous count";
+  staleRemote.telemetryStatus = "stale remote status";
+  const result = await getArrasProductResolution({ fetchImpl: async () => response(staleRemote) });
+  assert.equal(result.source, "remote");
+  assert.equal(result.product.telemetryDisclosure, fallback.telemetryDisclosure);
+  assert.equal(result.product.telemetryStatus, fallback.telemetryStatus);
+});
+
+test("security headers and .vtt media rules are configured in next.config.mjs", async () => {
+  const { default: nextConfig } = await import("../next.config.mjs");
+  const { readFile } = await import("node:fs/promises");
+  const headers = await nextConfig.headers();
+  const globalHeaders = headers.find(rule => rule.source === "/:path*")?.headers || [];
+  const byKey = Object.fromEntries(globalHeaders.map(h => [h.key, h.value]));
+  assert.match(byKey["Strict-Transport-Security"] || "", /max-age=\d+/);
+  assert.match(byKey["Content-Security-Policy"] || "", /default-src 'self'/);
+  assert.match(byKey["Content-Security-Policy"] || "", /https:\/\/datafa\.st/);
+  assert.match(byKey["Content-Security-Policy"] || "", /https:\/\/www\.googletagmanager\.com/);
+
+  const mediaRule = headers.find(rule => rule.source.includes("mp4"));
+  assert.ok(mediaRule && mediaRule.source.includes("vtt"), "media cache header rule must cover .vtt captions");
+  const redirects = await nextConfig.redirects();
+  for (const rule of redirects.filter(r => r.source.includes("mp4"))) {
+    assert.ok(rule.source.includes("vtt"), `redirect exclusion must preserve .vtt: ${rule.source}`);
+  }
+
+  const demoSource = await readFile(new URL("../app/puremac/arras/arras-demo.jsx", import.meta.url), "utf8");
+  assert.ok(demoSource.includes("arras-launch.vtt") && !demoSource.includes('src="/2.6/arras-launch.vtt"'));
+  const launchSource = await readFile(new URL("../app/puremac/arras/launch.jsx", import.meta.url), "utf8");
+  assert.ok(launchSource.includes('universal={path === "iphone-ipad"}') && !launchSource.includes('mt", "12"'));
+});

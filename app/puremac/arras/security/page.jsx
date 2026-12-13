@@ -16,7 +16,9 @@ export default async function SecurityPage() {
   const [links, product] = await Promise.all([getArrasLinks(), getArrasProduct()]);
   const source = product.repositoryUrl;
   const securityPolicy = product.documentation.securityPolicyUrl;
-  const releaseApi = `https://api.github.com/repos/${new URL(source).pathname.slice(1)}/releases/latest`;
+  const repoPath = new URL(source).pathname.slice(1);
+  const releaseApi = `https://api.github.com/repos/${repoPath}/releases/latest`;
+  const freeItemsUrl = `https://raw.githubusercontent.com/${repoPath}/main/free-items.json`;
   const installation = getArrasInstallation(product);
   return (
     <SupportPage links={links} active="security" label="Security & privacy" title={<>Your photos. <br /><em>Your choice.</em></>} intro="Open source. Photos stored locally. No account or advertising. The Mac App Store edition is sandboxed and collects no data."
@@ -47,23 +49,25 @@ export default async function SecurityPage() {
       </section>
       <section id="local-data">
         <h2>Your device and private iCloud storage</h2>
-        <p>Arras stores the library on each device. Sync is off by default. If you turn it on, Apple stores photos, looks, names, notes and crops in your private iCloud database. Use the same Apple Account on all your devices. On Mac, choose Add → From iPhone &amp; iPad… to manage incoming photos. On mobile, use Settings in Library.</p>
-        <p>To recognize past paid buyers, the Mac app can also leave a purchase marker in private iCloud storage. App Store purchase checks go to Apple. The seasonal Free labels on Mac use a public list from GitHub.</p>
+        <p>Arras stores the library on each device. Optional iCloud Sync is off by default. If you turn it on, Apple stores your synced photos, looks, names, notes and crops in your own private CloudKit database (<code>iCloud.com.yashashwi.arras</code>), which counts against your iCloud storage and cannot be read by the developer. Use the same Apple Account on all your devices. On Mac, choose Add → From iPhone &amp; iPad… to manage incoming photos. On mobile, use Settings in Library.</p>
+        <p>Separately, to carry an earlier paid Mac purchase over to iPhone and iPad, the Mac App Store edition can save a single <code>Entitlement</code> record (a timestamp and the word “Mac”, with no library data) in your private CloudKit database (<code>iCloud.com.yashashwi.arras</code>) once Apple’s signed <code>AppTransaction</code> verifies the purchase, and the iPhone and iPad app checks for that record at most once a day until found or on Restore Purchases — even while iCloud Sync is off. App Store purchase checks go directly to Apple.</p>
         <p>The direct download stores photo copies and layouts in <code>~/Library/Application Support/PhotoWidget/</code>. TestFlight and App Store copies store them inside their own app container. Arras does not upload photos to its own servers. macOS may download a selected iCloud photo so you can import it.</p>
         <p>Moving from the direct download starts with Move to App Store…, which hands the library folder to the App Store edition. Review the counts and choose Bring them over. Arras lists missing or damaged items and leaves the previous library intact. Removing the old app or its library always asks first.</p>
         <p>Saved Setups and removal recovery keep arrangements on this Mac. Exported <code>.arras</code> backups include your stored pictures and layout. Keep your original photos separately: imported copies may be downsampled or re-encoded. You choose where to save or share a backup.</p>
       </section>
       <section id="connections">
         <h2>Updates follow your edition</h2>
-        <p>Your photos and layouts work offline. In the Mac App Store edition, updates, Arras Pro purchases and restores, and the check for an earlier paid purchase go directly to Apple. The direct download connects to GitHub to check for new releases and download updates; your pictures and layout are not part of those requests. Preferences can also read the public GitHub star count, cached for an hour without cookies, credentials or an installation ID. Opening a project or announcement link visits that destination in your browser.</p>
-        <p>TestFlight manages beta updates, and the Mac App Store manages updates for Store installs. The sandboxed app does not download or install its own executable updates.</p>
+        <p>Your photos and layouts work offline. In the App Store edition (Mac, iPhone and iPad), updates, in-app purchases and restores, and the check for an earlier paid purchase go directly to Apple. The direct download connects to GitHub to check for new releases and download updates; your pictures and layout are not part of those requests. Preferences on Mac can also read the public GitHub star count, cached for an hour without cookies, credentials or an installation ID. Opening a project or announcement link visits that destination in your browser.</p>
+        <p>To show which Pro items are free for a limited season on Mac, the App Store edition reads the public list at <code>{freeItemsUrl}</code> at launch, every six hours and after wake using an ephemeral session (no cookies, credentials, disk cache, redirects or installation ID, capped at 32 KiB). Failures fall back to the last cached copy or the list bundled with the app.</p>
+        <p>In signed App Store builds, turning on opt-in iCloud Sync connects directly to Apple’s CloudKit service for your private <code>iCloud.com.yashashwi.arras</code> database. As noted above, recognizing a prior paid Mac purchase across devices uses one private CloudKit <code>Entitlement</code> record in that same container even when iCloud Sync is off. Arras runs no server of its own for sync or entitlements.</p>
+        <p>TestFlight manages beta updates, and the App Store manages updates for Store installs. The sandboxed app does not download or install its own executable updates.</p>
         <p>In the direct download, automatic installation is on by default, with daily checks. Turn it off to review updates before installation, or choose Never to stop scheduled checks while keeping Check Now available. Both installation modes follow the frequency selected in Settings.</p>
       </section>
       <section id="telemetry">
         <h2>App statistics depend on your edition</h2>
         <p>The sandboxed TestFlight and App Store edition does not collect or send Arras usage statistics; its App Store privacy label is Data Not Collected. Apple separately manages TestFlight feedback and distribution diagnostics.</p>
         <p>Arras {product.publicRelease.version} removed weekly configuration and usage reports. The final direct download sends anonymous migration counts to tryarras.tech: one each time you choose Move to App Store (from the farewell sheet, the banner or the menu), and one, only once, when the App Store edition finishes importing your widgets. Each contains only the event, where it came from and the app version. There is no installation identifier, photo, file name or personal data, so events can’t be linked to a person or to each other.</p>
-        <p>The website adds each event to daily counts, kept for 400 days, and to running totals with no expiry. Counts are stored with our hosting providers (Vercel and a managed Redis database). Request addresses are not stored with them.</p>
+        <p>The website adds each event to daily counts, kept for 400 days, and to running totals with no expiry. Counts are stored with our hosting providers (Vercel and a managed Redis database). Request addresses are not stored with them; an ephemeral two-minute keyed hash bounds per-source rate limits.</p>
         <p>Older 2.5 direct downloads used a different reporting system. <a href={links.privacyDetails}>Read the identifiers, exact data and retention details →</a></p>
         <ArrasTelemetryDetails installation={installation} links={links} />
       </section>
@@ -102,7 +106,7 @@ export default async function SecurityPage() {
         </div>
         <p>Legacy direct download links pass through this site before redirecting to GitHub. They record a short source label or referring hostname and a coarse browser category in Vercel Runtime Logs. The first source is kept in this browser tab’s session storage; no cookie or visitor identifier is added. The custom event excludes full referring URLs, IP addresses and raw user-agent strings. Hosting providers still receive normal connection information. Logs follow the hosting provider’s retention limits.</p>
         <p>Daily Arras page and download-request totals also retain short referring-host and UTM campaign labels for up to 90 days. No IP address, full referring URL, cookie, visitor identifier or raw user-agent string is added to these counters. An event allowance bounds stored requests; a service failure can leave gaps. Historical Vercel reports cover the shared portfolio project, and its paid UTM export is not enabled.</p>
-        <p>These are download requests, not unique people, completed transfers or installations. Known automated requests are marked separately, and HEAD and prefetch requests are excluded. The GitHub star count is fetched by the server and cached for up to an hour; opening GitHub sends only this site’s origin as the referrer. No app installation identifier is joined to these website measurements.</p>
+        <p>These are download requests, not unique people, completed transfers or installations. Known automated crawler requests, HEAD requests and prefetch requests are excluded. The GitHub star count is fetched by the server and cached for up to an hour; opening GitHub sends only this site’s origin as the referrer. No app installation identifier is joined to these website measurements.</p>
       </section>
       <section id="contact">
         <h2>Contact &amp; privacy requests</h2>
