@@ -4,7 +4,7 @@ import fallback from "../data/arras-product.json" with { type: "json" };
 import { ARRAS_PRODUCT_METADATA_URL, getArrasProductResolution } from "../lib/arras-product-resolver.mjs";
 import { validateArrasProduct } from "../lib/arras-product-schema.mjs";
 import { arrasFaqs as faqData } from "../lib/arras-faqs.mjs";
-import { getArrasInstallation, getArrasAppStoreOffer } from "../lib/arras-installation.mjs";
+import { purchasePrice, getArrasInstallation, getArrasAppStoreOffer, getArrasWebsiteStoreUrl, getArrasMoveStoreUrl, isArrasMoveOfferActive } from "../lib/arras-installation.mjs";
 import { hasRetiredArrasTrustCopy } from "./lib/arras-trust-copy.mjs";
 import { releasedArrasProduct } from "./lib/arras-product.mjs";
 import { getArrasStoreFaqs } from "../lib/arras-support.mjs";
@@ -38,18 +38,23 @@ test("older build review metadata cannot hide the website's verified Store listi
   const result = await getArrasProductResolution({ fetchImpl: async () => response(reviewedBuild) });
   assert.equal(result.source, "remote");
   assert.equal(result.product.appStore.status, "live");
-  assert.equal(getArrasAppStoreOffer(result.product).price, "US$4.99");
+  assert.equal(getArrasAppStoreOffer(result.product).price, "Free");
   assert.deepEqual(result.product.publicRelease, reviewedBuild.publicRelease);
   const synced = releasedArrasProduct(reviewedBuild, fallback, fallback.publicRelease.version);
   assert.equal(synced.appStore.status, "live");
 });
 
-test("Store answers distinguish paid purchases, free downloads and edition privacy", () => {
-  const faqs = getArrasStoreFaqs(fallback);
-  assert.match(faqs[0].answer.join(" "), /US\$4\.99.*Local prices/);
-  assert.match(faqs[1].answer.join(" "), /does not send Arras usage statistics/);
-  assert.match(faqs[1].answer.join(" "), /free direct download.*limited statistics/);
-  assert.match(faqs[2].answer.join(" "), /original library unchanged/);
+test("Store answers describe the free app, Arras Pro, early buyers and the final direct release", () => {
+  const faqs = Object.fromEntries(getArrasStoreFaqs(fallback).map(faq => [faq.id, faq.answer.join(" ")]));
+  assert.match(faqs["app-store-availability"], /is free on the Mac App Store.*only edition that receives new features/);
+  assert.match(faqs["app-store-availability"], /Googly Eyes/);
+  assert.ok(faqs["arras-pro"].includes(`US$${purchasePrice(fallback.appStore.inAppPurchases.pro)} one-time purchase`));
+  for (const feature of ["Desktop Decorations", "Film Lab", "Hanging Frames", "Frame Materials", "Googly Eyes styles"]) assert.match(faqs["arras-pro"], new RegExp(feature));
+  assert.match(faqs["early-buyers"], /Pro for life/);
+  assert.match(faqs["direct-edition"], /final direct-download release.*never locked/);
+  assert.match(faqs["app-store-library"], /removes nothing/);
+  assert.doesNotMatch(Object.values(faqs).join(" "), /20% off|Living Portrait|Shared Frames/);
+  assert.match(faqs["reference-boards"], /\$4\.99 for the upgrade/);
   const notLive = structuredClone(fallback);
   notLive.appStore.status = "in-review";
   assert.deepEqual(getArrasStoreFaqs(notLive), []);
@@ -151,7 +156,7 @@ test("a stale remote contract cannot replace this website release", async () => 
   const result = await getArrasProductResolution({ fetchImpl: async () => response(previous) });
   assert.equal(result.source, "fallback");
   assert.equal(result.product.publicRelease.version, fallback.publicRelease.version);
-  assert.equal(result.product.telemetry, true);
+  assert.equal(result.product.telemetry, false);
 });
 
 test("older 2.4.9 metadata cannot downgrade the reviewed release facts", async () => {
@@ -161,17 +166,17 @@ test("older 2.4.9 metadata cannot downgrade the reviewed release facts", async (
   const result = await getArrasProductResolution({ fetchImpl: async () => response(previous) });
   assert.equal(result.source, "fallback");
   assert.equal(result.product.publicRelease.version, fallback.publicRelease.version);
-  assert.equal(result.product.telemetry, true);
+  assert.equal(result.product.telemetry, false);
 });
 
 test("a different release cannot replace the reviewed website metadata", async () => {
   const future = structuredClone(fallback);
-  future.publicRelease.version = "2.6.0";
+  future.publicRelease.version = "2.7.0";
   future.telemetry = true;
   const result = await getArrasProductResolution({ fetchImpl: async () => response(future) });
   assert.equal(result.source, "fallback");
   assert.equal(result.product.publicRelease.version, fallback.publicRelease.version);
-  assert.equal(result.product.telemetry, true);
+  assert.equal(result.product.telemetry, false);
 });
 
 test("stable-tag sync preserves canonical website URLs and the reviewed feature scope", () => {
@@ -221,13 +226,20 @@ test("Store badge stays absent until the listing is approved and publicly live",
   }
   product.appStore.status = "live";
   assert.deepEqual(getArrasAppStoreOffer(validateArrasProduct(product)), {
-    url: "https://apps.apple.com/app/id6824271927", price: "US$4.99",
+    url: "https://apps.apple.com/app/id6824271927", price: "Free", free: true,
+    listingName: "Arras: Photo Widgets", subtitle: "Picture frames for your screen",
+    pro: { name: "Arras Pro", price: `US$${purchasePrice(fallback.appStore.inAppPurchases.pro)}` },
   });
   assert.equal(product.publicRelease.sourceUrl, "https://github.com/yashashwi-s/Arras/releases/latest");
 });
 
 test("Store metadata rejects an incorrect listing or distribution privacy claim", () => {
-  for (const change of [{ appleId: "123456789" }, { status: "ready" }, { sandboxed: false }, { telemetry: true }]) {
+  for (const change of [
+    { appleId: "123456789" }, { status: "ready" }, { sandboxed: false }, { telemetry: true },
+    { price: { currency: "USD", amount: "4.99", free: true } },
+    { inAppPurchases: { pro: { name: "Arras Pro", priceUSD: "0.00", type: "one-time" } } },
+    { customProductPages: { website: "https://apps.apple.com.evil.example/app/id6824271927?ppid=website" } },
+  ]) {
     const product = structuredClone(fallback);
     Object.assign(product.appStore, change);
     assert.throws(() => validateArrasProduct(product), /appStore|App Store/);
@@ -248,4 +260,39 @@ test("Store campaign links preserve the app identity while canonical citations s
     assert.equal(url.searchParams.get("mt"), "12");
     assert.equal(offer.price, canonical.price);
   }
+});
+
+test("website buttons use the recorded custom product pages", () => {
+  assert.equal(getArrasWebsiteStoreUrl(fallback), fallback.appStore.customProductPages.website);
+  assert.equal(new URL(getArrasWebsiteStoreUrl(fallback)).searchParams.get("ct"), "website");
+  assert.equal(getArrasMoveStoreUrl(fallback), fallback.appStore.customProductPages.moveFromDirect);
+  const withoutPages = structuredClone(fallback);
+  delete withoutPages.appStore.customProductPages;
+  assert.equal(new URL(getArrasWebsiteStoreUrl(validateArrasProduct(withoutPages))).searchParams.get("ct"), "website");
+  const notLive = structuredClone(fallback);
+  notLive.appStore.status = "in-review";
+  assert.equal(getArrasWebsiteStoreUrl(notLive), null);
+});
+
+test("the direct-user Pro offer ends with December 25, 2026 in the viewer's calendar", () => {
+  assert.equal(isArrasMoveOfferActive(new Date(2026, 11, 9, 12)), true);
+  assert.equal(isArrasMoveOfferActive(new Date(2026, 11, 25, 23, 59, 59)), true);
+  assert.equal(isArrasMoveOfferActive(new Date(2026, 11, 26, 0, 0, 0)), false);
+  assert.equal(isArrasMoveOfferActive(new Date(2027, 0, 1)), false);
+  assert.equal(isArrasMoveOfferActive(new Date(2027, 11, 20)), false);
+});
+
+test("installation leads with the Mac App Store and keeps the final direct download honest", () => {
+  const installation = getArrasInstallation(fallback);
+  assert.equal(installation.steps.length, 4);
+  assert.match(installation.steps[0].text, /Mac App Store/);
+  assert.match(installation.faqAnswer[1], /final direct-download release.*never locked/);
+  assert.match(installation.faqAnswer[1], new RegExp(installation.explanation.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+});
+
+test("US prices switch together on December 25, 2026", () => {
+  const { pro, reference, upgrade } = fallback.appStore.inAppPurchases;
+  const at = iso => [pro, reference, upgrade].map(item => purchasePrice(item, new Date(iso)));
+  assert.deepEqual(at("2026-12-24T23:59:59Z"), ["9.99", "14.99", "4.99"]);
+  assert.deepEqual(at("2026-12-25T00:00:00Z"), ["12.99", "19.99", "6.99"]);
 });

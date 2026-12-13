@@ -4,17 +4,18 @@ import "./arras.css";
 
 export function supportMetadata(path, title, description, { ogImage, noindex = false } = {}) {
   const url = `${arrasCanonicalUrl}/${path}`;
-  const image = `${arrasCanonicalUrl}${ogImage || "/puremac/arras/launch-2.5.0-poster.jpg"}`;
+  const card = path === "faq" ? "faq" : path === "guides/reference-images-on-mac-desktop" || path === "vs/pureref" ? "reference" : path.startsWith("guides") ? "guides" : path === "support" ? "install" : "launch";
+  const image = arrasCanonicalUrl + (ogImage || `/puremac/arras/2.6/${card}-social.jpg`);
   const robots = noindex
     ? { index: false, follow: true, googleBot: { index: false, follow: true } }
     : { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-video-preview": -1, "max-snippet": -1 } };
   return {
     title, description, metadataBase: new URL(arrasCanonicalUrl),
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: { "application/rss+xml": `${arrasCanonicalUrl}/feed.xml` } },
     other: { "apple-itunes-app": "app-id=6824271927" },
     robots,
-    openGraph: { title, description, url, siteName: "Arras", type: "website", images: [{ url: image, alt: title }] },
-    twitter: { card: "summary_large_image", title, description, images: [{ url: image, alt: title }] },
+    openGraph: { title, description, url, siteName: "Arras", type: "website", images: [{ url: image, width: 1200, height: 630, alt: title }] },
+    twitter: { card: "summary_large_image", title, description, images: [{ url: image, width: 1200, height: 630, alt: title }] },
   };
 }
 

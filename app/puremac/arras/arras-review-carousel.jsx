@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 
 const intervalMs = 6500;
 
@@ -24,7 +25,7 @@ function move(track, direction) {
   track.scrollTo({ left: Math.min(target, end) });
 }
 
-export default function ArrasReviewCarousel({ children, count }) {
+export default function ArrasReviewCarousel({ children }) {
   const track = useRef(null);
   const rotationButton = useRef(null);
   const touchStart = useRef(null);
@@ -104,12 +105,12 @@ export default function ArrasReviewCarousel({ children, count }) {
       }}
     >
       <div className="ar-review-controls" data-ready={canScroll}>
-        <span>{count} comments</span>
-        {!reducedMotion && <button ref={rotationButton} type="button" aria-controls="arras-review-track" onClick={() => setPlaying(current => !current)}>
-          {playing ? "Pause autoplay" : "Resume autoplay"}
+        <button type="button" aria-label="Previous Reddit comment" aria-controls="arras-review-track" onClick={() => moveByChoice(-1)}><ArrowLeft size={20} /></button>
+        {!reducedMotion && <button ref={rotationButton} type="button" aria-controls="arras-review-track"
+          aria-label={playing ? "Pause autoplay" : "Resume autoplay"} onClick={() => setPlaying(current => !current)}>
+          {playing ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" />}
         </button>}
-        <button type="button" aria-label="Previous Reddit comment" aria-controls="arras-review-track" onClick={() => moveByChoice(-1)}>←</button>
-        <button type="button" aria-label="Next Reddit comment" aria-controls="arras-review-track" onClick={() => moveByChoice(1)}>→</button>
+        <button type="button" aria-label="Next Reddit comment" aria-controls="arras-review-track" onClick={() => moveByChoice(1)}><ArrowRight size={20} /></button>
       </div>
       <div
         id="arras-review-track"

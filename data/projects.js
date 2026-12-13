@@ -2,9 +2,21 @@ import { arrasCanonicalUrl, arrasProduct } from "./arras-product";
 
 export const projects = [
   {
-    title: "Fadeo",
+    title: "SonoKeep",
     description:
-      "A macOS menu bar app that watches your workflow — the app in front, the desktop you're on, whether you're in a meeting — and plays, fades, or switches audio to match. Every rule is yours to define, down to the second.",
+      "A free, open-source music player for Mac. Play lossless audio and organize your albums without moving or rewriting your files.",
+    tags: ["Swift", "Core Audio", "SQLite", "macOS"],
+    github: "https://github.com/yashashwi-s/sonokeep",
+    live: "https://sonokeep.com/",
+    type: "personal",
+    featured: true,
+    order: 2,
+  },
+  {
+    title: "Fadeo",
+    archived: true,
+    description:
+      "A Mac menu bar app that switched or faded audio when you changed apps, moved between desktops or joined a meeting.",
     tags: ["Swift", "SwiftUI", "macOS", "Audio"],
     github: "https://github.com/yashashwi-s/Fadeo",
     live: "https://puremac.yashashwi.me/fadeo",
@@ -18,7 +30,7 @@ export const projects = [
   {
     title: arrasProduct.name,
     description:
-      "Mac photo widgets and editable desktop collages at each image’s true aspect ratio. Arras Widgets is on the Mac App Store, with a free open-source direct edition too. Link Photos albums or Finder folders, add GIFs or muted videos, reuse appearance, keep reference notes and save desktop setups.",
+      "Mac photo widgets and editable desktop collages at each image’s true aspect ratio. Arras is free on the Mac App Store, with open source code and optional Arras Pro. Link Photos albums or Finder folders, add GIFs or muted videos, reuse appearance, keep reference notes and save desktop setups.",
     tags: ["Swift", "SwiftUI", "AppKit", "Core Animation"],
     github: arrasProduct.repositoryUrl,
     live: arrasCanonicalUrl,

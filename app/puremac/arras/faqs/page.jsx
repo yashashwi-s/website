@@ -9,7 +9,7 @@ import ArrasAnswer from "../arras-answer";
 import ArrasContact from "../arras-contact";
 import { getArrasStoreFaqs } from "@/lib/arras-support.mjs";
 
-export const metadata = supportMetadata("faq", "Arras Widgets FAQ — Photo Widgets, Setup & Support", "Answers for Arras Widgets and the free open-source Mac download: add, edit, resize, and frame uncropped photo widgets, collages, and slideshows.");
+export const metadata = supportMetadata("faq", "Arras FAQ — Photo Widgets, Setup, Arras Pro & Support", "Set up photo widgets on Mac, iPhone and iPad. Get answers about cropping, iCloud sync, Reference, Arras Pro and moving your desktop library.");
 
 export default async function FaqPage() {
   const [links, product] = await Promise.all([getArrasLinks(), getArrasProduct()]);
@@ -23,22 +23,23 @@ export default async function FaqPage() {
   return (
     <>
       <FaqJsonLd faqs={[...storeFaqs, ...faqs]} />
-      <SupportPage links={links} active="faqs" label="FAQs & getting started" title={<>Mac photo widgets.<br /><em>Your questions, answered.</em></>} intro="Start with one uncropped photo or an editable example, then build a collage, link an album or save a setup. These answers cover Arras 2.5.3."
-        sections={[["how-to-use", "Your first photo"], ...(storeFaqs.length ? [["app-store", "Mac App Store edition"]] : []), ...groups, ["contact", "Still need help?"]]}>
+      <SupportPage links={links} active="faqs" label="FAQs & getting started" title={<>Photo widgets.<br /><em>Your questions, answered.</em></>} intro={`Start with one uncropped photo or an editable example, then build a collage, link an album or save a setup. These answers cover Arras ${product.publicRelease.version}.`}
+        sections={[["how-to-use", "Your first photo"], ...(storeFaqs.length ? [["app-store", "App Store & Arras Pro"]] : []), ...groups, ["contact", "Still need help?"]]}>
         <section id="how-to-use">
-          <h2>Your first photo, in three steps.</h2>
+          <h2>Your first photo on Mac.</h2>
+          <p>On mobile? <a href="/iphone-ipad">Set up an iPhone or iPad photo widget →</a></p>
           <ol className="ar-steps">
             <li><strong>Add a picture.</strong> Choose Add → Add Photos or Videos, drag a file onto the menu bar icon, or paste a copied image. Try an Example adds a ready-made scene you can edit.</li>
             <li><strong>Find its place.</strong> Drag the picture to move it. Drag a corner to resize it while keeping its proportions.</li>
-            <li><strong>Make it yours.</strong> Open a photo’s Appearance controls to choose a look or adjust its mat, border, shape, shadow or tilt. Copy Appearance reuses that look on another photo. Setups keeps an arrangement before you experiment.</li>
+            <li><strong>Make it yours.</strong> Open the Style tab in the widget editor to choose a look or adjust its mat, border, shape, shadow or tilt. Copy Appearance reuses that look on another photo. Setups keeps an arrangement before you experiment.</li>
           </ol>
           <p><a href={`${links.guides}/photo-on-mac-desktop-without-cropping`}>Pin a photo to your desktop</a> · <a href={`${links.guides}/how-to-add-photo-widgets-on-macbook`}>Add photo widgets on MacBook</a> · <a href={`${links.guides}/reference-images-on-mac-desktop`}>Keep a photo above other windows</a> · <a href={`${links.guides}/best-mac-desktop-photo-widget-apps`}>Compare Mac photo widget apps</a></p>
           <h3>How is Arras different from the macOS Photos widget?</h3>
           <p>Apple’s Photos widget belongs to the macOS widget gallery. Arras places independent photo windows on the desktop: choose a single file, preserve its aspect ratio, arrange an editable collage, or keep a reference floating above your work.</p>
           <p className="ar-fine"><a href="https://support.apple.com/guide/mac-help/add-and-customize-widgets-mchl52be5da5/mac" referrerPolicy="origin">Apple’s widget guide ↗</a> · <a href={featureUrl} referrerPolicy="origin">Arras feature documentation ↗</a></p>
-          <p className="ar-fine">Arras lives in the menu bar. <a href={`${links.home}#install`}>Download and installation →</a></p>
+          <p className="ar-fine">Arras lives in the menu bar. <a href={`${links.home}#install`}>Get Arras and installation →</a></p>
         </section>
-        {storeFaqs.length > 0 && <section id="app-store"><h2>Arras Widgets on the Mac App Store</h2>{storeFaqs.map(faq => <ArrasAnswer key={faq.id} {...faq} />)}</section>}
+        {storeFaqs.length > 0 && <section id="app-store"><h2>Free on the Mac App Store, and Arras Pro</h2>{storeFaqs.map(faq => <ArrasAnswer key={faq.id} {...faq} />)}</section>}
         {groups.map(([id, title]) => <section id={id} key={id}>
           <h2>{title}</h2>
           {id === "photo-workflows" && <><p><strong>Editable collages.</strong> Choose Add → Create Collage. Drag the background to move the group, or hover a member’s corner to resize that photo. The boundary refits as members change. Edit Collage adds and removes members; depth and Space pinning apply to the group. <a href={`${links.home}#collages`}>See the collage →</a></p><p><strong>Linked collections.</strong> A Photos album or Finder folder can supply a slideshow. Arras keeps a managed local snapshot for offline use; downloading cloud-only Photos assets needs permission and a connection.</p></>}

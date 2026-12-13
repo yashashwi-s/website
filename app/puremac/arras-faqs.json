@@ -13,11 +13,15 @@
     ]
   },
   {
-    "question": "Which Macs can run the official download?",
+    "question": "Which Macs can run Arras?",
     "answer": [
-      "Download compatibility follows the official packaged executable. See the current requirements on the product page and GitHub release; source-build capability is a separate fact."
+      "Arras requires macOS 14 Sonoma or later and runs natively on Apple Silicon and Intel Macs. The Mac App Store edition and the final direct-download release (2.6.0) are both universal apps."
     ],
     "sources": [
+      {
+        "label": "Arras: Photo Widgets on the Mac App Store",
+        "href": "https://apps.apple.com/app/id6824271927"
+      },
       {
         "label": "Official GitHub release and downloads",
         "href": "https://github.com/yashashwi-s/Arras/releases/latest"
@@ -27,16 +31,17 @@
   {
     "question": "Is Arras free and open source?",
     "answer": [
-      "The direct download of Arras is free and open source under the MIT License. GitHub hosts its source and official release files. Arras Widgets on the Mac App Store is a separate paid edition with Apple-managed updates. Neither edition needs an Arras account or subscription."
+      "Yes. Arras is free on the Mac App Store as Arras: Photo Widgets, and its source code is open on GitHub under the MIT License. Photo, GIF, Live Photo and muted video widgets, collages, slideshows, linked folders and albums, frames, layers, snapping, backups and Googly Eyes cost nothing.",
+      "Arras Pro is an optional one-time purchase that adds Desktop Decorations, Film Lab, Hanging Frames, Frame Materials and Googly Eyes styles. Arras needs no account or subscription."
     ],
     "sources": [
       {
-        "label": "MIT License",
-        "href": "https://github.com/yashashwi-s/Arras/blob/main/LICENSE"
+        "label": "Arras: Photo Widgets on the Mac App Store",
+        "href": "https://apps.apple.com/app/id6824271927"
       },
       {
-        "label": "Official GitHub release and downloads",
-        "href": "https://github.com/yashashwi-s/Arras/releases/latest"
+        "label": "MIT License",
+        "href": "https://github.com/yashashwi-s/Arras/blob/main/LICENSE"
       }
     ]
   },
@@ -107,28 +112,27 @@
   {
     "question": "Does Arras collect usage statistics?",
     "answer": [
-      "Arras Widgets on the Mac App Store does not send Arras usage statistics. The free direct-download edition of Arras 2.5.3 sends limited configuration and milestone statistics linked by a random installation UUID. Photos, filenames, paths, layouts, captions and notes are not transmitted. Your photo content stays on your Mac in both editions.",
-      "In the direct download, configuration summaries use weekly Wednesday–Tuesday UTC periods. The initial first-launch report can be sent sooner; an app that is closed reports when it next runs and is eligible. These reports are not a live-online-user counter. The direct-download version has no in-app statistics opt-out.",
-      "Privacy explains the data, identifiers and retention. Website visit and download-request counters are separate and are not joined to the app installation ID."
+      "The Mac App Store edition collects no data. Its App Store privacy label is Data Not Collected, and Googly Eyes face and pet detection runs on your Mac.",
+      "The final direct download (2.6.0) removed weekly reporting. Choosing Move to App Store, and completing the move, each send an anonymous migration count with only the event, its source and the app version, without an installation ID or personal data. Website statistics are separate."
     ],
     "sources": [
       {
-        "label": "Arras security and statistics protocol",
-        "href": "https://github.com/yashashwi-s/Arras/blob/main/SECURITY.md"
+        "label": "Arras security and privacy",
+        "href": "https://tryarras.tech/security#telemetry"
       }
     ]
   },
   {
-    "question": "How do I install the notarized Arras download?",
+    "question": "How do I install Arras on my Mac?",
     "answer": [
-      "The current Arras build is notarized by Apple. macOS may ask you to confirm opening an app downloaded from the internet.",
-      "Download the Arras DMG using this website’s button or the official yashashwi-s/Arras GitHub Release. Open the DMG and drag Arras into Applications. Open Arras from Applications. Its controls live in your menu bar.",
-      "Arras is free and open source, its official releases are published on GitHub, and photos stay locally on your Mac. See Security & Privacy for permissions, connections and limited statistics."
+      "Open Arras: Photo Widgets on the Mac App Store using this website’s button. Click Get. Arras is free and runs on macOS 14 or later, on Apple Silicon and Intel Macs. Apple installs and updates it. Open Arras from Applications. Its controls live in your menu bar. Already using the direct download? Choose Move to App Store… in its menu bar. Review the widget, collage and slideshow counts and choose Bring them over. Your previous library stays intact.",
+      "2.6.0 is the final direct-download release. It receives no further updates, keeps working and is never locked. Its DMG and older releases stay on the official yashashwi-s/Arras GitHub Releases page, marked as replaced by the Mac App Store edition. The final direct-download build (2.6.0) is notarized by Apple. macOS may ask you to confirm opening an app downloaded from the internet.",
+      "Arras is free and its source code is open under the MIT License. Photos stay on your device unless you enable iCloud sync. The Mac App Store edition is sandboxed and collects no data. Security & Privacy explains permissions and the anonymous count when moving from the final direct download."
     ],
     "sources": [
       {
-        "label": "Apple Support: Safely open apps on your Mac",
-        "href": "https://support.apple.com/en-us/102445"
+        "label": "Arras: Photo Widgets on the Mac App Store",
+        "href": "https://apps.apple.com/app/id6824271927"
       },
       {
         "label": "Official GitHub release and downloads",

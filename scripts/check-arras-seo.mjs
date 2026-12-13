@@ -1,3 +1,4 @@
+import { purchasePrice } from "../lib/arras-installation.mjs";
 import assert from "node:assert/strict";
 import product from "../data/arras-product.json" with { type: "json" };
 import { requestPage } from "./lib/request-page.mjs";
@@ -7,7 +8,7 @@ const preview = process.env.ARRAS_REQUEST_BASE_URL;
 const arrasOrigin = preview ? new URL(preview).origin : canonical;
 const portfolioOrigin = process.env.PORTFOLIO_REQUEST_BASE_URL || (preview ? new URL(preview).origin : "https://yashashwi.me");
 const publicPaths = [
-  "/", "/faq", "/security", "/support", "/mac-desktop-customization", "/guides", "/changelog",
+  "/", "/iphone-ipad", "/reference", "/pro", "/faq", "/security", "/support", "/mac-desktop-customization", "/guides", "/changelog",
   ...[
     "photo-on-mac-desktop-without-cropping",
     "mac-desktop-collage",
@@ -69,6 +70,10 @@ const pages = Object.fromEntries(await Promise.all(publicPaths.map(async path =>
     const directives = metaValues(metadataHtml, name);
     check(directives.length === 1 && !directives.some(value => /\b(noindex|nofollow|none)\b/i.test(value)), `${path}: ${name} must allow indexing and following`);
   }
+  const title = decode(metadataHtml.match(/<title>([^<]+)<\/title>/i)?.[1] || "");
+  const description = metaValues(metadataHtml, "description")[0] || "";
+  check(title.length > 0 && title.length <= 60, `${path}: expected a title of at most 60 characters`);
+  check(description.length > 0 && description.length <= 155, `${path}: expected a description of at most 155 characters`);
   const ids = [...metadataHtml.matchAll(/<[a-z][^>]*>/gi)].map(match => attributes(match[0]).id).filter(Boolean);
   check(new Set(ids).size === ids.length, `${path}: document IDs must be unique so feature and FAQ links reach the right section`);
   for (const link of anchors(metadataHtml).filter(link => link.href?.startsWith("#"))) {
@@ -95,9 +100,13 @@ const pages = Object.fromEntries(await Promise.all(publicPaths.map(async path =>
     check(app?.softwareVersion === product.publicRelease.version, "SoftwareApplication must describe the reviewed website release");
     check(/Apple Silicon/.test(app?.processorRequirements) && /Intel/.test(app?.processorRequirements), "SoftwareApplication must describe both packaged architectures");
     const offers = [].concat(app?.offers || []);
-    check(offers.some(offer => offer.price === "0" && new URL(offer.url).origin === canonical), "SoftwareApplication must retain the free direct-download offer");
-    check(offers.some(offer => offer.price === product.appStore.price.amount && offer.priceCurrency === "USD" && offer.url === `https://apps.apple.com/app/id${product.appStore.appleId}`), "SoftwareApplication must identify the verified paid Store offer");
-    check(app?.alternateName?.includes("Arras Widgets") && app?.sameAs?.includes(`https://apps.apple.com/app/id${product.appStore.appleId}`), "SoftwareApplication must connect Arras to its real Store listing");
+    const storeListing = `https://apps.apple.com/app/id${product.appStore.appleId}`;
+    check(offers.some(offer => offer.price === "0" && offer.priceCurrency === "USD" && offer.url === storeListing), "SoftwareApplication must identify the free Mac App Store offer");
+    check(offers.some(offer => offer.price === purchasePrice(product.appStore.inAppPurchases.pro) && offer.priceCurrency === "USD" && /Arras Pro/.test(offer.name) && offer.url === storeListing), "SoftwareApplication must identify the optional Arras Pro purchase");
+    check(offers.filter(offer => offer.price === "4.99").every(offer => offer.name === "Reference Upgrade"), "Only the Reference Upgrade may use the old paid Store price");
+    check(offers.some(offer => offer.name === "Arras Pro with Reference") && offers.some(offer => offer.name === "Reference Upgrade"), "Both Reference purchase paths must be listed");
+    for (const os of ["macOS", "iOS", "iPadOS"]) check(app?.operatingSystem?.some(value => value.startsWith(os)), "Missing " + os);
+    check(app?.alternateName?.includes(product.appStore.listingName) && app?.sameAs?.includes(storeListing), "SoftwareApplication must connect Arras to its real Store listing");
     check(!app?.aggregateRating && !app?.review, "Do not invent app ratings or reviews");
     for (const url of [...[].concat(app?.screenshot || []), app?.image]) check(url && new URL(url).origin === canonical, "SoftwareApplication media URLs must use the Arras host");
   }
@@ -118,7 +127,7 @@ const pages = Object.fromEntries(await Promise.all(publicPaths.map(async path =>
   }
   if (["/faq", "/support"].includes(path)) {
     check(anchors(metadataHtml).some(link => link.href?.startsWith("mailto:yashashwisinghania@gmail.com")), `${path}: support visitors need a direct developer contact`);
-    check(/App Store/.test(visible(html)) && /free direct download/.test(visible(html)), `${path}: explain support for both editions`);
+    check(/App Store/.test(visible(html)) && /direct download/.test(visible(html)) && /Arras Pro/.test(visible(html)), `${path}: explain the App Store edition, Arras Pro and the final direct download`);
     const faq = nodes.find(node => node["@type"] === "FAQPage");
     for (const entry of faq?.mainEntity || []) {
       check(visible(html).includes(entry.name), `${path}: schema question must be visible`);
@@ -127,7 +136,7 @@ const pages = Object.fromEntries(await Promise.all(publicPaths.map(async path =>
     check(nodes.some(node => node["@type"] === "BreadcrumbList"), `${path}: breadcrumb schema missing`);
   }
   for (const link of anchors(metadataHtml).filter(link => !/\.(?:png|jpe?g|webp|avif|svg|gif|mp4|webm)(?:[?#]|$)/i.test(link.href || ""))) check(!/puremac\.yashashwi\.me\/(?:puremac\/)?arras(?:\/|$)|^\/puremac\/arras(?:\/|$)/i.test(link.href || ""), `${path}: legacy Arras navigation URL ${link.href}`);
-  return [path, { html, text: visible(html) }];
+  return [path, { html, title, description, text: visible(html) }];
 })));
 
 for (const guide of publicPaths.filter(path => path.startsWith("/guides/"))) {
@@ -139,8 +148,15 @@ for (const path of ["/unknown-arras-page", "/guides/unknown-guide", "/guides/toS
   check(response.status === 404, `${path}: unknown Arras URLs must return 404`);
   check(visible(html).includes("Page not found") && anchors(html).some(link => link.href === "/guides"), `${path}: show the Arras 404 with a way back to the guides`);
 }
-const campaignLinks = anchors(pages["/"].html).filter(link => link.href?.startsWith(`https://apps.apple.com/app/id${product.appStore.appleId}?`)).map(link => new URL(link.href));
-for (const campaign of ["site-hero", "site-download"]) check(campaignLinks.some(url => url.searchParams.get("ct") === campaign && url.searchParams.get("pt") === "129614402" && url.searchParams.get("mt") === "12"), `Homepage needs the verified ${campaign} App Store campaign link`);
+for (const field of ["title", "description"]) {
+  check(new Set(Object.values(pages).map(page => page[field])).size === publicPaths.length, `Each Arras page needs a unique ${field}`);
+}
+const homeAnchors = anchors(pages["/"].html);
+const websiteStoreUrl = product.appStore.customProductPages.website;
+check(homeAnchors.some(link => link.href === websiteStoreUrl && link.text.includes("Get Arras, free on the Mac App Store")), "Homepage main button must open the website custom product page");
+check(homeAnchors.some(link => link.href === product.repositoryUrl && /Source code on GitHub/.test(link.text)), "Homepage needs the secondary Source code on GitHub link");
+check(homeAnchors.some(link => link.href === product.appStore.customProductPages.moveFromDirect), "Homepage needs the move-from-direct App Store link for direct-download users");
+for (const path of Object.keys(pages)) check(!/20% off|US\$7\.99/.test(pages[path].text), `${path}: the time-limited move offer must not be server-rendered`);
 const thanksResponse = await requestPage(`${arrasOrigin}/thanks`, { headers: { Host: "tryarras.tech", "User-Agent": googlebot } });
 const thanksHtml = await thanksResponse.text();
 check(thanksResponse.status === 200 && anchors(thanksHtml).some(link => link.href === `https://apps.apple.com/app/id${product.appStore.appleId}?action=write-review`), "Thanks page needs the explicit App Store review link");
@@ -185,9 +201,11 @@ for (const link of portfolioLinks) check(Boolean(link.href), "Every rendered por
 const portfolioText = visible(portfolio);
 const storeUrl = `https://apps.apple.com/app/id${product.appStore.appleId}`;
 check(portfolioLinks.filter(link => link.href === storeUrl).length >= 2, "Portfolio needs working Store links in its hero and Arras project");
-check(/supports my independent work/i.test(portfolioText) && /free, open-source download stays available/i.test(portfolioText), "Portfolio must explain the paid support option and retain the free choice");
-check(/one-time purchase/i.test(pages["/"].text) && /Support independent development/.test(pages["/"].text), "Arras homepage must explain what the Store purchase supports");
-check(/up to six family members/i.test(pages["/"].text) && /Family Sharing/.test(pages["/support"].text), "Verified Family Sharing should be explained on the purchase and support pages");
+check(/free on the Mac App Store/i.test(portfolioText) && /Arras Pro/.test(portfolioText), "Portfolio must describe Arras as free on the Mac App Store with optional Arras Pro");
+check(/one-time purchase/i.test(pages["/"].text) && !/free trial/i.test(pages["/"].text) && /Pro (?:free )?for life/i.test(pages["/"].text), "Arras homepage must explain Arras Pro, the one-time price and early-buyer access");
+check(/final direct-download release|one final release/i.test(pages["/"].text) && /never locked/.test(pages["/"].text), "Arras homepage must explain the final direct-download release honestly");
+check(/Family Sharing/.test(pages["/support"].text), "Family Sharing support should be explained on the support page");
+for (const [path, page] of Object.entries(pages)) check(!/Arras Widgets ·|Arras (?:costs|is) (?:US)?\$4\.99/.test(page.text), `${path}: retired paid Store copy is still visible`);
 const profileNodes = [...portfolio.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].flatMap(([, json]) => { const block = JSON.parse(json); return block["@graph"] || [block]; });
 check(profileNodes.some(node => node["@type"] === "Person" && node["@id"] === "https://yashashwi.me/#person"), "Portfolio must identify the same maker as the Arras site");
 const portfolioRequests = await Promise.all(["/robots.txt", "/sitemap.xml", "/llms.txt", "/7515130a027efb4813a91ff4482c0886.txt"].map(async path => {
@@ -201,4 +219,4 @@ check(portfolioRequests[2].body.includes(storeUrl) && portfolioRequests[2].body.
 check(portfolioRequests[3].body.trim() === "7515130a027efb4813a91ff4482c0886", "Portfolio IndexNow ownership token must be served on its host");
 
 assert.equal(failures.length, 0, failures.join("\n"));
-console.log("SEO checks passed: crawlable public pages, Store and free offers, support contact, matching FAQ answers, canonical metadata, robots, sitemap, and portfolio links (Fadeo intact).");
+console.log("SEO checks passed: crawlable public pages, free Store and Arras Pro offers, support contact, matching FAQ answers, canonical metadata, robots, sitemap, and portfolio links (Fadeo intact).");

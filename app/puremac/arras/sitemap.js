@@ -2,15 +2,17 @@ import { arrasCanonicalUrl } from "@/data/arras-product";
 import { latestRelease } from "@/lib/github-release";
 
 import { guidePublishedDate, guides } from "./guides/guide-data";
-import { comparisonDate, comparisons } from "./vs/comparison-data";
+import { comparisonRevised, comparisons } from "./vs/comparison-data";
+
+import { launchDate, launchPages, launchAssets as shots } from "./launch-data";
 
 const SITE_URL = arrasCanonicalUrl;
-const HOME_UPDATED = comparisonDate;
+const HOME_UPDATED = launchDate;
 const GUIDES_UPDATED = Object.values(guides).reduce(
   (latest, { updated }) => updated && updated > latest ? updated : latest,
-  comparisonDate,
+  comparisonRevised,
 );
-const SUPPORT_UPDATED = { faq: "2026-12-03", security: "2026-12-03", support: "2026-10-24" };
+const SUPPORT_UPDATED = { faq: launchDate, security: launchDate, support: launchDate };
 
 export default async function sitemap() {
   const release = await latestRelease("Arras");
@@ -18,15 +20,24 @@ export default async function sitemap() {
     Math.max(Date.parse(HOME_UPDATED), Date.parse(release?.publishedAt ?? "1970-01-01"))
   ).toISOString().slice(0, 10);
 
+  const gallery = {
+    "iphone-ipad": [shots.phone, shots.tablet, shots.crop, shots.looks, shots.note, shots.standby, shots.slideshow, shots.wide, shots.inbox],
+    pro: [shots.event, shots.snow, shots.lab, shots.styles, shots.frame, shots.sync, shots.lights],
+    reference: [shots.boards, shots.study, shots.reference, shots.notan, shots.values, shots.picker, shots.unit, shots.grid, shots.classes],
+  };
   return [
     {
       url: SITE_URL,
       lastModified,
       changeFrequency: "monthly",
       priority: 1,
-      images: ["launch-2.5.0-poster.jpg", "features/collages.webp", "features/slideshow-layers.webp", "features/appearance.webp"].map(path => `${SITE_URL}/puremac/arras/${path}`),
+      images: [shots.film.poster, shots.devices.src, shots.mac.src, shots.window.src, shots.controls.src, shots.boards.src, shots.inbox.src].map(path => SITE_URL + path),
     },
-    { url: `${SITE_URL}/mac-desktop-customization`, lastModified: "2026-12-03", changeFrequency: "monthly", priority: 0.7, images: ["collages", "appearance", "slideshow-layers"].map(name => `${SITE_URL}/puremac/arras/features/${name}.webp`) },
+    ...Object.keys(launchPages).map(path => ({
+      url: `${SITE_URL}/${path}`, lastModified: HOME_UPDATED, changeFrequency: "monthly", priority: 0.9,
+      images: gallery[path].map(asset => SITE_URL + asset.src),
+    })),
+    { url: `${SITE_URL}/mac-desktop-customization`, lastModified: launchDate, changeFrequency: "monthly", priority: 0.7, images: ["collages", "appearance", "slideshow-layers"].map(name => `${SITE_URL}/puremac/arras/features/${name}.webp`) },
     { url: `${SITE_URL}/guides`, lastModified: GUIDES_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     ...Object.entries(guides).map(([slug, guide]) => ({
       url: `${SITE_URL}/guides/${slug}`,
@@ -38,7 +49,7 @@ export default async function sitemap() {
     { url: `${SITE_URL}/changelog`, lastModified: lastModified, changeFrequency: "monthly", priority: 0.6 },
     ...Object.entries(comparisons).map(([slug, item]) => ({
       url: `${SITE_URL}/vs/${slug}`,
-      lastModified: comparisonDate,
+      lastModified: comparisonRevised,
       changeFrequency: "monthly",
       priority: 0.7,
       images: [`${SITE_URL}/puremac/arras/features/${item.image}.webp`],

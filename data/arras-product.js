@@ -14,7 +14,7 @@ export const arrasPublicArchitectures = metadata.publicRelease.architectures.map
   (architecture) => architectureNames[architecture] ?? architecture
 );
 export const arrasOperatingSystem = `macOS ${Number.parseFloat(metadata.minimumMacOS)} or later`;
-export const arrasArchitectureSummary = `Published download for ${arrasPublicArchitectures.join(
+export const arrasArchitectureSummary = `${metadata.publicRelease.architectures.length > 1 ? "Universal app for" : "Published for"} ${arrasPublicArchitectures.join(
   " and "
 )}${metadata.sourceBuild.intelSupported && !metadata.publicRelease.architectures.includes("x86_64") ? "; Intel supported from source" : ""}`;
 
@@ -25,7 +25,7 @@ export function summarizeArrasProduct(product = arrasProduct) {
   return {
     operatingSystem: `macOS ${Number.parseFloat(product.minimumMacOS)} or later`,
     publicArchitectures,
-    architecture: `Published download for ${publicArchitectures.join(" and ")}${
+    architecture: `${publicArchitectures.length > 1 ? "Universal app for" : "Published for"} ${publicArchitectures.join(" and ")}${
       product.sourceBuild.intelSupported && !product.publicRelease.architectures.includes("x86_64")
         ? "; Intel supported from source"
         : ""

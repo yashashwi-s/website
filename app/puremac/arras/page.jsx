@@ -1,5 +1,6 @@
+import { purchaseOptions } from "./launch";
+import { launchAssets } from "./launch-data";
 import ArrasClient from "./arras-client";
-import { getImageProps } from "next/image";
 import {
   arrasCanonicalUrl,
   arrasProduct,
@@ -14,11 +15,11 @@ import { ARRAS_SUPPORT_EMAIL } from "@/lib/arras-support.mjs";
 const SITE_URL = arrasCanonicalUrl;
 const ARRAS_URL = SITE_URL;
 const OFFICIAL_DMG_URL = `${arrasProduct.repositoryUrl}/releases/latest/download/Arras.dmg`;
-const CONTENT_UPDATED_AT = "2026-12-03";
-const TITLE = "Arras for Mac | Desktop Photo Widgets Without Cropping";
+const CONTENT_UPDATED_AT = "2026-12-12";
+const TITLE = "Arras | Framed Photo Widgets for Mac, iPhone & iPad";
 const DESCRIPTION =
-  "Add uncropped photo widgets to your Mac desktop. Make editable collages, run slideshows, and float reference images. Free download or Mac App Store.";
-const OG_IMAGE = "/puremac/arras/social.jpg";
+  "Frame photos on your Mac desktop, iPhone Home Screen or iPad. Make collages, add a StandBy widget and float reference boards. Free on the App Store.";
+const OG_IMAGE = "/puremac/arras/2.6/launch-social.jpg";
 
 export const revalidate = 3600;
 
@@ -51,13 +52,14 @@ export const metadata = {
     siteName: arrasProduct.name,
     locale: "en_US",
     type: "website",
-    images: [{ url: `${SITE_URL}${OG_IMAGE}`, width: 1200, height: 630, alt: "Arras widgets on a macOS desktop" }],
+    videos: [{ url: SITE_URL + launchAssets.film.src, type: "video/mp4", width: 1440, height: 810 }],
+    images: [{ url: `${SITE_URL}${OG_IMAGE}`, width: 1200, height: 630, alt: "Arras framed photos for Mac, iPhone and iPad" }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: `${SITE_URL}${OG_IMAGE}`, alt: "Arras photo widgets arranged on a macOS desktop" }],
+    images: [{ url: `${SITE_URL}${OG_IMAGE}`, alt: "Arras framed photos for Mac, iPhone and iPad" }],
   },
 };
 
@@ -65,7 +67,8 @@ function ArrasJsonLd({ release, downloads, dateModified, product }) {
   const summary = summarizeArrasProduct(product);
   const installation = getArrasInstallation(product);
   const storeOffer = getArrasAppStoreOffer(product);
-  const downloadUrl = OFFICIAL_DMG_URL;
+  const downloadUrl = storeOffer?.url ?? OFFICIAL_DMG_URL;
+  const pro = storeOffer?.pro;
   const graph = [
     {
       "@type": "WebPage",
@@ -75,6 +78,7 @@ function ArrasJsonLd({ release, downloads, dateModified, product }) {
       description: DESCRIPTION,
       dateModified,
       isPartOf: { "@id": `${SITE_URL}/#website` },
+      video: { "@id": `${ARRAS_URL}#launch-film` },
       mainEntity: { "@id": `${ARRAS_URL}#software` },
     },
     {
@@ -99,14 +103,15 @@ function ArrasJsonLd({ release, downloads, dateModified, product }) {
       "@type": "SoftwareApplication",
       "@id": `${ARRAS_URL}#software`,
       name: product.name,
-      alternateName: [...product.historicalNames, ...(storeOffer ? [product.appStore.listingName] : [])],
+      // "Arras Widgets" was the Mac App Store listing name before 2.6.0.
+      alternateName: [...product.historicalNames, ...(storeOffer ? ["Arras Widgets", product.appStore.listingName] : [])],
       identifier: {
         "@type": "PropertyValue",
         propertyID: "macOS bundle identifier",
-        value: product.bundleIdentifier,
+        value: product.appStore?.bundleIdentifier ?? product.bundleIdentifier,
       },
       sameAs: [product.repositoryUrl, ...(storeOffer ? [storeOffer.url] : [])],
-      softwareHelp: { "@type": "CreativeWork", url: `${ARRAS_URL}/support`, name: "Arras Widgets support" },
+      softwareHelp: { "@type": "CreativeWork", url: `${ARRAS_URL}/support`, name: "Arras support" },
       description: DESCRIPTION,
       url: ARRAS_URL,
       downloadUrl,
@@ -114,49 +119,60 @@ function ArrasJsonLd({ release, downloads, dateModified, product }) {
       releaseNotes: `${product.repositoryUrl}/releases`,
       dateModified,
       applicationCategory: "MultimediaApplication",
-      applicationSubCategory: product.category,
-      processorRequirements: summary.publicArchitectures.join(" or "),
-      operatingSystem: summary.operatingSystem,
+      applicationSubCategory: "Photo widgets",
+      processorRequirements: "Mac: " + summary.publicArchitectures.join(" or "),
+      operatingSystem: [summary.operatingSystem, "iOS 17 or later", "iPadOS 17 or later"],
       isAccessibleForFree: true,
       license: product.license.url,
       screenshot: [
-        `${SITE_URL}/puremac/arras/features/collages.webp`,
-        `${SITE_URL}/puremac/arras/features/slideshow-layers.webp`,
-        `${SITE_URL}/puremac/arras/features/appearance.webp`,
-        `${SITE_URL}/puremac/arras/launch-2.5.0-poster.jpg`,
+        ...[launchAssets.collage, launchAssets.slides, launchAssets.style, launchAssets.study, launchAssets.phone, launchAssets.tablet, launchAssets.mac, launchAssets.inbox].map(asset => SITE_URL + asset.src),
       ],
       image: `${SITE_URL}/puremac/arras-icon.png`,
       author: { "@id": "https://yashashwi.me/#person" },
       publisher: { "@id": "https://yashashwi.me/#person" },
-      offers: [{
+      offers: storeOffer ? [{
+        "@type": "Offer",
+        name: `${storeOffer.listingName} on the App Store`,
+        price: storeOffer.free ? "0" : product.appStore.price.amount,
+        priceCurrency: product.appStore.price.currency,
+        availability: "https://schema.org/InStock",
+        url: storeOffer.url,
+      }, ...(pro ? purchaseOptions(product).map(item => ({
+        "@type": "Offer",
+        name: item.name,
+        description: "One-time in-app purchase. " + item.description,
+        price: item.price,
+        ...(item.price !== item.priceFromDec25USD && { priceValidUntil: "2026-12-24" }),
+        priceCurrency: "USD",
+        availability: "https://schema.org/InStock",
+        url: storeOffer.url,
+      })) : [])] : [{
         "@type": "Offer",
         name: "Free direct download",
         price: "0",
         priceCurrency: "USD",
         availability: "https://schema.org/InStock",
         url: `${ARRAS_URL}/#install`,
-      }, ...(storeOffer ? [{
-        "@type": "Offer",
-        name: "Arras Widgets — Mac App Store edition (US storefront)",
-        price: product.appStore.price.amount,
-        priceCurrency: product.appStore.price.currency,
-        availability: "https://schema.org/InStock",
-        url: storeOffer.url,
-      }] : [])],
+      }],
       featureList: [
         "Uncropped desktop photos at their true aspect ratio",
         "Single photo widgets without creating Apple Photos albums",
         "Editable collages with independent member movement and resizing, captions and labels",
         "Polaroid and Gallery looks with custom mats, borders, shapes and shadows",
         "Copy Appearance without replacing photo content or placement",
-        "Transparent PNG, animated GIF/APNG and muted local video widgets",
+        "Transparent PNG, animated GIF/APNG, Live Photo and muted local video widgets",
         "Linked Photos albums and Finder folders with managed local snapshots",
         "Multi-photo Space slideshows with timed or on-click rotation",
         "Behind Icons, On Desktop, Above Widgets and Floating depth levels",
         "Reference Tools for non-destructive crop, rotation, flips, grayscale, notes and source links",
         "Saved desktop setups, arrangement undo/redo and removal recovery",
         "Explicit .arras layout backups with stored media",
-        "No account; photo content stays local"
+        "Free Googly Eyes for people and pets, with on-device face detection",
+        "Optional Arras Pro: Desktop Decorations, Film Lab, Hanging Frames, Frame Materials and Googly Eyes styles",
+        "Home Screen, Lock Screen and StandBy photo widgets",
+        "Pro iCloud sync of photos, names, notes, looks and crops (Pro with Reference on iPad)",
+        "Pro with Reference adds Mac boards, .pur image import and Study Window, plus value studies, color picking, unit measurements, advanced grids and drawing classes on Mac and iPad",
+        "No Arras account or tracking"
       ],
       ...(downloads?.total > 0
         ? {
@@ -171,20 +187,23 @@ function ArrasJsonLd({ release, downloads, dateModified, product }) {
     {
       "@type": "VideoObject",
       "@id": `${ARRAS_URL}#launch-film`,
-      name: "Arras 2.5.0 — Your own world",
-      description: "Arrange photos into a collage, lock the layout, and see different real Arras desktop setups.",
-      thumbnailUrl: [`${SITE_URL}${OG_IMAGE}`],
-      contentUrl: `${SITE_URL}/puremac/arras/launch-2.5.0.mp4`,
-      uploadDate: "2026-10-18T00:00:00+05:30",
-      duration: "PT10S",
-      isFamilyFriendly: true,
+      name: "Arras 2.6 for Mac, iPhone and iPad",
+      description: "Biscuit follows the cursor with Googly Eyes. See Mac Quick Controls, Pro stickers, snow and film stocks, an iPhone widget flip and iPad Pro with Reference.",
+      transcript: launchAssets.film.transcript,
+      creditText: "Music — Big Rock by Kevin MacLeod (incompetech.com), edited under CC BY 4.0.",
+      thumbnailUrl: [SITE_URL + launchAssets.film.poster],
+      contentUrl: SITE_URL + launchAssets.film.src,
+      uploadDate: launchAssets.film.uploadDate,
+      duration: launchAssets.film.duration,
       publisher: { "@id": "https://yashashwi.me/#person" },
     },
     {
       "@type": "HowTo",
       "@id": `${ARRAS_URL}#install-howto`,
-      name: "How to install Arras from the official GitHub release",
-      description: "Download the free Arras DMG from its official GitHub release, move it to Applications, and confirm the first launch in macOS.",
+      name: storeOffer ? "How to install Arras from the Mac App Store" : "How to install Arras from the official GitHub release",
+      description: storeOffer
+        ? "Get Arras free from the Mac App Store, open it from Applications, and bring widgets over from the direct download with Move to App Store."
+        : "Download the free Arras DMG from its official GitHub release, move it to Applications, and confirm the first launch in macOS.",
       supply: [{ "@type": "HowToSupply", name: `${summary.publicArchitectures.join(" and ")} Mac running ${summary.operatingSystem}` }],
       step: installation.steps.map((step, index) => ({
         "@type": "HowToStep", position: index + 1, ...step, url: `${ARRAS_URL}#install`,
@@ -218,26 +237,18 @@ export default async function ArrasPage() {
   const dateModified = new Date(
     Math.max(Date.parse(CONTENT_UPDATED_AT), Date.parse(release?.publishedAt ?? "1970-01-01"))
   ).toISOString().slice(0, 10);
-  const { props: posterProps } = getImageProps({
-    src: OG_IMAGE,
-    alt: "Arras desktop photo widgets, editable collage, and floating reference on macOS",
-    width: 1470,
-    height: 956,
-    sizes: "(max-width: 800px) calc(100vw - 40px), (max-width: 1260px) calc(100vw - 80px), 1180px",
-    // The poster enters the initial mobile viewport and is the measured LCP.
-    loading: "eager",
-    fetchPriority: "high",
-  });
 
   return (
     <>
+      <link rel="preload" as="image" media="(max-width: 600px)" fetchPriority="high"
+        type="image/avif" imageSrcSet={launchAssets.film.vertical.srcSet.replaceAll(".webp", ".avif")} imageSizes={launchAssets.film.vertical.sizes} />
+      <link rel="preload" as="image" media="(width > 600px)" fetchPriority="high"
+        type="image/avif" imageSrcSet={launchAssets.film.landscape.srcSet.replaceAll(".webp", ".avif")} imageSizes={launchAssets.film.landscape.sizes} />
       <ArrasJsonLd release={release} downloads={downloads} dateModified={dateModified} product={product} />
       <ArrasClient
-        release={release}
         downloads={downloads}
         stars={stars}
         links={links}
-        posterProps={posterProps}
         product={{ ...product, ...summarizeArrasProduct(product) }}
       />
     </>

@@ -1,4 +1,7 @@
 import ArrasReviewCarousel from "./arras-review-carousel";
+import { ArrowUpRight } from "lucide-react";
+
+const stamps = ["poppies", "italy", "cove", "sakura", "island"];
 
 const thread = "https://www.reddit.com/r/macapps/comments/1x8yz99/os_arras_v25_native_macos_desktop_photo_widgets/";
 const comments = [
@@ -59,21 +62,27 @@ const comments = [
 
 export default function ArrasCommunity() {
   return (
-    <section className="ar-wrap ar-community" aria-labelledby="arras-community-heading">
-      <div className="ar-community-heading">
-        <h2 id="arras-community-heading">What people said on Reddit</h2>
-        <a className="ar-text-link" href={thread}>Read the r/macapps discussion <span aria-hidden="true">↗</span></a>
+    <section className="postbox" aria-labelledby="arras-community-heading">
+      <div className="ar-wrap postbox-inner">
+        <header>
+          <h2 id="arras-community-heading">Notes from <em>Reddit.</em></h2>
+          <a href={thread}>Join the discussion <ArrowUpRight size={17} /></a>
+        </header>
+        <ArrasReviewCarousel>
+          {comments.map(({ author, quote, subreddit = "r/macapps", url }, index) => (
+            <figure className="postcard" key={url}>
+              <div className="postage" aria-hidden="true">
+                <img src={`/puremac/arras/2.6/${stamps[index % stamps.length]}-120.webp`} alt="" loading="lazy" />
+              </div>
+              <blockquote cite={url}>“{quote}”</blockquote>
+              <figcaption>
+                <a href={url}>u/{author} <ArrowUpRight size={15} /></a>
+                <span>{subreddit}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </ArrasReviewCarousel>
       </div>
-      <ArrasReviewCarousel count={comments.length}>
-        {comments.map(({ author, quote, subreddit = "r/macapps", url }) => (
-          <figure className="ar-review" key={url}>
-            <blockquote cite={url}><p>{quote}</p></blockquote>
-            <figcaption>
-              <a href={url}>u/{author} · {subreddit} <span aria-hidden="true">↗</span></a>
-            </figcaption>
-          </figure>
-        ))}
-      </ArrasReviewCarousel>
     </section>
   );
 }

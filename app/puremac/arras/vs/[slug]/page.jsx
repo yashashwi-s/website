@@ -1,10 +1,11 @@
+import { launchAssets } from "../../launch-data";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { arrasCanonicalUrl, arrasProduct } from "@/data/arras-product";
-import { getArrasAppStoreOffer } from "@/lib/arras-installation.mjs";
+import { getArrasAppStoreOffer, getArrasWebsiteStoreUrl } from "@/lib/arras-installation.mjs";
 import { getArrasLinks } from "../../arras-links";
 import SupportPage, { supportMetadata } from "../../support-page";
-import { comparisonDate, comparisonPublishedDate, comparisons } from "../comparison-data";
+import { comparisonDate, comparisonPublishedDate, comparisonRevised, comparisons } from "../comparison-data";
 
 export const revalidate = 3600;
 
@@ -15,11 +16,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   if (!Object.hasOwn(comparisons, slug)) notFound();
-  const { title, description, image } = comparisons[slug];
+  const { title, description } = comparisons[slug];
   const pageTitle = `${title} (2026)`.length <= 60 ? `${title} (2026)` : title;
-  return supportMetadata(`vs/${slug}`, pageTitle, description, {
-    ogImage: `/puremac/arras/features/${image}.webp`,
-  });
+  return supportMetadata(`vs/${slug}`, pageTitle, description);
 }
 
 export default async function ComparisonPage({ params }) {
@@ -28,8 +27,9 @@ export default async function ComparisonPage({ params }) {
   const comparison = comparisons[slug];
   const links = await getArrasLinks();
   const storeOffer = getArrasAppStoreOffer(arrasProduct, "site-vs");
+  const storeUrl = getArrasWebsiteStoreUrl(arrasProduct);
   const url = `${arrasCanonicalUrl}/vs/${slug}`;
-  const displayDate = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(comparisonDate));
+  const displayDate = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(comparisonDate));
   const article = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -39,7 +39,7 @@ export default async function ComparisonPage({ params }) {
     headline: comparison.title,
     description: comparison.description,
     datePublished: comparisonPublishedDate,
-    dateModified: comparisonDate,
+    dateModified: comparisonRevised,
     author: {
       "@type": "Person",
       "@id": "https://yashashwi.me/#person",
@@ -65,6 +65,7 @@ export default async function ComparisonPage({ params }) {
       <p className="ar-fine">By <a href={arrasProduct.publisher.url}>{arrasProduct.publisher.name}</a>, maker of Arras. Sources checked <time dateTime={comparisonDate}>{displayDate}</time>.</p>
       <section id="at-a-glance">
         <h2>At a glance</h2>
+        <p>This comparison focuses on Mac. Arras 2.6 also includes <a href="/iphone-ipad">iPhone and iPad widgets</a>. See <a href="/reference">Reference for artists</a> and <a href="/pro">which features cost extra</a>.</p>
         <div className="ar-table-wrap">
           <table className="ar-comparison-table">
             <thead>
@@ -87,9 +88,9 @@ export default async function ComparisonPage({ params }) {
         </div>
       </section>
       <figure className="ar-desktop-shot">
-        <Image src={`/puremac/arras/features/${comparison.image}.webp`} width={1470} height={956}
-          sizes="(max-width: 800px) calc(100vw - 40px), 720px" alt={comparison.imageAlt} />
-        <figcaption>{comparison.caption}</figcaption>
+        {slug === "pureref" ? <img {...launchAssets.boards} loading="lazy" /> : <Image src={`/puremac/arras/features/${comparison.image}.webp`} width={1470} height={956}
+          sizes="(max-width: 800px) calc(100vw - 40px), 720px" alt={comparison.imageAlt} />}
+        <figcaption>{slug === "pureref" ? "The Mac board picker, Float Board and Study Window in Pro with Reference." : comparison.caption}</figcaption>
       </figure>
       {comparison.sections.map(([heading, copy], index) => (
         <section id={`workflow-${index + 1}`} key={heading}><h2>{heading}</h2><p>{copy}</p></section>
@@ -107,13 +108,12 @@ export default async function ComparisonPage({ params }) {
         </p>
       </section>
       <div className="ar-download-actions">
-        <a className="ar-button" href={`${links.home}#install`}>Download Arras free <span aria-hidden="true">↗</span></a>
-        {storeOffer && (
-          <a className="ar-button ar-button-secondary" href={storeOffer.url}
-            aria-label={`Get Arras Widgets on the Mac App Store, ${storeOffer.price}`}>
-            Mac App Store · {storeOffer.price} <span aria-hidden="true">↗</span>
-          </a>
+        {storeOffer ? (
+          <a className="ar-button" href={storeUrl}>Get Arras, free on the Mac App Store <span aria-hidden="true">↗</span></a>
+        ) : (
+          <a className="ar-button" href={`${links.home}#install`}>Get Arras <span aria-hidden="true">↗</span></a>
         )}
+        <a className="ar-button ar-button-secondary" href={arrasProduct.repositoryUrl} referrerPolicy="origin">Source code on GitHub <span aria-hidden="true">↗</span></a>
       </div>
       <p>
         <a href={`${links.home}${comparison.guide[0]}`}>{comparison.guide[1]} →</a>

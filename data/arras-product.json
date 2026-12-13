@@ -7,8 +7,8 @@
     "name": "Yashashwi Singhania",
     "url": "https://yashashwi.me/"
   },
-  "category": "native macOS desktop photo widget",
-  "shortDescription": "Native Mac photo widgets, editable collages and slideshows. Available as Arras Widgets on the Mac App Store, or as a free, open-source direct download.",
+  "category": "Framed photo widgets for Mac, iPhone and iPad",
+  "shortDescription": "Arras puts framed photo widgets on Mac, iPhone and iPad. Make desktop collages, crop Home Screen widgets and study references as you draw.",
   "repositoryDescription": "Native Mac desktop photo widgets, editable collages, slideshows & floating reference images without cropping. Free & open source.",
   "bundleIdentifier": "com.yashashwi.tableau",
   "historicalNames": [
@@ -34,7 +34,7 @@
     ],
     "signing": "developer-id",
     "notarized": true,
-    "version": "2.5.3"
+    "version": "2.6.0"
   },
   "sourceBuild": {
     "sourceUrl": "https://github.com/yashashwi-s/Arras",
@@ -44,23 +44,53 @@
     "spdx": "MIT",
     "url": "https://github.com/yashashwi-s/Arras/blob/main/LICENSE"
   },
-  "telemetry": true,
+  "telemetry": false,
   "featureContractPath": "FEATURES.md",
-  "telemetryStatus": "Limited usage statistics, including a weekly configuration summary",
-  "telemetryDisclosure": "Limited usage and configuration statistics linked by a random installation UUID; no photos, filenames, paths, layouts or personal content.",
+  "telemetryStatus": "App Store edition collects no data; general usage telemetry is removed in 2.6.0",
+  "telemetryDisclosure": "The Mac App Store edition collects no data. General usage and configuration telemetry is removed in 2.6.0; only the final direct-download release sends anonymous migration events: a count each time Move to App Store is chosen and one count when a move completes, each with only the event, its source and the app version (no installation ID or user data). Daily counts are kept for 400 days and running totals without expiry.",
   "appStore": {
     "status": "live",
+    "primaryDistribution": true,
     "target": "ArrasAppStore",
     "bundleIdentifier": "com.yashashwi.arras.appstore",
+    "listingName": "Arras: Photo Widgets",
+    "subtitle": "Picture frames for your screen",
     "price": {
       "currency": "USD",
-      "amount": "4.99"
+      "amount": "0.00",
+      "free": true
+    },
+    "inAppPurchases": {
+      "pro": {
+        "name": "Arras Pro",
+        "priceUSD": "9.99",
+        "type": "one-time",
+        "priceFromDec25USD": "12.99"
+      },
+      "reference": {
+        "name": "Arras Pro with Reference",
+        "priceUSD": "14.99",
+        "type": "one-time",
+        "priceFromDec25USD": "19.99"
+      },
+      "upgrade": {
+        "name": "Reference Upgrade",
+        "priceUSD": "4.99",
+        "type": "one-time",
+        "priceFromDec25USD": "6.99"
+      }
     },
     "sandboxed": true,
     "telemetry": false,
     "updates": "Mac App Store",
-    "releaseMode": "automatic",
+    "releaseMode": "manual",
     "appleId": "6824271927",
-    "listingName": "Arras Widgets"
+    "url": "https://apps.apple.com/app/id6824271927",
+    "customProductPages": {
+      "moveFromDirect": "https://apps.apple.com/app/id6824271927?ppid=move-from-direct&pt=129614402&ct=direct-move&mt=12",
+      "reddit": "https://apps.apple.com/app/id6824271927?ppid=reddit-googly-snow&pt=129614402&ct=reddit&mt=12",
+      "website": "https://apps.apple.com/app/id6824271927?ppid=website-uncropped&pt=129614402&ct=website&mt=12"
+    },
+    "directEditionStatus": "final-release-no-further-updates"
   }
 }

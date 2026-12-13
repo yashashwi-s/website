@@ -5,7 +5,10 @@ const gifGuide = "guides/animated-gif-and-video-on-mac-desktop";
 const arrasSource = ["Arras feature documentation", "https://github.com/yashashwi-s/Arras/blob/main/FEATURES.md"];
 
 export const comparisonPublishedDate = "2026-11-25";
+// When competitor sources were last checked (shown on each page).
 export const comparisonDate = "2026-12-03";
+// When the Arras side of the comparisons last changed (2.6 content).
+export const comparisonRevised = "2026-12-18";
 
 export const comparisons = {
   "apple-photos-widget": {
@@ -59,7 +62,7 @@ export const comparisons = {
     rows: [
       ["Desktop focus", "Uncropped photos, slideshows, floating references, and editable collages.", "Broad widget suite including clocks, timers, notes, calendars, and photos."],
       ["Image arrangement", "Move and resize each picture in a collage, then move the whole group by its background.", "Offers a Photos widget alongside Video and customizable desktop stickers."],
-      ["How to get it", "Free MIT-licensed download or a one-time Mac App Store purchase.", "Free to start with additional widgets available through in-app purchases."],
+      ["How to get it", "Free on the Mac App Store, with optional Arras Pro; MIT-licensed source.", "Free to start with additional widgets available through in-app purchases."],
     ],
     sections: [
       ["Start with the kind of desktop you want", "If you want a desktop dashboard with a clock, timers, notes and a few pictures, WidgetWall covers more of that checklist in one place. If the pictures are the composition, Arras gives them the most room to work. Set each image’s size and look, keep its proportions, and decide which pictures should move together."],
@@ -77,9 +80,9 @@ export const comparisons = {
     imageAlt: "Arras showing a desktop slideshow and a separate reference set to Floating",
     caption: "The Floating reference is independent from the slideshow on the desktop.",
     rows: [
-      ["Working surface", "Independent desktop widgets or grouped editable collages directly on macOS.", "Dedicated zoomable infinite canvas for large reference collections."],
-      ["Above your work", "Set any widget or collage to Floating while other photos stay on the desktop.", "Offers Always on Top and a documented free-floating mode."],
-      ["Platforms", "Native macOS (Apple Silicon & Intel); free open-source or Mac App Store.", "Mac, Windows and Linux."],
+      ["Working surface", "Independent desktop images, editable collages and floating boards. With Pro with Reference, Mac can import PNG and JPEG pictures from .pur files, excluding layout, notes and drawings.", "Dedicated zoomable infinite canvas for large reference collections."],
+      ["Above your work", "Set any widget or collage to Floating for free. Pro with Reference adds a resizable Study Window with adjustable opacity and board navigation.", "Offers Always on Top and a documented free-floating mode."],
+      ["Platforms", "Mac, iPhone and iPad. Pro with Reference includes Mac boards, iPad Reference, three to five values, color picking, unit measurements, square and diagonal grids and drawing classes.", "Mac, Windows and Linux."],
     ],
     sections: [
       ["Keep a few references within reach", "A palette, a sketch and a crop of your current brief often work best as small windows next to the work itself. In Arras, set each to Floating, give it a note or source link, and keep it where you want it. The rest of your desktop can keep its photos or slideshows at another layer."],
@@ -99,10 +102,10 @@ export const comparisons = {
     rows: [
       ["Photo source", "Add a single photo, a Finder folder, clipboard image, or Photos album.", "Create a widget for a single picture, a slideshow or a Photos album."],
       ["Layout & layers", "Free aspect ratio sizing, editable collages, and Floating depth above apps.", "System widget gallery sizes on the desktop layer."],
-      ["Platforms", "Runs on both Apple Silicon and Intel Macs with macOS 14 or later.", "Available on macOS, iOS and visionOS. The Mac app requires Apple Silicon."],
+      ["Platforms", "Apple Silicon and Intel Macs with macOS 14+, iPhone and iPad with iOS or iPadOS 17+.", "Available on macOS, iOS and visionOS. The Mac app requires Apple Silicon."],
     ],
     sections: [
-      ["Which kind of photo widget fits your desktop?", "Photo Widget is a good fit if you want a picture among the widgets you already use or if you want the same app on your iPhone. For a desktop with a tall portrait beside a wide photograph, Arras gives each picture its own dimensions and position."],
+      ["Which kind of photo widget fits your desktop?", "Photo Widget is a good fit if you want a picture among the widgets you already use in the macOS grid. Both apps also run on iPhone. For a desktop with a tall portrait beside a wide photograph, Arras gives each picture its own dimensions and position."],
       ["How to arrange photos as a group", "In Arras, add the photos you want to keep together and drag one onto the other to start a collage. Place a caption near the picture it describes. Move the collage by its background, then adjust one member if the layout needs a little more space."],
       ["If your desktop is usually covered by other apps", "Start with a single photo and choose the Floating layer. This keeps the image available above your work and lets you retain another photo in the desktop layer. If you just want an album visible when you reveal the desktop, either app can make sense."],
     ],
@@ -124,7 +127,7 @@ export const comparisons = {
     sections: [
       ["When WidgetKit is a good fit", "Vatsal Vaghasiya’s PhotoWidget is a good option when a photo should live in the same system widget grid as Weather or Calendar. You can select an exact picture, choose how it scales, and create a separate widget that shuffles a collection."],
       ["When the widget should follow the image", "A tall portrait may look best with a tall window, and a panorama may need a much wider one. Arras uses independent windows so those two pieces can be resized and arranged by hand. Set one to Floating if it should stay next to an app while the other remains on the desktop."],
-      ["Choose the license and installation you prefer", "Both projects have MIT-licensed source. Arras offers a signed and notarized direct download as well as an optional Mac App Store edition. See each project’s installation instructions for how to install and update the release you choose."],
+      ["Choose the license and installation you prefer", "Both projects have MIT-licensed source. Arras is free on the Mac App Store, which is where it receives updates; its final direct download stays on GitHub. See each project’s installation instructions for how to install and update the release you choose."],
     ],
     guide: [photosGuide, "Set up uncropped photo widgets"],
     sources: [["PhotoWidget source and documented features", "https://github.com/Vatsal057/PhotoWidget"], ["Arras installation guide", "https://tryarras.tech/#install"], arrasSource],
@@ -132,14 +135,14 @@ export const comparisons = {
   "photostickies": {
     name: "PhotoStickies",
     title: "Arras vs PhotoStickies for Mac desktop",
-    description: "Compare Arras and PhotoStickies on macOS: modern editable collages, Finder folder slideshows, GIF/video widgets, and saved setups vs. classic image stickies.",
+    description: "Compare Arras and PhotoStickies on macOS: editable collages, Finder folder slideshows, GIF/video widgets, and saved setups vs. classic image stickies.",
     image: "appearance",
     imageAlt: "Modern styled Arras photo widgets with custom shapes and frames on a Mac desktop",
     caption: "Arras brings modern macOS 14+ frames, editable collages, slideshows, and saved setups to borderless desktop photos.",
     rows: [
       ["Core focus", "Uncropped photo widgets, editable collages, slideshows, GIF/video, and floating references.", "Classic floating image windows and live webcam/URL image feeds."],
       ["Styling & layout", "Polaroid/Gallery frames, mats, masks, alignment guides, and saved desktop setups.", "Minimal floating frames with basic sizing and opacity."],
-      ["Modern macOS", "Built for macOS 14+ (Apple Silicon & Intel) with Shortcuts and notarized releases.", "Long-standing utility last updated in 2021 on the Mac App Store."],
+      ["Modern macOS", "Built for macOS 14+ (Apple Silicon & Intel) with Shortcuts, updated through the Mac App Store.", "Long-standing utility last updated in 2021 on the Mac App Store."],
     ],
     sections: [
       ["If you liked PhotoStickies’ borderless freedom", "PhotoStickies earned loyal Mac fans by letting you stick any picture anywhere on screen without a fixed widget grid. Arras keeps that same borderless, true-aspect-ratio freedom while adding modern macOS 14+ support, Apple Silicon native performance, editable photo collages, linked Finder folder slideshows, and saved desktop setups."],
@@ -157,13 +160,13 @@ export const comparisons = {
     imageAlt: "Uncropped Arras desktop photo collages with glass and paper styling on macOS",
     caption: "Arras keeps your Mac desktop focused on uncropped photos and collages with no subscription or account.",
     rows: [
-      ["Pricing & account", "Free MIT-licensed download or one-time $4.99 Mac App Store purchase; no account.", "Freemium with subscription/in-app purchases for premium themes and packs."],
+      ["Pricing & account", "Free on the Mac App Store; optional one-time Arras Pro; no account or subscription.", "Freemium with subscription/in-app purchases for premium themes and packs."],
       ["Photo proportions", "True aspect ratio windows plus editable live collages and floating depth.", "Fixed WidgetKit grid sizes geared toward themed aesthetic packs."],
-      ["Widget scope", "Native Mac photo widgets, slideshows, GIFs/videos, and visual references.", "Broad aesthetic widget catalog across iOS, iPadOS, and macOS (clocks, calendars, quotes)."],
+      ["Widget scope", "Mac desktop photos, slideshows and references, plus framed widgets on iPhone and iPad.", "Broad aesthetic widget catalog across iOS, iPadOS, and macOS (clocks, calendars, quotes)."],
     ],
     sections: [
-      ["Themed widget suites vs. native photo craft", "Color Widgets is popular for matching iPhone, iPad, and Mac themes with clocks, calendars, and stylized icons. If you specifically want real photographs on your Mac desktop without forced cropping, subscriptions, or accounts, Arras is purpose-built for macOS."],
-      ["Local privacy and one-time ownership", "Arras stores your photos locally on your Mac with no account sign-in. Choose the free open-source direct download or support independent development with a single one-time purchase on the Mac App Store."],
+      ["Themed widget suites vs. native photo craft", "Color Widgets is popular for matching iPhone, iPad, and Mac themes with clocks, calendars, and stylized icons. If you specifically want real photographs on your Mac desktop without forced cropping, subscriptions, or accounts, Arras offers independent Mac desktop frames and matching mobile looks."],
+      ["Local privacy and one-time ownership", "Arras stores your photos locally on your Mac with no account sign-in. It is free on the Mac App Store, its source code is open, and the optional Arras Pro unlock is a single one-time purchase rather than a subscription."],
     ],
     guide: [gifGuide, "Put an animated GIF or video on your Mac desktop"],
     sources: [["Color Widgets on the App Store", "https://apps.apple.com/us/app/color-widgets/id1531594277"], arrasSource],
@@ -182,7 +185,7 @@ export const comparisons = {
     ],
     sections: [
       ["Dedicated screenshot power tool vs. desktop visual workspace", "ScreenFloat 2 is purpose-built for people who take dozens of screenshots a day and want OCR, annotations, redaction, and an organized Shots Browser synced across devices. Arras is built for keeping visual references, photos, and editable collages as part of your Mac desktop, with optional screen-region capture and PDF pinning when you need them."],
-      ["When to pick Arras", "Choose Arras if you want a free open-source (or $4.99 one-time App Store) native Mac app that handles both everyday desktop photo widgets/collages and floating reference images without switching tools."],
+      ["When to pick Arras", "Choose Arras if you want a free, open-source native Mac app from the Mac App Store that handles both everyday desktop photo widgets/collages and floating reference images without switching tools."],
     ],
     guide: [referenceGuide, "Pin a floating reference image above windows on Mac"],
     sources: [["ScreenFloat 2 by Eternal Storms", "https://eternalstorms.at/ScreenFloat/"], arrasSource],
@@ -209,14 +212,14 @@ export const comparisons = {
   "cozy": {
     name: "Cozy",
     title: "Arras vs Cozy for aesthetic Mac desktop widgets",
-    description: "Compare Arras and Cozy on Mac: uncropped native photo widgets, live collages, and one-time/free ownership vs. curated aesthetic desktop theme packs.",
+    description: "Compare Arras and Cozy on Mac: uncropped native photo widgets, live collages, and a free app with optional one-time Pro vs. curated aesthetic theme packs.",
     image: "collages",
     imageAlt: "Aesthetic Mac desktop setup with editable Arras photo collages and framed photos",
     caption: "Arras lets you build an aesthetic Mac desktop around your own uncropped photos and collages.",
     rows: [
       ["Design approach", "Uncropped photo widgets, Polaroid/Gallery frames, and live editable collages.", "Curated aesthetic desktop packages with matching wallpapers, folder icons, and themed widgets."],
       ["Photo flexibility", "Any aspect ratio, Finder folder slideshows, animated GIFs/videos, and Floating depth.", "Stylized retro/postcard frames focused on preset visual themes."],
-      ["Pricing & license", "Free MIT-licensed open-source download or one-time $4.99 Mac App Store purchase.", "Commercial aesthetic suite with paid theme/app access."],
+      ["Pricing & license", "Free on the Mac App Store with MIT-licensed source; optional one-time Arras Pro.", "Commercial aesthetic suite with paid theme/app access."],
     ],
     sections: [
       ["Curated theme packs vs. your own photography", "Cozy is popular on r/macsetups for cohesive one-click aesthetic setups combining matching wallpapers, folder icons, and stylized widgets. Arras is built for people who want their own photographs, artwork, GIFs, and references to stay uncropped and freely arranged, with Polaroid, Gallery, Glass, and Paper looks you can tailor yourself."],

@@ -1,7 +1,8 @@
+import { launchAssets } from "../../launch-data";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { arrasCanonicalUrl, arrasProduct } from "@/data/arras-product";
-import { getArrasAppStoreOffer } from "@/lib/arras-installation.mjs";
+import { getArrasAppStoreOffer, getArrasWebsiteStoreUrl } from "@/lib/arras-installation.mjs";
 import { getArrasLinks } from "../../arras-links";
 import SupportPage, { supportMetadata } from "../../support-page";
 import { guidePublishedDate, guides } from "../guide-data";
@@ -16,9 +17,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const guide = Object.hasOwn(guides, slug) ? guides[slug] : null;
   if (!guide) notFound();
-  return supportMetadata(`guides/${slug}`, `${guide.title} | Arras`, guide.description, {
-    ogImage: `/puremac/arras/features/${guide.image}.webp`,
-  });
+  return supportMetadata(`guides/${slug}`, `${guide.title} | Arras`, guide.description);
 }
 
 export default async function GuidePage({ params }) {
@@ -27,10 +26,11 @@ export default async function GuidePage({ params }) {
   if (!guide) notFound();
   const links = await getArrasLinks();
   const storeOffer = getArrasAppStoreOffer(arrasProduct, "site-guide");
+  const storeUrl = getArrasWebsiteStoreUrl(arrasProduct);
   const path = `guides/${slug}`;
   const url = `${arrasCanonicalUrl}/${path}`;
   const updated = guide.updated ?? guidePublishedDate;
-  const displayDate = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(updated));
+  const displayDate = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(updated));
   const article = {
     "@type": "Article",
     "@id": `${url}#article`,
@@ -78,6 +78,10 @@ export default async function GuidePage({ params }) {
     <p className="ar-fine">By <a href={arrasProduct.publisher.url}>{arrasProduct.publisher.name}</a>, the maker of Arras. Updated <time dateTime={updated}>{displayDate}</time>.</p>
     {guide.quickAnswer && <p><strong>Quick answer:</strong> {guide.quickAnswer}</p>}
     <figure className="ar-desktop-shot"><Image src={`/puremac/arras/features/${guide.image}.webp`} width={1470} height={956} sizes="(max-width: 800px) 100vw, 900px" alt={guide.alt} /><figcaption>{guide.caption}</figcaption></figure>
+    {slug === "reference-images-on-mac-desktop" && <figure className="ar-desktop-shot">
+      <img {...launchAssets.study} loading="lazy" />
+      <figcaption>Study Window in Pro with Reference lets you step through a board and adjust opacity. <a href="/reference">See the study tools →</a></figcaption>
+    </figure>}
     {guide.sections.map(section => (
       <section id={section.id} key={section.id}>
         <h2>{section.title}</h2>
@@ -102,15 +106,16 @@ export default async function GuidePage({ params }) {
       </section>
     ))}
     <div className="ar-download-actions">
-      <a className="ar-button" href={`${links.home}#install`}>Download Arras free <span aria-hidden="true">↗</span></a>
-      {storeOffer && (
-        <a className="ar-button ar-button-secondary" href={storeOffer.url}
-          aria-label={`Get Arras Widgets on the Mac App Store, ${storeOffer.price}`}>
-          Mac App Store · {storeOffer.price} <span aria-hidden="true">↗</span>
-        </a>
+      {storeOffer ? (
+        <a className="ar-button" href={storeUrl}>Get Arras, free on the Mac App Store <span aria-hidden="true">↗</span></a>
+      ) : (
+        <a className="ar-button" href={`${links.home}#install`}>Get Arras <span aria-hidden="true">↗</span></a>
       )}
+      <a className="ar-button ar-button-secondary" href={arrasProduct.repositoryUrl} referrerPolicy="origin">Source code on GitHub <span aria-hidden="true">↗</span></a>
     </div>
-    <p className="ar-fine"><a href={arrasProduct.documentation.featureContractUrl} referrerPolicy="origin">Arras feature documentation ↗</a> · <a href={links.faqs}>Setup questions</a> · <a href={links.support}>Edition support</a> · <a href={links.security}>Privacy and permissions</a></p>
+    <p className="ar-fine"><a href={arrasProduct.documentation.featureContractUrl} referrerPolicy="origin">Arras feature documentation ↗</a> · <a href={links.faqs}>Setup questions</a> · <a href={links.support}>Support</a> · <a href={links.security}>Privacy and permissions</a></p>
+    <h2>More in Arras 2.6</h2>
+    <p>Click the menu bar icon for Quick Controls to move and resize desktop photos. Right-click for the full menu. <a href="/iphone-ipad">Add framed widgets on iPhone and iPad</a> or <a href="/reference">build a floating Mac reference board</a>.</p>
     <h2>More desktop workflows</h2><p><a href={links.guides}>Browse all Arras guides</a></p><ul>{Object.entries(guides).filter(([key]) => key !== slug).map(([key, value]) => <li key={key}><a href={`${links.home}guides/${key}`}>{value.title}</a></li>)}</ul>
   </SupportPage>;
 }

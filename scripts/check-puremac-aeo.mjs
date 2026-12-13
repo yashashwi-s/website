@@ -49,7 +49,7 @@ const arrasPaths = [
   "/sitemap.xml",
   "/llms.txt",
   "/favicon.ico",
-  "/puremac/arras/launch-2.5.0-poster.jpg",
+  "/puremac/arras/2.6/social.jpg",
 ];
 const arrasResponses = await Promise.all(
   arrasPaths.map(async (path) => {
@@ -141,7 +141,7 @@ for (const [path, body] of [["/", arrasHtml], ["/faq", faqHtml], ["/security", s
   }
 }
 const howTo = jsonLdBlocks.flatMap(block => block["@graph"] ?? [block]).find(node => node["@type"] === "HowTo");
-check(howTo?.step?.length === 4, "Install HowTo must include download, Applications, open, and first-launch confirmation");
+check(howTo?.step?.length === 4, "Install HowTo must include the Store listing, Get, open, and moving an existing library");
 for (const step of howTo?.step ?? []) check(visibleText(arrasHtml).includes(step.text), `Install schema step must match visible instructions: ${step.name}`);
 const faqBlocks = [...faqHtml.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].map(match => JSON.parse(match[1]));
 const faq = faqBlocks.find(block => block["@type"] === "FAQPage");
@@ -158,7 +158,7 @@ for (const entry of faq?.mainEntity ?? []) {
   for (const paragraph of entry.acceptedAnswer.text.split("\n\n")) check(visibleText(faqHtml).includes(paragraph.replace(/\s+/g, " ")), `FAQ schema answer must match visible copy: ${entry.name}`);
 }
 check((faqHtml.match(/<details(?:\s|>)/g) ?? []).length === faq?.mainEntity?.length, "Visible FAQ count must match its structured data");
-for (const fact of [metadata.publicRelease.notarized ? "notarized by Apple" : "not notarized by Apple", "not sandboxed", "does not upload", "GitHub", "Vercel Analytics", "does not verify a Developer ID signature"]) {
+for (const fact of [metadata.publicRelease.notarized ? "notarized by Apple" : "not notarized by Apple", "not sandboxed", "does not upload", "GitHub", "Vercel Analytics", "Developer ID signature", "Data Not Collected"]) {
   check(securityHtml.replace(/<[^>]*>/g, "").includes(fact), `Security page is missing: ${fact}`);
 }
 check(!securityHtml.includes("xattr -dr"), "Security page must not lead users to a quarantine bypass");
@@ -214,16 +214,17 @@ check(arrasSitemap.includes("<lastmod>"), "Arras /sitemap.xml is missing a fresh
 
 const arrasLlms = arrasPages["/llms.txt"].body;
 check(arrasLlms.startsWith("# Arras"), "Arras /llms.txt must start with the product identity");
-check(arrasLlms.includes("## Direct-download distribution facts"), "Arras /llms.txt must identify direct-download distribution facts");
-check(arrasLlms.includes("## Free direct download and first launch"), "Arras /llms.txt must explain direct-download installation");
-check(arrasLlms.includes("## Mac App Store edition: Arras Widgets") && arrasLlms.includes("no Arras usage statistics"), "Arras /llms.txt must distinguish the live Store edition and its privacy");
+check(arrasLlms.includes(`## Final direct download (${metadata.publicRelease.version})`), "Arras /llms.txt must identify the final direct-download release");
+check(arrasLlms.includes("## Installation and first launch"), "Arras /llms.txt must explain installation");
+check(arrasLlms.includes("## Mac App Store edition (primary)") && arrasLlms.includes("Data Not Collected") && arrasLlms.includes("Arras Pro"), "Arras /llms.txt must describe the free Store edition, its privacy and Arras Pro");
+check(/not part of \d+\.\d+\.\d+/.test(arrasLlms), "Arras /llms.txt must say planned features are not shipped");
 check(arrasLlms.includes("## Citation guidance"), "Arras /llms.txt must include citation guidance");
 check(
   arrasPages["/favicon.ico"].response.headers.get("content-type")?.startsWith("image/"),
   "Arras favicon must return an image"
 );
 check(
-  arrasPages["/puremac/arras/launch-2.5.0-poster.jpg"].response.headers.get("content-type")?.startsWith("image/"),
+  arrasPages["/puremac/arras/2.6/social.jpg"].response.headers.get("content-type")?.startsWith("image/"),
   "Arras Open Graph image must return an image"
 );
 
@@ -239,7 +240,7 @@ if (!arrasOnly) {
 const nodes = jsonLdBlocks.flatMap(block => block["@graph"] ?? [block]);
 const software = nodes.find(node => node["@type"] === "SoftwareApplication");
 check(software?.url === arrasBaseUrl, "Arras SoftwareApplication must identify its official website");
-check([].concat(software?.offers || []).some(offer => offer.url === `${arrasBaseUrl}/#install` && offer.price === "0"), "Arras free offer must lead to the official installation section");
+check([].concat(software?.offers || []).some(offer => offer.url === `https://apps.apple.com/app/id${metadata.appStore.appleId}` && offer.price === "0"), "Arras free offer must lead to the Mac App Store listing");
 check(faqHtml.includes('id="how-to-use"'), "Arras FAQ usage guide is missing");
 check(arrasHtml.includes('id="install"'), "Arras first-party installation section is missing");
 const iconHref = arrasHtml.match(/<link[^>]+rel="icon"[^>]+href="([^"]+)"/)?.[1];

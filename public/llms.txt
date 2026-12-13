@@ -1,6 +1,6 @@
 # Yashashwi Singhania
 
-> The official portfolio of Yashashwi Singhania, creator of Arras and an IIT (BHU) dual-degree student building native macOS apps, systems software and reinforcement-learning projects.
+> The official portfolio of Yashashwi Singhania, creator of Arras and SonoKeep and an IIT (BHU) dual-degree student building native macOS apps, systems software and reinforcement-learning projects.
 
 ## Portfolio
 - [Selected work](https://yashashwi.me/#work): Projects, source repositories, experience, and achievements.
@@ -8,13 +8,19 @@
 - [GitHub](https://github.com/yashashwi-s): Public source repositories and contributions.
 
 ## Featured Project: Arras
-- [Arras desktop photo widgets for Mac](https://tryarras.tech/): The portfolio's primary project. Uncropped photos, editable collages, slideshows, placement layers, linked Photos albums and folders, GIF/APNG and muted video widgets, reference tools and saved desktop setups.
-- [Arras Widgets on the Mac App Store](https://apps.apple.com/app/id6824271927): One-time US$4.99 purchase; local prices may vary. Buying supports independent development. Apple manages updates, the app is sandboxed, and this edition sends no Arras usage statistics. The free direct download remains available.
-- [Arras support](https://tryarras.tech/support): Setup, library migration and purchase help from the developer.
+- Arras 2.6 supports Mac, iPhone and iPad in one listing. See https://tryarras.tech/iphone-ipad for framed widgets, https://tryarras.tech/reference for artist tools and https://tryarras.tech/pro for prices and purchase eligibility.
+- [Arras desktop photo widgets for Mac](https://tryarras.tech/): The portfolio's primary project. Uncropped photos, editable collages, slideshows, placement layers, linked Photos albums and folders, GIF/APNG, Live Photo and muted video widgets, reference tools, saved desktop setups and Googly Eyes.
+- [Arras: Photo Widgets for Mac, iPhone and iPad](https://apps.apple.com/app/id6824271927): Free. Optional Arras Pro is a one-time purchase; local prices may vary. Apple manages updates, the app is sandboxed, and it collects no data. Version 2.6.0 is the final direct-download release; new features ship only in the App Store edition.
+- [Arras support](https://tryarras.tech/support): Setup, moving a library from the direct download, and Arras Pro help from the developer.
 - [Arras source and GitHub stars](https://github.com/yashashwi-s/Arras): MIT-licensed source, release history and the repository's Star action.
 
+## Featured Project: SonoKeep
+- [SonoKeep](https://sonokeep.com/): A free, open-source Mac music player for local libraries and lossless audio.
+- [SonoKeep source](https://github.com/yashashwi-s/sonokeep): Swift, Core Audio and SQLite.
+- [SonoKeep changelog](https://sonokeep.com/changelog): Release history.
+
 ## Other macOS Work
-- [Fadeo](https://puremac.yashashwi.me/fadeo): Rule-driven workflow audio for macOS; includes features and licensing details.
+- [Fadeo](https://puremac.yashashwi.me/fadeo) (archived): Rule-driven workflow audio for macOS.
 - [PureMac](https://puremac.yashashwi.me/): The catalog of independent, open-source Mac apps.
 
 ## Further Documentation

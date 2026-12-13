@@ -18,6 +18,16 @@ const nextConfig = {
       // These filenames are editable: cache briefly, never mark them immutable.
       source: '/:asset(.*\\.(?:png|jpg|jpeg|webp|avif|svg|gif|mp4|webm))',
       headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+    }, {
+      // Baseline browser protections for every response. Framing is limited to
+      // this site; a full Content-Security-Policy still needs a report-only trial.
+      source: '/:path*',
+      headers: [
+        { key: 'X-Content-Type-Options', value: 'nosniff' },
+        { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+        { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
+      ],
     }];
   },
   async redirects() {
@@ -36,6 +46,13 @@ const nextConfig = {
         destination: 'https://tryarras.tech/security',
         statusCode: 301,
       })),
+      // Old privacy paths go straight to the policy in one hop.
+      ...['/arras', '/puremac/arras'].flatMap(base => ['privacy', 'privacy-policy'].map(path => ({
+        source: `${base}/${path}`,
+        has: siteHosts,
+        destination: 'https://tryarras.tech/security',
+        statusCode: 301,
+      }))),
       ...['/arras', '/puremac/arras'].map(base => ({
         source: `${base}/faqs`,
         has: siteHosts,
@@ -52,6 +69,13 @@ const nextConfig = {
         source,
         has: arrasHost,
         destination: 'https://tryarras.tech/security',
+        statusCode: 301,
+      })),
+      ...['/refund', '/refunds'].map(source => ({
+        // Refunds are handled by Apple; support explains how to ask.
+        source,
+        has: arrasHost,
+        destination: 'https://tryarras.tech/support#updates',
         statusCode: 301,
       })),
       {

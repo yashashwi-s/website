@@ -1,140 +1,176 @@
-import Image from "next/image";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { ArrasNavigation, ArrasFooter } from "./arras-navigation";
-import ArrasDemo from "./arras-demo";
-import { ArrasDownloadLink } from "./arras-attribution";
+import ArrasDesk from "./arras-desk";
+import ProShowcase from "./arras-pro";
+import { Pricing, SyncPrivacy, Badge } from "./launch";
+import { launchAssets } from "./launch-data";
+import ReferenceStory, { MobileStory } from "./arras-upcoming";
+import { GooglyTour } from "./arras-eyes";
+import ArrasDemo, { FeatureClip } from "./arras-demo";
 import ArrasStar from "./arras-star";
 import ArrasAnswer from "./arras-answer";
 import ArrasCommunity from "./arras-community";
 import ArrasNextPreview from "./arras-next-preview";
+import ArrasMoveOffer from "./arras-move-offer";
+import { ArrasDownloadLink } from "./arras-attribution";
 import { comparisons } from "./vs/comparison-data";
 import { guides } from "./guides/guide-data";
 import { arrasFaqs } from "@/lib/arras-faqs.mjs";
 import { getArrasStoreFaqs } from "@/lib/arras-support.mjs";
-import { getArrasInstallation, getArrasAppStoreOffer } from "@/lib/arras-installation.mjs";
+import {
+  getArrasInstallation,
+  getArrasAppStoreOffer,
+  getArrasWebsiteStoreUrl,
+  getArrasMoveStoreUrl,
+} from "@/lib/arras-installation.mjs";
 import "./arras.css";
+import "./arras-home.css";
+import "./arras-showcase.css";
 
-function DesktopShot({ src, alt, caption }) {
-  return <figure className="ar-desktop-shot"><a href={src} aria-label={`Enlarge: ${caption}`}><Image src={src} width={1470} height={956} sizes="(max-width: 800px) calc(100vw - 40px), 1180px" alt={alt} /></a><figcaption>{caption}<span aria-hidden="true">↗</span></figcaption></figure>;
-}
+function DesktopTour({ links }) {
+  const tools = [
+    { id: "collages", title: "Editable collages", image: "collage", text: "Combine photos, a transparent PNG, GIF or APNG, Live Photos and muted local video. Move a whole collage by its background. Drag a single picture to rearrange it, add a caption, or pull it out of the group. Choose System Glass, White Polaroid, Gallery, Ink or Transparent. Adjust the spacing or place labels in an installed or imported font.", href: `${links.guides}/mac-desktop-collage` },
+    { id: "workflows", title: "Slideshows & layers", image: "slides", text: "Use Arras as a digital photo frame app on Mac. Run a Space slideshow from a Photos album or Finder folder. Keep an offline copy, change the order and interval, or advance with a double-click. Dynamic keeps each picture’s size and position. Fixed fills one frame. Choose Behind Icons, On Desktop, Above Widgets or Floating. Pin a PDF page or screenshot above your work and use Reference Tools for crop, notes and source links.", href: `${links.guides}/reference-images-on-mac-desktop` },
+    { id: "appearance", title: "Frames & shapes", image: "style", text: "Keep a single photo uncropped at its true aspect ratio. Start with Print or Warm Paper. Choose a circle, squircle or arch. Adjust the mat, tilt, shadow, gradient border, edge fade and opacity. Copy Appearance reuses the look on another photo.", href: `${links.guides}/photo-on-mac-desktop-without-cropping` },
+    { id: "setups", title: "Setups & backups", image: "backup", text: "Name a layout, duplicate it or restore your previous desktop after a switch. Recover the last removal even after relaunch. Export an .arras backup to merge or replace a layout on another Mac.", href: "/faq#controls-and-limits" },
+    { id: "your-controls", title: "Privacy & controls", image: "privacy", text: "Hide photos during calls or in full screen. Set a global shortcut or use Shortcuts to add photos, change opacity, show or hide a widget and step through a slideshow. The Mac App Store edition collects no data.", href: links.security },
+  ];
 
-function StoreOffer({ offer }) {
-  if (!offer) return null;
-  return <div className="ar-store-offer">
-    <a href={offer.url} aria-label="Get Arras Widgets on the Mac App Store">
-      <Image src="/puremac/arras/mac-app-store-badge.svg" width={156} height={52} alt="Download on the App Store" unoptimized />
-    </a>
-    <div className="ar-store-details">
-      <p><strong>Arras Widgets · {offer.price}</strong><br />One-time purchase · Local prices may vary.</p>
-      <p className="ar-store-supporters">Backed by 30+ supporters</p>
-    </div>
-  </div>;
-}
-
-export default function ArrasClient({ release, downloads, stars, links, posterProps, product }) {
-  const SOURCE = product.repositoryUrl;
-  const download = links.download;
-  const installation = getArrasInstallation(product);
-  const storeOffer = getArrasAppStoreOffer(product);
   return (
-    <main id="arras-page">
+    <section className="ar-wrap photo-tour" id="details" aria-labelledby="tour-title">
+      <div className="tour-copy">
+        <h2 id="tour-title">Photos on <em>your Mac.</em></h2>
+        <p>A photo widget for Mac takes the shape of your picture. Drop a portrait or a panorama onto the desktop without cropping it. The compact Mac window brings your photos together. Open Quick Controls from the menu bar to move, resize or hide a frame.</p>
+        <div className="tour-tools">
+          {[[launchAssets.window, "Compact window"], [launchAssets.controls, "Quick Controls"]].map(([shot, title]) => (
+            <details key={title} className="tour-feature" name="arras-tour">
+              <summary>{title}<ChevronDown size={19} /></summary>
+              {shot === launchAssets.controls ? <>
+                <p>Drag a print in the map, pinch to resize and hold Command to bypass snapping. Switch setups or step through a slideshow. Right-click the menu bar icon for the full menu.</p>
+                <FeatureClip name="map" label="Move a print in Quick Controls" />
+              </> : <p>Find a widget in the list or grid. Search, filter or select several photos to align, distribute and nudge them. Open a print to edit its look, position, photo or double-click action.</p>}
+              <a className="tour-shot" href={shot.src} aria-label={`Enlarge ${title} screenshot`}>
+                <img {...shot} loading="lazy" />
+              </a>
+            </details>
+          ))}
+          <GooglyTour />
+          {tools.map(tool => (
+            <details className="tour-feature" name="arras-tour" id={tool.id} key={tool.id}>
+              <summary>{tool.title}<ChevronDown size={19} /></summary>
+              {tool.id === "workflows" && <><span id="slideshows" /><span id="layers" /></>}
+              <p>{tool.text}</p>
+              <a href={tool.href}>Read the guide <ArrowUpRight size={15} /></a>
+              {tool.id === "your-controls" && <a href={launchAssets.setup.src}>View Preferences <ArrowUpRight size={15} /></a>}
+              <a className="tour-shot" href={launchAssets[tool.image].src} aria-label={`Enlarge ${tool.title} screenshot`}>
+                <img {...launchAssets[tool.image]} loading="lazy" />
+              </a>
+            </details>
+          ))}
+        </div>
+      </div>
+      <figure className="launch-shot">
+        <img {...launchAssets.mac} loading="lazy" />
+        <figcaption>Photos in their own shape are free · <a href="/pro">Walnut, brass, film and stickers need Pro</a></figcaption>
+      </figure>
+    </section>
+  );
+}
+
+function Install({ product, storeUrl, storeOffer, stars, downloads, links }) {
+  const installation = getArrasInstallation(product);
+  const moveUrl = getArrasMoveStoreUrl(product);
+  const version = product.publicRelease.version;
+  const source = product.repositoryUrl;
+  return (
+    <section id="install" className="ar-wrap photo-install">
+      <div>
+        <img className="install-icon" loading="lazy" src="/puremac/arras/2.6/install-icon.webp" width="98" height="98" alt="" />
+        <h2>Get <em>Arras.</em></h2>
+        <p>{product.operatingSystem} · {product.publicArchitectures.join(" and ")}<br />iOS 17+ · iPadOS 17+</p>
+        {storeOffer && <a className="install-badge" href={storeUrl} aria-label="Get Arras, free on the Mac App Store">
+          <img src="/puremac/arras/mac-app-store-badge.svg" width="172" height="56" alt="Download on the App Store" />
+        </a>}
+        <p className="install-direct">
+          <ArrasDownloadLink href={links.download}>Free Mac download (.dmg) ↓</ArrasDownloadLink>
+          <span className="ar-fine">Version {version}, signed and notarized. It is the final direct release: it keeps working, and new features come through the App Store.</span>
+        </p>
+      </div>
+      <div className="install-info">
+        <h3>Free on the App Store</h3>
+        <p>Get Arras on all three devices with the same Apple Account. On Mac, photos, slideshows, collages, saved setups and backups are free. Double-click a new photo to flip it over, or give a pet a pair of eyes that follow your pointer.</p>
+        <p>Look for the Free label in Decorations and the photo inspector to see which Pro effects are free this season.</p>
+        <a href="#googly-eyes">Try Googly Eyes ↑</a>
+        <details><summary>Installation <ChevronDown size={18} /></summary>
+          <ol>{installation.steps.map(step => <li key={step.name}>{step.text}</li>)}</ol>
+          <a href={links.security}>Security &amp; Privacy →</a>
+        </details>
+        <details><summary>Moving from the direct download <ChevronDown size={18} /></summary>
+          <p>Choose Move to App Store… in the Arras menu to bring your widgets, collages and slideshows with you. Version {version} is the final direct release. It keeps working, with future updates available through the Mac App Store.</p>
+          <ArrasMoveOffer className="ar-fine" />
+          {moveUrl && <a href={moveUrl}>Move to the Mac App Store edition ↗</a>}
+          <p>{installation.verification}</p>
+          <a href={`${links.security}#first-launch`}>{installation.helpLabel}</a>
+        </details>
+        <details><summary>Source code on GitHub <ChevronDown size={18} /></summary>
+          <p>Arras is open source under the {product.license.spdx} License.</p>
+          <ArrasStar repository={source} stars={stars} />
+          <p><a href={`${source}/releases`} referrerPolicy="origin">Release notes and earlier downloads ↗</a></p>
+          {downloads?.total > 0 && <p className="ar-fine">{new Intl.NumberFormat("en-US").format(downloads.total)}{downloads.isLowerBound ? "+" : ""} GitHub asset downloads, including repeat downloads.</p>}
+        </details>
+      </div>
+    </section>
+  );
+}
+
+export default function ArrasClient({ downloads, stars, links, product }) {
+  const storeOffer = getArrasAppStoreOffer(product);
+  const storeUrl = getArrasWebsiteStoreUrl(product);
+  const answers = [
+    ...arrasFaqs.filter(({ id }) => ["exact-photo", "free-open-source", "collages"].includes(id)),
+    ...getArrasStoreFaqs(product).filter(({ id }) => ["mobile-widgets", "reference-boards", "direct-edition"].includes(id)),
+  ];
+  return (
+    <main id="arras-page" className="arras-home">
       <ArrasNavigation links={links} />
-      <header id="arras-content" tabIndex={-1} className="ar-wrap ar-hero">
-        <div>
-          <p className="ar-label ar-hero-eyebrow">
-            <span>Arras for Mac · {product.publicRelease.version}</span>
-            <span className="ar-eyebrow-sep" aria-hidden="true">·</span>
-            <a className="ar-next-anchor" href="#coming-next">Preview the widget suite</a>
-          </p>
-          <h1>Photo widgets <br />for Mac. <br /><em>Keep the whole picture.</em></h1>
+      <header id="arras-content" tabIndex={-1} className="film-hero">
+        <div className="film-copy">
+          <p className="launch-kicker">Arras 2.6 &nbsp; / &nbsp; Photo widgets</p>
+          <h1>Your photos.<br /><em>Your Mac.</em></h1>
+          <p>Photo widgets that frame each picture uncropped on your desktop. Now on <a href="/iphone-ipad">iPhone and iPad</a>, too.</p>
+          <Badge product={product} />
+          <small>Free on the App Store · <a href="/pro">Optional Pro features</a> · <ArrasDownloadLink href={links.download}>Free Mac download</ArrasDownloadLink></small>
         </div>
-        <div className="ar-hero-copy">
-          <p>Put photos on your Mac desktop at their natural proportions. Arrange editable collages, create slideshows, and float a reference image above your apps.</p>
-          <StoreOffer offer={getArrasAppStoreOffer(product, "site-hero")} />
-          {storeOffer && <p className="ar-purchase-note">Buy once. Support independent development.<br /><span>Updates through Apple. No Arras usage statistics.</span></p>}
-          <div className="ar-download-actions">
-            <ArrasDownloadLink className={`ar-button${storeOffer ? " ar-button-secondary" : ""}`} href={download}>Free direct download <span aria-hidden="true">↙</span></ArrasDownloadLink>
-            <ArrasStar repository={SOURCE} stars={stars} />
-          </div>
-          <p className="ar-fine">Free direct download · Open source · No Arras account</p>
-          <p className="ar-fine">{product.operatingSystem} · {product.architecture}</p>
-          <a className="ar-text-link" href={links.security}>Security &amp; Privacy →</a><br />
-          <a className="ar-text-link" href="#install">{product.publicRelease.notarized ? "Installation →" : "First time installing? Read this first →"}</a>
-        </div>
+        <ArrasDemo />
       </header>
-      <ArrasDemo posterProps={posterProps} setupUrl={`${links.faqs}#how-to-use`} />
-
-      <section className="ar-wrap ar-section ar-showcase" id="details">
-        <div className="ar-split" id="collages"><div><p className="ar-label">01 / Editable collages</p><h2>Better together. <br /><em>Still your own.</em></h2></div><div className="ar-feature-copy"><p className="ar-intro">A collage holds your pictures together without flattening them into one image. Glass, paper or an open canvas. A caption, wherever it belongs.</p><p>Drag the background to move the group. Move or resize a photo on its own; the boundary grows and shrinks with it. Add and remove members, give each its own look, then lock the arrangement when it feels right.</p><p><a href={`${links.home}guides/mac-desktop-collage`}>Make an editable desktop collage →</a></p></div></div>
-        <DesktopShot src="/puremac/arras/features/collages.webp" alt="Arras on a Mac desktop: three individually framed photos inside a paper collage, with a second transparent group and editable captions." caption="One arrangement. Individual photos. Paper and transparent collage styles." />
-      </section>
-
-      <section className="ar-wrap ar-section ar-showcase" id="workflows">
-        <div className="ar-split"><div><p className="ar-label">02 / Slideshows &amp; layers</p><h2>A changing view. <br /><em>A steady reference.</em></h2></div><p className="ar-intro">Let one widget cycle through a collection while another stays exactly where you need it. Your desktop can be a moodboard and a useful place to work.</p></div>
-        <DesktopShot src="/puremac/arras/features/slideshow-layers.webp" alt="A real Arras desktop with a three-image slideshow and a separate photo marked Floating in Settings, against a warm sand-dune wallpaper." caption="A three-photo slideshow beside a separate Floating reference." />
-        <div className="ar-feature-pair"><article id="slideshows"><p className="ar-label">Let the picture change</p><h3>Your Space slideshow, in rotation.</h3><p>Advance on double-click or on a timer. Add, remove and reorder images in Edit Slideshow. Dynamic sizing keeps each picture’s proportions; Fixed sizing deliberately fills one frame. Link a Photos album or Finder folder to keep a collection current.</p></article><article id="layers"><p className="ar-label">Choose its place</p><h3>Pin a photo on your Mac desktop.</h3><p>Keep a picture on the desktop or set Depth to Floating for a reference above app windows. Choose Behind Icons or Above Widgets for other placements. A collage controls depth and Space pinning for its whole group; standalone settings return when a photo leaves it.</p><p><a href={`${links.guides}/reference-images-on-mac-desktop`}>How to pin a photo above other windows →</a></p><p className="ar-layer-legend">Behind Icons <span> / </span> On Desktop <span> / </span> Above Widgets <span> / </span> Floating</p></article></div>
-      </section>
-
-      <section className="ar-wrap ar-section ar-showcase" id="appearance">
-        <div className="ar-split"><div><p className="ar-label">03 / Make it yours</p><h2>A frame of mind. <br /><em>Not a fixed grid.</em></h2></div><div className="ar-feature-copy"><p className="ar-intro">Tall portraits. Wide panoramas. A single photo, uncropped and at its true aspect ratio.</p><p>Start with Polaroid or Gallery, then make the mat, border, shape, shadow and tilt your own. Copy Appearance carries the style to another photo without replacing its content or position.</p><p><a href={`${links.home}guides/photo-on-mac-desktop-without-cropping`}>Keep the whole picture →</a></p></div></div>
-        <DesktopShot src="/puremac/arras/features/appearance.webp" alt="Arras photo widgets with independent rounded, elliptical and arched shapes and carefully arranged collage captions on a real Mac desktop." caption="Independent photo shapes, frames and placement. One desktop that feels like you." />
-        <div className="ar-feature-pair ar-small-features"><article><h3>Motion, when you want it.</h3><p>Transparent PNGs, animated GIF/APNG images and muted local video widgets fit into the same desktop. Hidden media pauses; your still photos stay still.</p></article><article><h3>A reference, with context.</h3><p>Reference Tools adds non-destructive crop, rotation, flips, grayscale, a note and a source link. Screenshot and PDF commands can be enabled in Preferences → Menu bar.</p><p><a href={`${links.guides}/reference-images-on-mac-desktop#context`}>Keep notes and links with a reference →</a></p></article><article><h3>Keep the arrangement.</h3><p>Save named setups before experimenting. Undo moves, resizing and membership changes, recover the latest removal, or export a portable .arras backup with stored media.</p></article><article><h3>Your media, close at hand.</h3><p>Import from Finder, Photos, the clipboard or drag-and-drop. Managed local copies keep saved photos available when the original source is disconnected.</p></article></div>
-        <p className="ar-gallery-note"><a href={links.guide}>Build an aesthetic Mac desktop with photos, collages and widgets →</a></p>
-      </section>
-
-      <section className="ar-wrap ar-section" id="your-controls">
-        <div className="ar-split"><div><p className="ar-label">Native. Local. Yours.</p><h2>The details <br /><em>are yours, too.</em></h2></div><p className="ar-intro">Set snapping, shortcuts and update checks in Preferences. Use Privacy to choose when widgets hide, review permissions and understand the limited statistics. Your photo content stays on your Mac.</p></div>
-        <div className="ar-settings-gallery">{[
-          ["preferences", "Preferences", "Snapping, shortcuts and verified updates, together.", "Arras Preferences with native sections for everyday behavior, alignment, the desktop shortcut and update scheduling."],
-          ["privacy", "Privacy", "Clear controls. Honest limits. Your photos stay local.", "Arras Privacy with screen-sharing compatibility limits, optional automatic hiding and macOS permission controls."],
-        ].map(([name,title,caption,alt])=><figure key={name}><a href={`/puremac/arras/features/${name}.webp`} aria-label={`Enlarge ${title} screenshot`}><Image src={`/puremac/arras/features/${name}.webp`} width={1094} height={1501} sizes="(max-width: 650px) calc(100vw - 60px), 520px" alt={alt} /></a><figcaption><h3>{title}</h3><p>{caption}</p></figcaption></figure>)}</div>
-        <p className="ar-gallery-note"><a href={links.security}>Read what stays local, what connects, and what the privacy controls can do →</a></p>
-      </section>
-
-      <section id="install" className="ar-wrap ar-section">
-        <div className="ar-split">
-          <div>
-            <p className="ar-label">A place for your photos. A choice of editions.</p>
-            <h2>Make yourself <br /><em>at home.</em></h2>
-            <p className="ar-intro">Buying Arras Widgets supports my work on Arras. Get Apple-managed installation and updates, a sandboxed app and no Arras usage statistics. The free, open-source direct download is here too. Your photos stay on your Mac.</p>
-            <StoreOffer offer={getArrasAppStoreOffer(product, "site-download")} />
-            <div className="ar-download-actions"><ArrasDownloadLink className="ar-button ar-button-secondary" href={download}>Free direct download <span aria-hidden="true">↙</span></ArrasDownloadLink><ArrasStar repository={SOURCE} stars={stars} /></div>
-            <p className="ar-fine">{`v${product.publicRelease.version}`}{downloads?.total ? ` · ${new Intl.NumberFormat("en-US").format(downloads.total)}${downloads.isLowerBound ? "+" : ""} GitHub asset downloads` : ""}</p>
-            {downloads?.isLowerBound && <p className="ar-fine">Includes a recorded minimum from earlier releases, plus subsequent GitHub downloads. Downloads are not unique users or installations.</p>}
-            <p className="ar-fine"><a href={links.support}>Support &amp; edition differences →</a> · <a href={links.security}>Security &amp; Privacy →</a></p>
-            <a className="ar-text-link" href={`${SOURCE}/releases`} referrerPolicy="origin">Direct-download release notes ↗</a>
-          </div>
-          <div className="ar-install-notes">
-            {storeOffer && <div className="ar-store-install"><h3>From the Mac App Store</h3><p>Get <a href={getArrasAppStoreOffer(product, "site-download").url}>Arras Widgets</a>, then open it on your Mac. Its controls live in the menu bar. Apple manages your purchase and updates. This edition is sandboxed and sends no Arras usage statistics.</p><p><strong>One purchase, for the family.</strong> With Family Sharing enabled, up to six family members can use Arras Widgets. <a href="https://support.apple.com/guide/mac-help/share-purchases-family-sharing-group-mchlc2b37692/mac">How Family Sharing works ↗</a></p></div>}
-            <h3>Install the free direct download</h3>
-            <ol className="ar-steps">{installation.steps.map(step => <li key={step.name}>{step.text}</li>)}</ol>
-            <a className="ar-text-link" href={`${links.security}#first-launch`}>{installation.helpLabel}</a>
-          </div>
+      <MobileStory />
+      <DesktopTour links={links} />
+      <ArrasDesk />
+      {storeOffer?.pro && <ProShowcase pro={storeOffer.pro} storeUrl={storeUrl} version={product.publicRelease.version} />}
+      <ReferenceStory />
+      <SyncPrivacy />
+      <Pricing product={product} />
+      <ArrasCommunity />
+      <section className="ar-wrap photo-questions" id="how-to-use">
+        <div id="controls-and-limits">
+          <h2 id="faq-heading">Good to <em>know.</em></h2>
+          <a href={links.faqs}>All questions →</a>
+          <a href={links.support}>Get support →</a>
+          <a id="security-and-privacy" href={links.security}>Security &amp; Privacy →</a>
+        </div>
+        <div>
+          {answers.map(faq => <ArrasAnswer key={faq.id} {...faq} id={`quick-${faq.id}`} />)}
+          <details><summary>Mac photo widget guides <ChevronDown size={18} /></summary>
+            <a href={links.guide}>Desktop setup guide →</a>
+            {Object.entries(guides).map(([slug, guide]) => <a key={slug} href={`${links.guides}/${slug}`}>{guide.title} →</a>)}
+          </details>
+          <details><summary>Compare Mac photo widgets <ChevronDown size={18} /></summary>
+            {Object.entries(comparisons).map(([slug, comparison]) => <a key={slug} href={`${links.home}vs/${slug}`}>Arras vs {comparison.name} →</a>)}
+          </details>
         </div>
       </section>
-      <ArrasNextPreview storeOffer={getArrasAppStoreOffer(product, "site-next")} />
-      <ArrasCommunity />
-
-      <section className="ar-wrap ar-comparison-links" aria-labelledby="arras-guides-heading">
-        <h2 id="arras-guides-heading">Mac &amp; MacBook photo widget guides</h2>
-        <ul>{Object.entries(guides).map(([slug, guide]) => (
-          <li key={slug}><a href={`${links.home}guides/${slug}`}>{guide.title} <span aria-hidden="true">→</span></a></li>
-        ))}</ul>
-      </section>
-
-      <section className="ar-wrap ar-comparison-links" aria-labelledby="arras-comparison-heading">
-        <h2 id="arras-comparison-heading">Compare Mac photo widgets</h2>
-        <ul>{Object.entries(comparisons).map(([slug, comparison]) => (
-          <li key={slug}><a href={`${links.home}vs/${slug}`}>Arras vs {comparison.name} <span aria-hidden="true">↗</span></a></li>
-        ))}</ul>
-      </section>
-
-      <section className="ar-wrap ar-faq ar-quick-answers" aria-labelledby="quick-answers-heading">
-        <p className="ar-label">Before you get started</p>
-        <h2 id="quick-answers-heading">A few quick answers.</h2>
-        {[...arrasFaqs.filter(({ id }) => ["exact-photo", "free-open-source", "collages"].includes(id)), ...getArrasStoreFaqs(product).filter(({ id }) => id === "support-development")].map(faq => <ArrasAnswer key={faq.id} {...faq} id={`quick-${faq.id}`} />)}
-        <p className="ar-fine"><a className="ar-text-link" href={links.faqs}>All questions, setup steps and privacy details →</a></p>
-      </section>
-      <section className="ar-wrap ar-help" aria-label="Help and information"><div id="how-to-use"><span id="controls-and-limits" /><a id="faq-heading" href={links.faqs}>FAQs &amp; getting started <span>→</span></a><p>Adding photos, arranging your desktop, and the details that matter.</p></div><div><a href={links.support}>Support, from the developer <span>→</span></a><p>Something not quite right? Get help with Arras Widgets, purchases, or the free download.</p><a className="ar-text-link" id="security-and-privacy" href={links.security}>Security &amp; Privacy →</a></div></section>
+      <Install {...{ product, storeUrl, storeOffer, stars, downloads, links }} />
+      <ArrasNextPreview storeOffer={storeOffer} storeUrl={storeUrl} />
       <ArrasFooter links={links} />
     </main>
   );

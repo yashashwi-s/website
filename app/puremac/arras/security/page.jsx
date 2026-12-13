@@ -10,7 +10,7 @@ import { ARRAS_SUPPORT_EMAIL } from "@/lib/arras-support.mjs";
 
 const supportEmail = ARRAS_SUPPORT_EMAIL;
 
-export const metadata = supportMetadata("security", "Arras Security, Privacy & macOS Notarization | Open Source", "Verify Arras on Mac: Apple-notarized MIT open-source build, local-only photo storage, checksum verification, and the sandboxed Mac App Store edition.");
+export const metadata = supportMetadata("security", "Arras Security, Privacy & macOS Notarization | Open Source", "Learn what Arras stores on Mac, iPhone and iPad, how optional iCloud sync works and what the final direct download sends during migration.");
 
 export default async function SecurityPage() {
   const [links, product] = await Promise.all([getArrasLinks(), getArrasProduct()]);
@@ -19,20 +19,20 @@ export default async function SecurityPage() {
   const releaseApi = `https://api.github.com/repos/${new URL(source).pathname.slice(1)}/releases/latest`;
   const installation = getArrasInstallation(product);
   return (
-    <SupportPage links={links} active="security" label="Security & privacy" title={<>Your photos. <br /><em>Your choice.</em></>} intro="Open source. Photos stored locally. No account or advertising. The free direct download is published from the public GitHub repository."
+    <SupportPage links={links} active="security" label="Security & privacy" title={<>Your photos. <br /><em>Your choice.</em></>} intro="Open source. Photos stored locally. No account or advertising. The Mac App Store edition is sandboxed and collects no data."
       sections={[["at-a-glance", "At a glance"], ["first-launch", "First launch on macOS"], ["permissions", "Permissions"], ["local-data", "Your photos"], ["connections", "Connections & updates"], ["telemetry", "App statistics"], ["capture-privacy", "Screen sharing"], ["download-trust", "For technical users"], ["website", "This website"], ["contact", "Contact & privacy requests"]]}>
       <section id="at-a-glance">
-        <h2>Open source. Photos stay local.</h2>
-        <p>The direct download is free, <a referrerPolicy="origin" href={product.license.url}>MIT-licensed open-source software</a>. Its <a referrerPolicy="origin" href={source}>source is public</a>, and the download button on this site redirects to the <a referrerPolicy="origin" href={product.publicRelease.sourceUrl}>official yashashwi-s/Arras GitHub Release</a>.</p>
-        <p>The sandboxed edition distributed through TestFlight or the Mac App Store keeps a separate library, uses Apple-managed updates and excludes Arras usage statistics. It does not replace the free direct download.</p>
-        <p>Arras does not upload your photos. The app has no account and embeds no advertising or third-party crash-reporting SDK. Normal photo widgets need neither Full Disk Access nor Accessibility permission.</p>
+        <h2>Local by default.</h2>
+        <p>Arras is free, <a referrerPolicy="origin" href={product.license.url}>MIT-licensed open-source software</a>, and its <a referrerPolicy="origin" href={source}>source is public</a>. New builds come from the Mac App Store as {product.appStore?.listingName ?? "Arras"}. Apple signs, sandboxes and updates that edition; it keeps its own library and its App Store privacy label is Data Not Collected.</p>
+        <p>The final direct download ({product.publicRelease.version}) and earlier releases stay on the <a referrerPolicy="origin" href={`${source}/releases`}>official yashashwi-s/Arras GitHub Releases</a> page, marked as replaced by the Mac App Store edition. The direct download receives no further updates and keeps working.</p>
+        <p>Arras does not upload photos to its own servers. Googly Eyes face and pet detection, Film Lab, Frame Materials, Hanging Frames and Desktop Decorations run on your Mac. The app has no account and embeds no advertising or third-party crash-reporting SDK. Normal photo widgets need neither Full Disk Access nor Accessibility permission.</p>
       </section>
       <section id="first-launch">
         <h2>The first launch on macOS</h2>
-        <p><strong>Arras Widgets from the Mac App Store:</strong> install and open it through Apple. Its controls appear in your menu bar; Apple manages Store updates. The DMG steps below apply to the free direct download.</p>
+        <p><strong>Arras from the Mac App Store:</strong> click Get on the listing, then open Arras from Applications. Its controls appear in your menu bar, and Apple manages updates. The DMG steps below apply only to the final direct download.</p>
         <p>{installation.verification}</p>
         <ol className="ar-steps">
-          <li>Download the DMG from this website’s button or the <a referrerPolicy="origin" href={product.publicRelease.sourceUrl}>official GitHub Release</a>.</li>
+          <li>Download the DMG from the <a referrerPolicy="origin" href={product.publicRelease.sourceUrl}>official GitHub Release</a>.</li>
           <li>Open the DMG, drag Arras into Applications, and try opening Arras.</li>
           <li>{installation.approval}</li>
         </ol>
@@ -42,24 +42,29 @@ export default async function SecurityPage() {
         <h2>You choose what to share</h2>
         <p>Import pictures from Finder, drag and drop, the clipboard or the Photos picker. Individual selection passes Arras the pictures you choose. Linking a Photos collection requests Photos library access so the album can refresh. A linked Finder folder uses access to the folder you choose. Full Disk Access is not required.</p>
         <p>The optional Capture Screen Region command uses macOS’s interactive screenshot tool in the direct download and ScreenCaptureKit in the sandboxed edition. Only your selected region is captured after the selection controls close; Screen Recording approval relates to that feature. Ordinary photo widgets do not need Screen Recording or Accessibility permission. Arras does not continuously capture your screen.</p>
+        <p>Googly Eyes uses Apple Vision on your Mac to find faces of people and pets in the photos you turn it on for. Face detection runs entirely on your Mac.</p>
         <p>Launch at Login is optional in both editions. The direct download also offers optional update notifications. These controls are in Preferences.</p>
       </section>
       <section id="local-data">
-        <h2>Your pictures stay on your Mac</h2>
-        <p>The direct download stores photo copies and layouts in <code>~/Library/Application Support/PhotoWidget/</code>. TestFlight and App Store copies store them inside their own app container. Importing an existing library requires an explicit folder selection in Preferences; it does not change the original library. Arras does not upload your photos. macOS may download a selected iCloud photo so you can import it.</p>
+        <h2>Your device and private iCloud storage</h2>
+        <p>Arras stores the library on each device. Sync is off by default. If you turn it on, Apple stores photos, looks, names, notes and crops in your private iCloud database. Use the same Apple Account on all your devices. On Mac, choose Add → From iPhone &amp; iPad… to manage incoming photos. On mobile, use Settings in Library.</p>
+        <p>To recognize past paid buyers, the Mac app can also leave a purchase marker in private iCloud storage. App Store purchase checks go to Apple. The seasonal Free labels on Mac use a public list from GitHub.</p>
+        <p>The direct download stores photo copies and layouts in <code>~/Library/Application Support/PhotoWidget/</code>. TestFlight and App Store copies store them inside their own app container. Arras does not upload photos to its own servers. macOS may download a selected iCloud photo so you can import it.</p>
+        <p>Moving from the direct download starts with Move to App Store…, which hands the library folder to the App Store edition. Review the counts and choose Bring them over. Arras lists missing or damaged items and leaves the previous library intact. Removing the old app or its library always asks first.</p>
         <p>Saved Setups and removal recovery keep arrangements on this Mac. Exported <code>.arras</code> backups include your stored pictures and layout. Keep your original photos separately: imported copies may be downsampled or re-encoded. You choose where to save or share a backup.</p>
       </section>
       <section id="connections">
         <h2>Updates follow your edition</h2>
-        <p>Your photos and layouts work offline. The direct download connects to GitHub to check for new releases and download updates; your pictures and layout are not part of those requests. Preferences can also read the public GitHub star count, cached for an hour without cookies, credentials or an installation ID. Opening a project or announcement link visits that destination in your browser.</p>
-        <p>TestFlight manages beta updates, and the Mac App Store manages updates for Store purchases. The sandboxed app does not download or install its own executable updates.</p>
+        <p>Your photos and layouts work offline. In the Mac App Store edition, updates, Arras Pro purchases and restores, and the check for an earlier paid purchase go directly to Apple. The direct download connects to GitHub to check for new releases and download updates; your pictures and layout are not part of those requests. Preferences can also read the public GitHub star count, cached for an hour without cookies, credentials or an installation ID. Opening a project or announcement link visits that destination in your browser.</p>
+        <p>TestFlight manages beta updates, and the Mac App Store manages updates for Store installs. The sandboxed app does not download or install its own executable updates.</p>
         <p>In the direct download, automatic installation is on by default, with daily checks. Turn it off to review updates before installation, or choose Never to stop scheduled checks while keeping Check Now available. Both installation modes follow the frequency selected in Settings.</p>
       </section>
       <section id="telemetry">
         <h2>App statistics depend on your edition</h2>
-        <p>The sandboxed TestFlight and App Store edition does not collect or send Arras usage statistics. Apple separately manages TestFlight feedback and distribution diagnostics.</p>
-        <p>The direct download of Arras 2.5.3 sends limited configuration counts and first-use or version milestones. Configuration summaries are weekly. A random installation UUID links reports from the same installation; reports do not contain photos, filenames, paths, notes, layouts or desktop contents.</p>
-        <p>The direct download has no in-app opt-out switch in this version. Reports are not a live-online-user counter. <a href={links.privacyDetails}>Read the identifiers, exact data and retention details →</a></p>
+        <p>The sandboxed TestFlight and App Store edition does not collect or send Arras usage statistics; its App Store privacy label is Data Not Collected. Apple separately manages TestFlight feedback and distribution diagnostics.</p>
+        <p>Arras {product.publicRelease.version} removed weekly configuration and usage reports. The final direct download sends anonymous migration counts to tryarras.tech: one each time you choose Move to App Store (from the farewell sheet, the banner or the menu), and one, only once, when the App Store edition finishes importing your widgets. Each contains only the event, where it came from and the app version. There is no installation identifier, photo, file name or personal data, so events can’t be linked to a person or to each other.</p>
+        <p>The website adds each event to daily counts, kept for 400 days, and to running totals with no expiry. Counts are stored with our hosting providers (Vercel and a managed Redis database). Request addresses are not stored with them.</p>
+        <p>Older 2.5 direct downloads used a different reporting system. <a href={links.privacyDetails}>Read the identifiers, exact data and retention details →</a></p>
         <ArrasTelemetryDetails installation={installation} links={links} />
       </section>
       <section id="capture-privacy">
@@ -72,7 +77,7 @@ export default async function SecurityPage() {
         <details>
           <summary>Direct-download signing, storage, and update validation</summary>
           <p>{installation.signingSummary}{product.publicRelease.signing === "ad-hoc" && " It has no Developer ID certificate."} The direct download uses the hardened runtime and is not sandboxed; it runs with your account’s normal access, subject to macOS privacy controls. This allows the in-place updater to replace the app bundle.</p>
-          <p>The updater validates HTTPS, the release version, minimum macOS version, SHA-256, the extracted app’s bundle identifier, and its advertised version before installing. It does not verify a Developer ID signature. The update feed and checksums are published through the same GitHub infrastructure as the release files.</p>
+          <p>The updater validates HTTPS, the release version, minimum macOS version, SHA-256, the extracted app’s Developer ID signature and team, its bundle identifier, and its advertised version before installing. The update feed and checksums are published through the same GitHub infrastructure as the release files. {product.publicRelease.version} is the final direct release, so no newer direct build will be offered.</p>
           <p>It removes quarantine from the validated replacement and keeps the previous app until the new version reports a successful startup, allowing rollback if replacement or startup fails. <a referrerPolicy="origin" href={securityPolicy}>Read the security policy ↗</a></p>
         </details>
         <details>
@@ -95,7 +100,7 @@ export default async function SecurityPage() {
           <p>If you allow Google Analytics, this site uses analytics cookies and sends browsing activity to Google to measure traffic. Advertising features are disabled. Use these controls to change your choice. <a href="https://policies.google.com/technologies/partner-sites">How Google uses this data</a>.</p>
           <ArrasGoogleAnalyticsPreferences />
         </div>
-        <p>Download links pass through this site before redirecting to GitHub. They record a short source label or referring hostname and a coarse browser category in Vercel Runtime Logs. The first source is kept in this browser tab’s session storage; no cookie or visitor identifier is added. The custom event excludes full referring URLs, IP addresses and raw user-agent strings. Hosting providers still receive normal connection information. Logs follow the hosting provider’s retention limits.</p>
+        <p>Legacy direct download links pass through this site before redirecting to GitHub. They record a short source label or referring hostname and a coarse browser category in Vercel Runtime Logs. The first source is kept in this browser tab’s session storage; no cookie or visitor identifier is added. The custom event excludes full referring URLs, IP addresses and raw user-agent strings. Hosting providers still receive normal connection information. Logs follow the hosting provider’s retention limits.</p>
         <p>Daily Arras page and download-request totals also retain short referring-host and UTM campaign labels for up to 90 days. No IP address, full referring URL, cookie, visitor identifier or raw user-agent string is added to these counters. An event allowance bounds stored requests; a service failure can leave gaps. Historical Vercel reports cover the shared portfolio project, and its paid UTM export is not enabled.</p>
         <p>These are download requests, not unique people, completed transfers or installations. Known automated requests are marked separately, and HEAD and prefetch requests are excluded. The GitHub star count is fetched by the server and cached for up to an hour; opening GitHub sends only this site’s origin as the referrer. No app installation identifier is joined to these website measurements.</p>
       </section>

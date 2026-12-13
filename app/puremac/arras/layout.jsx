@@ -1,8 +1,20 @@
 "use client";
 
+import localFont from "next/font/local";
 import Script from "next/script";
 import { useSyncExternalStore } from "react";
 import { ArrasGoogleAnalytics } from "./google-analytics";
+
+const sans = localFont({
+  src: "./fonts/dm-sans.woff2", variable: "--arras-sans", weight: "400 700",
+});
+const serif = localFont({
+  src: [
+    { path: "./fonts/instrument.woff2", style: "normal" },
+    { path: "./fonts/instrument-italic.woff2", style: "italic" },
+  ],
+  variable: "--arras-serif", adjustFontFallback: "Times New Roman",
+});
 
 function subscribeToHostname() {
   return () => {};
@@ -17,7 +29,7 @@ export default function ArrasLayout({ children }) {
 
   return (
     <>
-      {children}
+      <div className={`${sans.variable} ${serif.variable}`} style={{display: "contents"}}>{children}</div>
       {showAnalytics && (
         <>
           <Script

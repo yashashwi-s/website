@@ -1,109 +1,106 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { Pause, Play, X } from "lucide-react";
+import { launchAssets } from "./launch-data";
 
-export default function ArrasDemo({ posterProps, setupUrl }) {
-  const demoRef = useRef(null);
-  const manuallyPaused = useRef(false);
-  const [demoPlaying, setDemoPlaying] = useState(false);
-  const [demoHasFrame, setDemoHasFrame] = useState(false);
-  const [allowAutoplay, setAllowAutoplay] = useState(false);
-  const [demoNearViewport, setDemoNearViewport] = useState(false);
-  const [pageVisible, setPageVisible] = useState(true);
+const { film } = launchAssets;
+const narrow = "(max-width: 600px)";
+const base = "/puremac/arras/2.6/";
 
-  useEffect(() => {
-    const demo = demoRef.current;
-    let frameRequest = null;
-    const cancelFrame = () => {
-      if (frameRequest !== null) demo.cancelVideoFrameCallback(frameRequest);
-      frameRequest = null;
-    };
-    const revealFrame = () => {
-      cancelFrame();
-      // `play` only changes paused state; keep the poster until a frame is presented.
-      if (demo.requestVideoFrameCallback) {
-        frameRequest = demo.requestVideoFrameCallback(() => {
-          frameRequest = null;
-          setDemoHasFrame(true);
-        });
-      } else if (demo.readyState >= 2) {
-        setDemoHasFrame(true);
-      }
-    };
-    const resetFrame = () => {
-      cancelFrame();
-      setDemoHasFrame(false);
-      setDemoPlaying(false);
-    };
-    demo.addEventListener("playing", revealFrame);
-    demo.addEventListener("emptied", resetFrame);
-    demo.addEventListener("error", resetFrame);
-    return () => {
-      cancelFrame();
-      demo.removeEventListener("playing", revealFrame);
-      demo.removeEventListener("emptied", resetFrame);
-      demo.removeEventListener("error", resetFrame);
-    };
-  }, []);
+function MusicCredit() {
+  return <>Music — <a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Big%20Rock.mp3">“Big Rock”</a> by Kevin MacLeod (incompetech.com), edited for this video under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</>;
+}
 
-  useEffect(() => {
-    const update = () => setPageVisible(document.visibilityState === "visible");
-    update();
-    document.addEventListener("visibilitychange", update);
-    return () => document.removeEventListener("visibilitychange", update);
-  }, []);
+// The full film and the silent excerpts only load on an explicit request.
+export function FeatureClip({ name, label }) {
+  const ref = useRef(null);
+  const [started, setStarted] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  function toggle() {
+    const video = ref.current;
+    if (!video.paused) return video.pause();
+    video.loop = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!video.src) video.src = base + name + ".mp4";
+    video.play().catch(() => { video.controls = true; });
+  }
+  return <figure className="feature-clip">
+    <div className="clip-frame">
+      {!started && <img width="960" height="540" alt="" src={base + name + ".webp"} loading="lazy" />}
+      <video width="960" height="540" muted playsInline preload="none" ref={ref}
+        aria-label={label} onPlaying={() => setStarted(true)}
+        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+    </div>
+    <figcaption><button type="button" onClick={toggle}>
+      {playing ? <Pause size={16} /> : <Play size={16} />} {playing ? "Pause" : "Play"} · {label}
+    </button></figcaption>
+  </figure>;
+}
 
-  useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => {
-      // Keep mobile bandwidth available for the poster and page content.
-      const connection = navigator.connection;
-      setAllowAutoplay(!preference.matches && !window.matchMedia("(pointer: coarse)").matches && !connection?.saveData);
-      if (preference.matches) demoRef.current?.pause();
-    };
-    update();
-    preference.addEventListener("change", update);
-    return () => preference.removeEventListener("change", update);
-  }, []);
+export default function ArrasDemo() {
+  const preview = useRef(null);
+  const dialog = useRef(null);
+  const player = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [ready, setReady] = useState(false);
 
-  useEffect(() => {
-    const demo = demoRef.current;
-    if (!demo) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      setDemoNearViewport(entry.intersectionRatio >= 0.5);
-    }, { threshold: 0.5 });
-    observer.observe(demo);
-    return () => observer.disconnect();
-  }, []);
+  function togglePreview() {
+    const video = preview.current;
+    if (!video.paused) return video.pause();
+    video.loop = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    video.play().catch(() => setReady(false));
+  }
 
-  useEffect(() => {
-    const demo = demoRef.current;
-    if (!demo) return;
-    if (!demoNearViewport || !pageVisible) {
-      demo.pause();
-      return;
-    }
-    if (!allowAutoplay || manuallyPaused.current) return;
-    demo.play().catch(() => {});
-  }, [allowAutoplay, demoNearViewport, pageVisible]);
+  function playFilm() {
+    preview.current.pause();
+    dialog.current.showModal();
+    player.current.currentTime = 0;
+    player.current.play().catch(() => {}); // Native controls remain available.
+  }
 
   return (
-    <section className="ar-wrap ar-demo" aria-label="Arras product demonstration">
-      <div className="ar-demo-media">
-        <img {...posterProps} className="ar-demo-poster" aria-hidden="true" />
-        <video id="arras-demo" ref={demoRef} muted loop playsInline preload="none" data-frame-ready={demoHasFrame} onPlay={() => setDemoPlaying(true)} onPause={() => setDemoPlaying(false)} aria-label="Arras photo widgets being arranged on a Mac desktop"><source src="/puremac/arras/launch-2.5.0.mp4" type="video/mp4" />Your browser does not support video.</video>
+    <figure className="film-print">
+      <div className="film-screen">
+        <picture>
+          <source type="image/avif" media={narrow} srcSet={film.vertical.srcSet.replaceAll(".webp", ".avif")} sizes={film.vertical.sizes} width="648" height="1152" />
+          <source media={narrow} srcSet={film.vertical.srcSet} sizes={film.vertical.sizes} width="648" height="1152" />
+          <source type="image/avif" srcSet={film.landscape.srcSet.replaceAll(".webp", ".avif")} sizes={film.landscape.sizes} />
+          <img {...film.landscape} fetchPriority="high" />
+        </picture>
+        <video id="arras-demo" aria-hidden="true" ref={preview} muted playsInline preload="none"
+          width="960" height="540" disablePictureInPicture data-ready={ready}
+          onPlaying={() => { setPlaying(true); setReady(true); }}
+          onPause={() => setPlaying(false)} onError={() => setReady(false)}>
+          <source media={narrow} src={film.verticalLoop} type="video/mp4" />
+          <source src={film.loop} type="video/mp4" />
+        </video>
+        <button type="button" className="film-toggle" aria-controls="arras-demo"
+          aria-label={playing ? "Pause preview" : "Play silent preview"} onClick={togglePreview}>
+          {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
+        </button>
       </div>
-      <div className="ar-caption"><a href={setupUrl}>Read the setup instructions →</a><button type="button" aria-controls="arras-demo" onClick={async () => {
-        const demo = demoRef.current;
-        if (!demo) return;
-        if (!demo.paused) {
-          manuallyPaused.current = true;
-          demo.pause();
-        } else {
-          manuallyPaused.current = false;
-          try { await demo.play(); } catch { setDemoPlaying(false); }
-        }
-      }}>{demoPlaying ? "Pause demo" : "Play demo"}</button></div>
-    </section>
+      <figcaption>
+        <button type="button" onClick={playFilm} aria-haspopup="dialog">
+          <Play size={18} fill="currentColor" /> Play film with sound
+        </button>
+        <span>0:47</span>
+      </figcaption>
+      <details className="film-notes"><summary>Film transcript &amp; music</summary>
+        <p>{film.transcript}</p><p><MusicCredit /></p>
+      </details>
+      <dialog className="desk-film" ref={dialog} aria-label="Arras 2.6 launch film"
+        onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}
+        onCancel={() => player.current.pause()} onClose={() => player.current.pause()}>
+        <button type="button" aria-label="Close film" onClick={() => dialog.current.close()}><X /></button>
+        <video ref={player} controls playsInline preload="none" width="1440" height="810"
+          aria-label="Arras 2.6 for Mac, iPhone and iPad. Music only, with on-screen titles.">
+          <source src={film.webm} type='video/webm; codecs="av01.0.08M.08, opus"' />
+          <source src={film.src} type="video/mp4" />
+          <track kind="captions" srcLang="en" label="English" src="/2.6/arras-launch.vtt" />
+        </video>
+        <p>Includes Pro effects and iPad tools from Pro with Reference.</p>
+        <p><MusicCredit /></p>
+      </dialog>
+    </figure>
   );
 }

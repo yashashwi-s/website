@@ -1,4 +1,4 @@
-import { Manrope, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { DM_Sans, JetBrains_Mono } from "next/font/google";
 import HomeClient from "./home-client";
 import { personal } from "@/data/personal";
 import { projects } from "@/data/projects";
@@ -7,32 +7,24 @@ import { achievements } from "@/data/achievements";
 import { skills } from "@/data/skills";
 
 // These faces belong to the personal portfolio; product sites keep their own.
-const studio = Manrope({
+const studio = DM_Sans({
   subsets: ["latin"],
   variable: "--font-studio",
   display: "swap",
 });
 
-// Avoid late swaps changing the hero copy and navigation line wrapping.
-const editorial = Instrument_Serif({
-  subsets: ["latin"],
-  variable: "--font-editorial",
-  display: "optional",
-  weight: "400",
-  style: "italic",
-});
-
 const mono = JetBrains_Mono({
   weight: "400",
-  preload: false,
+  preload: true,
   subsets: ["latin"],
   variable: "--font-mono",
-  display: "optional",
+  display: "swap",
 });
 
-const TITLE = "Yashashwi Singhania — Curiosity, compiled.";
+const TITLE = "Yashashwi Singhania — Software Developer";
+const COVER = "/portfolio/varanasi.png";
 const DESCRIPTION =
-  "Creator of Arras Widgets for Mac. Explore my native apps, support independent development on the App Store, and see my work at IIT (BHU).";
+  "Creator of Arras and SonoKeep, an open-source music player for Mac. Explore my native apps, open-source work, and projects at IIT (BHU).";
 
 export const metadata = {
   title: TITLE,
@@ -41,6 +33,7 @@ export const metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     title: TITLE,
+    images: [{ url: COVER, width: 1200, height: 630, alt: "Yashashwi Singhania overlooking the Varanasi ghats at sunset" }],
     description: DESCRIPTION,
     url: "https://yashashwi.me",
     siteName: "Yashashwi Singhania",
@@ -49,13 +42,13 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    images: [COVER],
     title: TITLE,
     description: DESCRIPTION,
   },
 };
 
 export default function Home() {
-  // Featured order drives the work list; everything else falls into "Also built".
   const ordered = [...projects].sort(
     (a, b) => (a.order ?? 999) - (b.order ?? 999),
   );
@@ -63,7 +56,7 @@ export default function Home() {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "WebPage", "@id": "https://yashashwi.me/#page", url: "https://yashashwi.me/", name: TITLE, description: DESCRIPTION, mainEntity: { "@id": "https://yashashwi.me/#person" } },
-      { "@type": "Person", "@id": "https://yashashwi.me/#person", name: personal.name, url: "https://yashashwi.me/", sameAs: ["https://github.com/yashashwi-s"], description: "Creator of Arras and a dual-degree student at IIT (BHU)." },
+      { "@type": "Person", "@id": "https://yashashwi.me/#person", name: personal.name, url: "https://yashashwi.me/", sameAs: ["https://github.com/yashashwi-s"], description: "Creator of Arras and SonoKeep and a dual-degree student at IIT (BHU)." },
     ],
   };
   return (
@@ -75,7 +68,7 @@ export default function Home() {
       experience={experience}
       achievements={achievements}
       skills={skills}
-      fontClass={`${studio.variable} ${editorial.variable} ${mono.variable}`}
+      fontClass={`${studio.variable} ${mono.variable}`}
     />
     </>
   );

@@ -6,8 +6,8 @@ import SupportPage, { supportMetadata } from "../support-page";
 
 const SLUG = "mac-desktop-customization";
 const TITLE = "Mac Desktop Customization with Photos & Widgets | Arras";
-const DESCRIPTION = "Customize your Mac or MacBook desktop with uncropped photo widgets, editable collages, and slideshows. Visual setup guide using free open-source Arras.";
-const REVIEWED = "2026-12-03";
+const DESCRIPTION = "Customize your Mac or MacBook desktop with uncropped photo widgets, editable collages and slideshows. Get started with Arras, free on the App Store.";
+const REVIEWED = "2026-12-12";
 const APPLE_WIDGETS = "https://support.apple.com/guide/mac-help/add-and-customize-widgets-mchl52be5da5/mac";
 const APPLE_WALLPAPER = "https://support.apple.com/guide/mac-help/choose-your-desktop-picture-mchlp3013/mac";
 
@@ -49,7 +49,7 @@ export default async function DesktopCustomizationPage() {
       title={<>Customize your Mac desktop <br /><em>with photos and widgets.</em></>}
       intro="Build an aesthetic Mac setup around a wallpaper, useful widgets and photos that belong together. This guide shows real desktop arrangements made with Arras."
       sections={[["choose-widgets", "Choose your widgets"], ["wallpaper", "Start with a palette"], ["collage", "Arrange the photos"], ["appearance", "Make the styles match"], ["layers", "Pin a photo"], ["save-setup", "Save your setup"], ["get-started", "Get started"]]}>
-      <p className="ar-fine">By <a href={arrasProduct.publisher.url}>{arrasProduct.publisher.name}</a>, maker of Arras · Reviewed <time dateTime={REVIEWED}>3 December 2026</time> · Arras {arrasProduct.publicRelease.version}</p>
+      <p className="ar-fine">By <a href={arrasProduct.publisher.url}>{arrasProduct.publisher.name}</a>, maker of Arras · Reviewed <time dateTime={REVIEWED}>December 12, 2026</time> · Arras {arrasProduct.publicRelease.version}</p>
       <DesktopExample name="collages" alt="Three framed photos in a paper collage beside a transparent photo group, with captions on a real Mac desktop.">A shared background makes a small collection feel intentional. Paper and transparent groups create different kinds of separation.</DesktopExample>
       <section id="choose-widgets">
         <h2>Which widget apps should you use?</h2>
@@ -62,7 +62,7 @@ export default async function DesktopCustomizationPage() {
           </tbody></table>
         </div>
         <p>To add a macOS widget, Control-click the desktop, choose Edit Widgets, then click or drag a widget from the gallery. <a href={APPLE_WIDGETS}>Apple explains the available widget controls.</a></p>
-        <p>Arras uses its own desktop photo windows. Add your photos through Arras in the menu bar; they do not appear as an Arras item in Apple's widget gallery. For a side-by-side look at native and third-party choices, read our <a href={`${links.guides}/best-mac-desktop-photo-widget-apps`}>comparison of the best Mac desktop photo widget apps</a>, or follow the step-by-step <a href={`${links.guides}/how-to-add-photo-widgets-on-macbook`}>MacBook photo widget guide</a>.</p>
+        <p>On Mac, click the Arras menu bar icon for Quick Controls, then use Add. Each picture has its own window. On <a href="/iphone-ipad">iPhone and iPad</a>, choose Arras Photo from the widget gallery. For a side-by-side look at native and third-party choices, read our <a href={`${links.guides}/best-mac-desktop-photo-widget-apps`}>comparison of the best Mac desktop photo widget apps</a>, or follow the step-by-step <a href={`${links.guides}/how-to-add-photo-widgets-on-macbook`}>MacBook photo widget guide</a>.</p>
       </section>
       <section id="wallpaper">
         <h2>Start with a wallpaper and a small palette.</h2>
@@ -102,9 +102,9 @@ export default async function DesktopCustomizationPage() {
       </section>
       <section id="get-started">
         <h2>Make your own desktop.</h2>
-        <p>Arras runs on macOS {arrasProduct.minimumMacOS} or later, on Intel and Apple Silicon Macs. The free, open-source direct download and the paid Arras Widgets edition on the Mac App Store both include photo widgets, editable collages, slideshows and saved setups.</p>
-        <p><a className="ar-button" href={`${links.home}#install`}>Get Arras <span aria-hidden="true">↗</span></a></p>
-        <p><a href={links.faqs}>Setup instructions and questions</a> · <a href={links.support}>Edition differences and support</a></p>
+        <p>Arras runs on macOS {arrasProduct.minimumMacOS} or later, on Intel and Apple Silicon Macs. It is free on the Mac App Store, including photo widgets, editable collages, slideshows and saved setups. Optional Arras Pro adds Desktop Decorations, Film Lab, Hanging Frames and Frame Materials. The source code is open on GitHub.</p>
+        <p><a className="ar-button" href={`${links.home}#install`}>Get Arras, free on the Mac App Store <span aria-hidden="true">↗</span></a></p>
+        <p><a href={links.faqs}>Setup instructions and questions</a> · <a href={links.support}>Arras Pro and support</a></p>
         <p className="ar-fine">Steps checked against <a href={featureUrl} referrerPolicy="origin">the published Arras feature documentation</a>. Screenshots show the app running on a Mac with sample artwork. This guide is written by Arras's maker.</p>
       </section>
     </SupportPage>

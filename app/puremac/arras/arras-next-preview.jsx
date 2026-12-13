@@ -1,17 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  animate,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useTransform,
-} from "framer-motion";
 import Image from "next/image";
 
 const COMPACT_QUERY = "(max-width: 480px)";
-const SPRING_MOVE = { type: "spring", duration: 0.26, bounce: 0 };
 const DRAG_THRESHOLD_PX = 4;
 const TAP_SLOP_PX = 10;
 
@@ -44,8 +36,7 @@ function getStatusMessage(pose, compact) {
   return compact ? "Clock at lower left." : "Clock at upper left.";
 }
 
-export default function ArrasNextPreview({ storeOffer }) {
-  const prefersReducedMotion = useReducedMotion();
+export default function ArrasNextPreview({ storeOffer, storeUrl }) {
   const [hydrated, setHydrated] = useState(false);
   const [isCompact, setIsCompact] = useState(false);
   const [isPickedUp, setIsPickedUp] = useState(false);
@@ -57,40 +48,33 @@ export default function ArrasNextPreview({ storeOffer }) {
   const compactRef = useRef(false);
   const reducedRef = useRef(false);
   const dragRef = useRef(null);
-  const animRef = useRef({ x: null, y: null });
+  const currentPosition = useRef({ x: 0, y: 0 });
   const lastArtWidthRef = useRef(0);
   const buttonPointerRef = useRef(false);
 
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const transform = useTransform([x, y], ([vx, vy]) => `translate3d(${vx}px, ${vy}px, 0)`);
-
-  reducedRef.current = Boolean(prefersReducedMotion);
-
   const stopAnimations = useCallback(() => {
-    animRef.current.x?.stop();
-    animRef.current.y?.stop();
-    animRef.current.x = null;
-    animRef.current.y = null;
+    const clock = clockPosRef.current;
+    if (!clock) return;
+    const transform = getComputedStyle(clock).transform;
+    if (transform === "none") return;
+    const matrix = new DOMMatrixReadOnly(transform);
+    currentPosition.current = { x: matrix.m41, y: matrix.m42 };
+    clock.style.transition = "none";
+    clock.style.transform = transform;
   }, []);
 
-  const moveToPose = useCallback(
-    (targetPose, { shouldAnimate }) => {
-      const artWidth = artRef.current?.clientWidth ?? 0;
-      const target = getPoseOffset(targetPose, compactRef.current, artWidth);
+  const moveClock = useCallback((x, y, animate = false) => {
+    const clock = clockPosRef.current;
+    if (!clock) return;
+    currentPosition.current = { x, y };
+    clock.style.transition = animate ? "transform 260ms ease-out" : "none";
+    clock.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+  }, []);
 
-      if (!shouldAnimate || reducedRef.current) {
-        stopAnimations();
-        x.jump(target.x);
-        y.jump(target.y);
-        return;
-      }
-
-      animRef.current.x = animate(x, target.x, SPRING_MOVE);
-      animRef.current.y = animate(y, target.y, SPRING_MOVE);
-    },
-    [stopAnimations, x, y]
-  );
+  const moveToPose = useCallback((targetPose, { shouldAnimate }) => {
+    const target = getPoseOffset(targetPose, compactRef.current, artRef.current?.clientWidth ?? 0);
+    moveClock(target.x, target.y, shouldAnimate && !reducedRef.current);
+  }, [moveClock]);
 
   const commitPose = useCallback(
     (nextPose, { shouldAnimate, announce }) => {
@@ -126,6 +110,10 @@ export default function ArrasNextPreview({ storeOffer }) {
 
   useEffect(() => {
     setHydrated(true);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => { reducedRef.current = reduced.matches; };
+    syncMotion();
+    reduced.addEventListener("change", syncMotion);
 
     const mediaQuery = window.matchMedia(COMPACT_QUERY);
     const applyGeometry = (force) => {
@@ -171,6 +159,7 @@ export default function ArrasNextPreview({ storeOffer }) {
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
+      reduced.removeEventListener("change", syncMotion);
       mediaQuery.removeEventListener("change", handleMediaChange);
       window.removeEventListener("orientationchange", handleOrientationChange);
       window.removeEventListener("keydown", handleKeyDown);
@@ -238,8 +227,8 @@ export default function ArrasNextPreview({ storeOffer }) {
     const first = compactRef.current ? GEOMETRY.compact.first : GEOMETRY.regular.first;
     const baseLeft = first.x * artW;
     const baseTop = first.y * artW;
-    const curX = x.get();
-    const curY = y.get();
+    const curX = currentPosition.current.x;
+    const curY = currentPosition.current.y;
 
     dragRef.current = {
       mode: "drag",
@@ -288,8 +277,7 @@ export default function ArrasNextPreview({ storeOffer }) {
     const clampedX = Math.min(active.maxX, Math.max(active.minX, rawX));
     const clampedY = Math.min(active.maxY, Math.max(active.minY, rawY));
 
-    x.jump(clampedX);
-    y.jump(clampedY);
+    moveClock(clampedX, clampedY);
   };
 
   const handleClockPointerUp = (event) => {
@@ -330,8 +318,8 @@ export default function ArrasNextPreview({ storeOffer }) {
     const artWidth = artRef.current?.clientWidth ?? 0;
     const pose0 = getPoseOffset(0, compactRef.current, artWidth);
     const pose1 = getPoseOffset(1, compactRef.current, artWidth);
-    const curX = x.get();
-    const curY = y.get();
+    const curX = currentPosition.current.x;
+    const curY = currentPosition.current.y;
     const dist0 = Math.hypot(curX - pose0.x, curY - pose0.y);
     const dist1 = Math.hypot(curX - pose1.x, curY - pose1.y);
     const nearestPose = dist1 < dist0 ? 1 : 0;
@@ -357,9 +345,10 @@ export default function ArrasNextPreview({ storeOffer }) {
   return (
     <section id="coming-next" className="ar-wrap ar-next" aria-labelledby="arras-next-title">
       <div className="ar-next-intro">
-        <h2 id="arras-next-title">Instruments for your desktop.</h2>
+        <p className="ar-label">Looking further ahead</p>
+        <h2 id="arras-next-title">Beyond <em>photos.</em></h2>
         <p className="ar-next-lead">
-          In the next Arras, your photos can share a desktop with a Swiss clock, a Japanese solar almanac and a bank of system meters.
+          In a future Arras, your photos can share a desktop with a Swiss clock, a Japanese solar almanac and a bank of system meters.
         </p>
       </div>
 
@@ -391,12 +380,10 @@ export default function ArrasNextPreview({ storeOffer }) {
             </div>
           )}
 
-          <motion.div
+          <div
             ref={clockPosRef}
-            initial={false}
             className={`ar-next-clock-pos${isPickedUp ? " is-picked" : ""}`}
             data-interactive={hydrated ? "true" : "false"}
-            style={{ transform }}
             onPointerDown={handleClockPointerDown}
             onPointerMove={handleClockPointerMove}
             onPointerUp={handleClockPointerUp}
@@ -414,7 +401,7 @@ export default function ArrasNextPreview({ storeOffer }) {
                 draggable={false}
               />
             </div>
-          </motion.div>
+          </div>
         </div>
 
         <div className="ar-next-meta">
@@ -425,7 +412,7 @@ export default function ArrasNextPreview({ storeOffer }) {
             aria-describedby="arras-next-caption"
             aria-hidden={!hydrated || undefined}
             tabIndex={hydrated ? 0 : -1}
-            disabled={!hydrated}
+            aria-disabled={!hydrated || undefined}
             onPointerDown={handleButtonPointerDown}
             onClick={handleButtonClick}
           >
@@ -448,37 +435,29 @@ export default function ArrasNextPreview({ storeOffer }) {
 
       <div className="ar-next-detail">
         <p className="ar-next-body">
-          The suite has 115+ native widgets and 345+ layouts. Each widget has three layouts that fit the same space.
+          This is a design preview. The widget suite and Widget Studio are not included in Arras 2.6.
         </p>
         <p className="ar-next-body">
-          Make your own in Widget Studio, or use Claude or Codex to design, preview and place a widget on your Mac.
+          The idea is to let you build and place your own widgets, with several layouts for each size.
         </p>
 
         <details className="ar-next-disclosure">
-          <summary>How local authoring works</summary>
+          <summary>How local authoring could work</summary>
           <p>
-            On macOS 14–26, <code>arras-mcp</code> connects your tools to Arras at{" "}
-            <code>127.0.0.1</code>. You approve each capability. The connection works in the
+            On macOS 14–26, <code>arras-mcp</code> would connect your tools to Arras at{" "}
+            <code>127.0.0.1</code>. You approve each capability. The connection would work in the
             sandboxed Mac App Store edition and runs without an Arras cloud server.
           </p>
         </details>
-
-        <p className="ar-next-companion">An iOS companion is coming soon.</p>
-
-        {storeOffer && (
-          <p className="ar-next-support">
-            Buying the current Mac app supports development. Pay once and get updates through Apple.
-          </p>
-        )}
 
         <div className="ar-next-links">
           {storeOffer && (
             <a
               className="ar-next-cta"
-              href={storeOffer.url}
-              aria-label={`Get Arras Widgets on the Mac App Store, ${storeOffer.price}`}
+              href={storeUrl || storeOffer.url}
+              aria-label="Get Arras, free on the Mac App Store"
             >
-              Get Arras Widgets · {storeOffer.price}
+              Get Arras, free on the Mac App Store
             </a>
           )}
           <a className="ar-next-secondary" href="#install">

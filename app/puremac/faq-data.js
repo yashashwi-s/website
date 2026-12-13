@@ -51,7 +51,7 @@ export const pureMacFaqs = [
   {
     question: "Are PureMac apps free to use?",
     answer:
-      "Yes. Arras is free forever, and Fadeo remains fully functional without a license. Fadeo also offers an optional pay-what-you-want lifetime license that removes an occasional reminder.",
+      "Yes. Arras is free on the Mac App Store; everything it already did stays free, and an optional one-time Arras Pro purchase adds decorations, Film Lab, hanging frames and frame materials. Fadeo remains fully functional without a license and also offers an optional pay-what-you-want lifetime license that removes an occasional reminder.",
     sources: [SOURCES.arrasRepo, SOURCES.fadeoRepo],
   },
   {
@@ -69,31 +69,31 @@ export const pureMacFaqs = [
   {
     question: "Do PureMac apps collect telemetry?",
     answer:
-      "Arras 2.5.3 keeps photo content local and sends limited configuration and milestone statistics linked by a random installation identifier. Configuration summaries are weekly; photos, filenames, paths, layouts and personal content are excluded. Update checks and downloads contact GitHub. Fadeo makes its workflow decisions locally and only sends limited information for actions such as license activation, optional diagnostics, feedback, or a mailing-list signup.",
+      "Arras keeps photos local unless you turn on private iCloud sync. Its App Store edition collects no data. The final direct download (2.6.0) sends anonymous migration counts (Move to App Store clicks and completed moves) with no installation ID. Fadeo makes its workflow decisions locally and only sends limited information for actions such as license activation, optional diagnostics, feedback, or a mailing-list signup.",
     sources: [SOURCES.arrasRepo, SOURCES.fadeoRepo],
   },
   {
     question: "What version of macOS do PureMac apps require?",
     answer:
-      "Arras 2.5.3 supports Apple Silicon and Intel Macs running macOS 14 or later. Fadeo also requires macOS 14 or later; check its product page and GitHub release for the available architectures.",
+      "Arras 2.6.0 supports Apple Silicon and Intel Macs running macOS 14 or later. Fadeo also requires macOS 14 or later; check its product page and GitHub release for the available architectures.",
     sources: [SOURCES.arrasRepo, SOURCES.fadeoRepo],
   },
   {
     question: "How do I install a PureMac app?",
     answer:
-      "Download the latest DMG from the app's official product page or GitHub release. Get Arras directly at tryarras.tech. The product page lists the installation steps and any one-time macOS first-launch confirmation.",
+      "Get Arras free on the Mac App Store; tryarras.tech links to the listing and lists the installation steps. For Fadeo, download the latest DMG from its official product page or GitHub release, which lists any one-time macOS first-launch confirmation.",
     sources: [SOURCES.arrasRepo, SOURCES.fadeoRepo, SOURCES.appleGatekeeper],
   },
   {
     question: "Why can macOS show a Gatekeeper warning for a PureMac download?",
     answer:
-      "Arras 2.5.3 is Developer ID signed and notarized by Apple. Other PureMac apps may use different signing; check their current release guidance. macOS may therefore ask you to approve the app once in Privacy & Security. The warning reflects the distribution method, and you can inspect the public source before deciding to run it.",
+      "Arras is distributed through the Mac App Store, and its final direct download (2.6.0) is Developer ID signed and notarized by Apple. Other PureMac apps may use different signing; check their current release guidance. macOS may therefore ask you to approve the app once in Privacy & Security. The warning reflects the distribution method, and you can inspect the public source before deciding to run it.",
     sources: [SOURCES.appleGatekeeper, SOURCES.arrasRepo, SOURCES.fadeoRepo],
   },
   {
     question: "Are PureMac apps subscription based?",
     answer:
-      "No. Arras has no charge, and Fadeo's optional license is a one-time lifetime purchase rather than a recurring subscription. Both apps can be downloaded and run without creating an account.",
+      "No. Arras is free, and its optional Arras Pro is a one-time purchase. Fadeo's optional license is also a one-time lifetime purchase rather than a recurring subscription. Both apps can be downloaded and run without creating an account.",
     sources: [SOURCES.arrasRepo, SOURCES.fadeoRepo],
   },
 ];

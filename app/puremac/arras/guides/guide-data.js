@@ -87,7 +87,7 @@ export const guides = {
         id: "float",
         title: "Float a photo above your open apps",
         paragraphs: [
-          "Add any image in Arras, then click the Arras menu bar icon → Widgets → select your photo → Float Above Windows (or set Depth to Floating in Settings). Because Arras widgets are non-activating AppKit windows, scrolling to adjust opacity or viewing a floating reference never steals keyboard focus from your editor or design app.",
+          "Add any image in Arras, then right-click the Arras menu bar icon → Widgets → select your photo → Float Above Windows (or set Depth to Floating in Settings). Because Arras widgets are non-activating AppKit windows, scrolling to adjust opacity or viewing a floating reference never steals keyboard focus from your editor or design app.",
           "Resize from any corner and lock its position once placed. For multiple references, such as a color palette, typography sample, and layout screenshot, group them into a collage and set the collage’s depth to Floating. Choose Pin to this Space if you only want the reference on your current desktop Space."
         ]
       },
@@ -95,8 +95,9 @@ export const guides = {
         id: "context",
         title: "Non-destructive Reference Tools, screenshots, and PDFs",
         paragraphs: [
+          "On Mac, the regular grid, grayscale, two-value notan, squint, mirror, palette, measuring and fixed-time drawing are free. Pro with Reference adds the floating Study Window, boards, three to five values, a color picker, Set as Unit, square and diagonal grids and drawing classes.",
           "Open Tools → Reference Tools to apply non-destructive crop, quarter-turn rotation, horizontal/vertical flips, or grayscale (handy for checking tonal values), plus attach notes and a source link without modifying the stored original.",
-          "In Preferences → Menu bar, enable Paste as Widget, Capture Screen Region, and Add PDF Page to turn clipboard images, screen snips, or a PDF diagram directly into a floating reference. Screen-region capture uses macOS Screen Recording permission; ordinary local photo widgets need neither Accessibility nor Full Disk Access."
+          "In Settings → Menu bar, enable Paste as Widget, Capture Screen Region, and Add PDF Page to turn clipboard images, screen snips, or a PDF diagram directly into a floating reference. Screen-region capture uses macOS Screen Recording permission; ordinary local photo widgets need neither Accessibility nor Full Disk Access."
         ]
       },
       {
@@ -165,7 +166,7 @@ export const guides = {
     sections: [
       {
         id: "why-native-fails",
-        title: "Why Apple’s Photos widget cannot play GIFs or videos",
+        title: "Why the built-in widget shows still photos",
         paragraphs: [
           "macOS WidgetKit widgets are designed for static snapshots refreshed on a system timeline, so Apple’s built-in Photos widget cannot animate GIFs or play looping video clips on your desktop. Even if you import a GIF into an Apple Photos album, the native widget only displays a frozen first frame.",
           "Arras renders animated GIF and APNG files directly through macOS Core Animation—without running an app-side per-frame timer loop—and supports muted local video widgets alongside still photos. All media stays stored locally on your Mac with no browser engine, streaming URLs, or cloud account required."
@@ -218,7 +219,7 @@ export const guides = {
       },
       {
         id: "folder-vs-photos",
-        title: "Link a Finder folder without importing into Apple Photos",
+        title: "Link a Finder folder directly",
         paragraphs: [
           "Arras keeps a managed local snapshot of your linked folder so your desktop slideshow keeps running cleanly offline, without requiring Full Disk Access—only access to the specific folder you choose."
         ],
@@ -254,13 +255,13 @@ export const guides = {
     sections: [
       {
         id: "no-album-workaround",
-        title: "Skip the single-photo Apple Photos album workaround",
+        title: "Skip making an album for one picture",
         paragraphs: [
           "Apple’s built-in macOS Photos widget has no file picker and no option to select one individual image. To show a single picture with Apple’s widget, you have to import it into Apple Photos, create a dedicated one-photo album, and point the widget to that album—and even after all that, macOS still crops it into a rigid square or rectangular WidgetKit box and dims it to monochrome when another app is active.",
           "With Arras, you can place any individual JPEG, PNG, HEIC, TIFF, WebP, or GIF straight onto your desktop without touching Apple Photos at all."
         ],
         steps: [
-          { name: "Drop or paste your single image", text: "Drag any photo from Finder onto the Arras menu bar icon, use Add → Add Photos or Videos, or enable Paste as Widget in Preferences to place a copied image directly from your clipboard." },
+          { name: "Drop or paste your single image", text: "Drag any photo from Finder onto the Arras menu bar icon, use Add → Add Photos or Videos, or enable Paste as Widget in Settings to place a copied image directly from your clipboard." },
           { name: "Place and resize at true proportions", text: "Drag the photo into position and resize from any corner while keeping its original aspect ratio intact." },
           { name: "Style and lock the widget", text: "Pick a look in Appearance (Plain, Thin Frame, Print, Soft Shadow, Dark Mat, or Warm Paper) and lock its position so stray clicks never move it." }
         ]
@@ -294,7 +295,7 @@ export const guides = {
     image: "appearance",
     alt: "Custom shaped and borderless Mac desktop image widgets arranged on macOS",
     caption: "Pin transparent PNGs with alpha preserved, quick screen snips, or reference PDF pages anywhere on your Mac.",
-    quickAnswer: "Drop any transparent PNG onto Arras’s menu bar icon with the Plain look to keep its cutout alpha channel on your wallpaper. For screenshots or PDF pages, enable Capture Screen Region, Add PDF Page, and Paste as Widget in Preferences → Menu bar.",
+    quickAnswer: "Drop any transparent PNG onto Arras’s menu bar icon with the Plain look to keep its cutout alpha channel on your wallpaper. For screenshots or PDF pages, enable Capture Screen Region, Add PDF Page, and Paste as Widget in Settings → Menu bar.",
     howToName: "How to pin a transparent PNG, screenshot, or PDF page on a Mac desktop",
     sections: [
       {
@@ -312,7 +313,7 @@ export const guides = {
           "When you need to pin a chart, receipt, color palette, keyboard-shortcut cheat sheet, or architecture diagram from a PDF, you do not have to export a temporary PNG first:"
         ],
         steps: [
-          { name: "Enable menu bar capture commands", text: "Open Arras Settings → Preferences → Menu bar and enable Capture Screen Region, Add PDF Page, and Paste as Widget." },
+          { name: "Enable menu bar capture commands", text: "Open Arras Settings → Menu bar and enable Capture Screen Region, Add PDF Page, and Paste as Widget." },
           { name: "Capture or pick your page", text: "Choose Add → Capture Screen Region to snip any area of your screen, or Add → Add PDF Page to select a specific page from a local PDF." },
           { name: "Float and annotate non-destructively", text: "Set Depth to Floating so the snip or PDF stays above your browser or code editor, and use Tools → Reference Tools to crop, rotate, flip, check grayscale values, or attach a note and source link." }
         ]
@@ -334,7 +335,7 @@ export const guides = {
   "best-mac-desktop-photo-widget-apps": {
     title: "Best Mac desktop photo widget apps compared (2026)",
     description: "Honest comparison of Mac desktop photo widget apps: Apple Photos Widget, Arras, Sindre Sorhus Photo Widget, Smart Photo Widget, WidgetWall, and PureRef.",
-    updated: "2026-12-03",
+    updated: "2026-12-09",
     image: "collages",
     alt: "Editable Mac desktop photo collages and widgets built with Arras on macOS",
     caption: "Different Mac photo widget tools excel at different setups: native WidgetKit grids, broad utility suites, floating boards, or uncropped desktop collages.",
@@ -363,7 +364,7 @@ export const guides = {
         title: "Pricing models, open-source trust, and local photo privacy",
         paragraphs: [
           "Before installing a desktop widget app that reads your personal photos, check two things: how it charges and where your images live. Several popular cross-device widget suites rely on recurring subscriptions or in-app pack unlocks, and some require cloud accounts.",
-          "Arras keeps every photo copy locally on your Mac with no account or advertising. You can install the exact same core desktop experience either as a completely free, Apple-notarized MIT-licensed open-source direct download from GitHub, or as a one-time $4.99 Mac App Store purchase (Arras Widgets) with sandboxed storage, Family Sharing for up to six family members, and zero Arras usage statistics."
+          "Arras stores photos locally unless you turn on private iCloud sync. It has no account or advertising. It is free on the Mac App Store as Arras: Photo Widgets: a sandboxed app that collects no data, with its source code open under the MIT License on GitHub. Everything Arras already did stays free. Arras Pro is optional, a one-time purchase that adds Desktop Decorations, Film Lab, Hanging Frames, Frame Materials and Googly Eyes styles. No subscription is involved."
         ],
         links: [
           { href: "/security", label: "Read Arras security, privacy & notarization" },
@@ -394,7 +395,7 @@ export const guides = {
   "how-to-add-photo-widgets-on-macbook": {
     title: "Add Photo Widgets on Mac & MacBook (Free, Uncropped)",
     description: "Learn how to add, edit, and resize photo widgets on Mac and MacBook for free—using Apple’s built-in Photos widget or uncropped Finder widgets in Arras.",
-    updated: "2026-12-03",
+    updated: "2026-12-09",
     image: "collages",
     alt: "Photo widgets and editable collages arranged on a MacBook desktop using Arras",
     caption: "Arras photo widgets and editable collages on a MacBook desktop, preserving each photo’s original proportions.",
@@ -403,7 +404,7 @@ export const guides = {
     sections: [
       {
         id: "built-in-method",
-        title: "Method 1: Add Apple’s built-in Photos widget on MacBook",
+        title: "Add the built-in Photos widget on MacBook",
         paragraphs: [
           "On macOS Sonoma, Sequoia, and newer, Apple includes a built-in Photos widget at no extra cost. It works best if your favorite pictures already live in an Apple Photos album and you want them neatly aligned beside Calendar or Weather."
         ],
@@ -420,10 +421,10 @@ export const guides = {
         id: "arras-method",
         title: "Method 2: Add uncropped photo widgets from Finder or Photos with Arras",
         paragraphs: [
-          "Apple’s built-in widget always crops portraits and panoramas to a fixed rectangle and cannot open a single file from Finder. If you want free, uncropped photo widgets on your MacBook—plus editable collages, folder slideshows, animated GIFs, or floating references—use Arras (free open-source download or one-time Mac App Store edition)."
+          "Apple’s built-in widget always crops portraits and panoramas to a fixed rectangle and cannot open a single file from Finder. If you want free, uncropped photo widgets on your MacBook—plus editable collages, folder slideshows, animated GIFs, or floating references—use Arras, free on the Mac App Store."
         ],
         steps: [
-          { name: "Install and open Arras", text: "Download the free notarized DMG from this site (or get Arras Widgets on the Mac App Store), drag Arras to Applications, and open it. Its controls live in your Mac menu bar." },
+          { name: "Install and open Arras", text: "Get Arras free from the Mac App Store using the button on this site, then open it from Applications. Its controls live in your Mac menu bar." },
           { name: "Add any image from Finder, Photos, or clipboard", text: "Click the Arras menu bar icon and choose Add → Add Photos or Videos, or drag any JPEG, PNG, HEIC, WebP, or GIF onto the menu bar icon." },
           { name: "Arrange, frame, and choose a depth layer", text: "Drag the photo into place, resize from any corner at its true aspect ratio, and choose a frame or depth layer (Behind Icons, On Desktop, Above Widgets, or Floating) in Settings." }
         ],
@@ -445,7 +446,7 @@ export const guides = {
         title: "Best settings for MacBook displays and external monitors",
         paragraphs: [
           "Arras remembers each widget’s exact frame per display. When you unplug your MacBook from an external monitor at your desk, widgets placed on that monitor hide cleanly instead of piling onto your laptop screen, and return to their saved coordinates when you reconnect.",
-          "To save battery and memory on your MacBook while watching videos or working in full-screen apps, enable automatic fullscreen hiding in Arras → Privacy. If you want to compare Arras with other Mac widget apps—or need help migrating a library between the free download and Mac App Store edition—check the links below."
+          "To save battery and memory on your MacBook while watching videos or working in full-screen apps, enable automatic fullscreen hiding in Arras → Privacy. If you want to compare Arras with other Mac widget apps—or need help moving a library from the direct download to the Mac App Store edition—check the links below."
         ],
         links: [
           { href: "/guides/best-mac-desktop-photo-widget-apps", label: "Compare the best Mac desktop photo widget apps" },
@@ -455,7 +456,7 @@ export const guides = {
     ]
   },
   "polaroid-photo-widget-mac-desktop": {
-    title: "Add Polaroid photo widgets to your Mac desktop",
+    title: "Add instant photo widgets to your Mac desktop",
     description: "Style Mac desktop photos with instant-photo Polaroid frames, handwritten-style captions, subtle tilt, and editable photo walls using Arras.",
     updated: "2026-12-03",
     image: "appearance",
@@ -466,7 +467,7 @@ export const guides = {
     sections: [
       {
         id: "polaroid-look",
-        title: "Give any photo an instant-photo Polaroid frame",
+        title: "Give any photo an instant print frame",
         paragraphs: [
           "Instant-photo borders look best when the proportions of the photograph stay intact instead of being squeezed into a rigid system widget box. Arras lets you frame portraits, squares, and wide prints with a crisp paper mat and soft two-layer drop shadow that sits naturally over your wallpaper."
         ],
