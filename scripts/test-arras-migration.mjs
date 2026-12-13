@@ -47,3 +47,36 @@ test("honours the kill switch, budgets and storage failures", async () => {
   assert.equal(migrationSettings({}).enabled, true);
   assert.equal(migrationSettings({ ARRAS_MIGRATION_DISABLED: "1" }).enabled, false);
 });
+
+const url = process.env.ARRAS_TELEMETRY_TEST_REDIS_URL;
+test("Redis counts, retention, kill switch and budgets", { skip: !url }, async () => {
+  const { default: Redis } = await import("ioredis");
+  const { makeMigrationStore, MAX_REQUESTS_PER_MINUTE } = await import("../lib/arras-migration-handler.mjs");
+  const namespace = `test:migration:${Date.now()}`;
+  const prefix = `${namespace}:development`;
+  const store = makeMigrationStore({ redisURL: url, environment: "development" }, namespace);
+  const r = new Redis(url);
+  try {
+    const now = Date.UTC(2026, 11, 18, 10, 0);
+    assert.equal(await store.count(valid, now), 204);
+    assert.equal(await store.count({ event: "migration_completed", source: "handoff", version: "2.6.0" }, now), 204);
+    const totals = await r.hgetall(`${prefix}:totals`);
+    assert.deepEqual(totals, await r.hgetall(`${prefix}:day:2026-12-18`));
+    assert.equal(totals.move_clicked, "1");
+    assert.equal(totals["move_clicked:farewell"], "1");
+    assert.equal(totals["migration_completed:version:2.6.0"], "1");
+    const ttl = await r.ttl(`${prefix}:day:2026-12-18`);
+    assert.ok(ttl > 399 * 86400 && ttl <= 400 * 86400);
+    assert.equal(await r.ttl(`${prefix}:totals`), -1, "running totals do not expire");
+    await r.set(`${prefix}:disabled`, "1");
+    assert.equal(await store.count(valid, now), 410);
+    await r.del(`${prefix}:disabled`);
+    await r.set(`${prefix}:requests:${Math.floor(now / 60_000)}`, String(MAX_REQUESTS_PER_MINUTE));
+    assert.equal(await store.count(valid, now), 429);
+    assert.equal((await r.hgetall(`${prefix}:totals`)).move_clicked, "1", "rejected requests are not counted");
+  } finally {
+    const keys = await r.keys(`${namespace}:*`);
+    if (keys.length) await r.del(...keys);
+    r.disconnect();
+  }
+});
