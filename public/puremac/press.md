@@ -3,7 +3,7 @@
 Arras section reviewed December 12, 2026 for 2.6.0; Fadeo section retained from September 11, 2026. Prepared from published product documentation, not independent testing. Please link readers to the official product page for current compatibility and installation guidance.
 
 ## Arras
-- Arras 2.6 supports Mac, iPhone and iPad in one listing. See https://tryarras.tech/iphone-ipad for framed widgets, https://tryarras.tech/reference for artist tools and https://tryarras.tech/pro for prices and purchase eligibility.
+- Arras 2.6 is for Mac. Arras for iPhone and iPad is coming soon and cannot be downloaded yet. See https://tryarras.tech/reference for artist tools and https://tryarras.tech/pro for prices and purchase eligibility.
 
 Arras is a free native Mac app for photo widgets and editable desktop collages, with independent photo positioning, reusable appearance and saved setups. It is distributed on the Mac App Store as Arras: Photo Widgets (subtitle: Picture frames for your screen).
 

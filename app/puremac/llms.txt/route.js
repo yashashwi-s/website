@@ -11,9 +11,9 @@ const LLMS = `# PureMac
 > PureMac publishes small, native, open-source macOS apps by Yashashwi Singhania. Arras is the primary product: a free desktop photo widget app, distributed on the Mac App Store, that preserves each image's true aspect ratio instead of cropping it into a fixed frame.
 
 ## Primary Product: Arras
-- Arras 2.6 supports Mac, iPhone and iPad in one listing. See https://tryarras.tech/iphone-ipad for framed widgets, https://tryarras.tech/reference for artist tools and https://tryarras.tech/pro for prices and purchase eligibility.
+- Arras 2.6 is for Mac. Arras for iPhone and iPad is coming soon and cannot be downloaded yet. See https://tryarras.tech/reference for artist tools and https://tryarras.tech/pro for prices and purchase eligibility.
 - [Arras product page](https://tryarras.tech): Features, Mac App Store link, system requirements, installation steps, comparison data, and sourced FAQs.
-- [Arras: Photo Widgets for Mac, iPhone and iPad](https://apps.apple.com/app/id6824271927): Free; optional Arras Pro (one-time purchase).
+- [Arras: Photo Widgets for Mac](https://apps.apple.com/app/id6824271927): Free; optional Arras Pro (one-time purchase).
 - [Arras source and technical documentation](https://github.com/yashashwi-s/Arras): MIT-licensed source, README, issue tracker, and release history.
 - [Final direct-download release](https://github.com/yashashwi-s/Arras/releases/latest): Arras 2.6.0 DMG/ZIP, the last direct release, and release notes.
 - [Arras FAQs](https://tryarras.tech/faq): Answers about macOS photo widgets, exact-photo placement, rotation, styling, performance, compatibility, privacy, and licensing.

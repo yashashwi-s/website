@@ -9,7 +9,7 @@ import ArrasAnswer from "../arras-answer";
 import ArrasContact from "../arras-contact";
 import { getArrasStoreFaqs } from "@/lib/arras-support.mjs";
 
-export const metadata = supportMetadata("faq", "Arras FAQ — Photo Widgets, Setup, Arras Pro & Support", "Set up photo widgets on Mac, iPhone and iPad. Get answers about cropping, iCloud sync, Reference, Arras Pro and moving your desktop library.");
+export const metadata = supportMetadata("faq", "Arras FAQ — Photo Widgets, Setup, Arras Pro & Support", "Set up photo widgets on your Mac. Get answers about collages, slideshows, Reference, Arras Pro, prices and moving your desktop library.");
 
 export default async function FaqPage() {
   const [links, product] = await Promise.all([getArrasLinks(), getArrasProduct()]);
@@ -27,7 +27,7 @@ export default async function FaqPage() {
         sections={[["how-to-use", "Your first photo"], ...(storeFaqs.length ? [["app-store", "App Store & Arras Pro"]] : []), ...groups, ["contact", "Still need help?"]]}>
         <section id="how-to-use">
           <h2>Your first photo on Mac.</h2>
-          <p>On mobile? <a href="/iphone-ipad">Set up an iPhone or iPad photo widget →</a></p>
+          <p>Looking for iPhone or iPad? <a href="/iphone-ipad">Arras is coming soon →</a></p>
           <ol className="ar-steps">
             <li><strong>Add a picture.</strong> Choose Add → Add Photos or Videos, drag a file onto the menu bar icon, or paste a copied image. Try an Example adds a ready-made scene you can edit.</li>
             <li><strong>Find its place.</strong> Drag the picture to move it. Drag a corner to resize it while keeping its proportions.</li>

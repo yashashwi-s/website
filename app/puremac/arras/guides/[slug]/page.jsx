@@ -115,7 +115,7 @@ export default async function GuidePage({ params }) {
     </div>
     <p className="ar-fine"><a href={arrasProduct.documentation.featureContractUrl} referrerPolicy="origin">Arras feature documentation ↗</a> · <a href={links.faqs}>Setup questions</a> · <a href={links.support}>Support</a> · <a href={links.security}>Privacy and permissions</a></p>
     <h2>More in Arras 2.6</h2>
-    <p>Click the menu bar icon for Quick Controls to move and resize desktop photos. Right-click for the full menu. <a href="/iphone-ipad">Add framed widgets on iPhone and iPad</a> or <a href="/reference">build a floating Mac reference board</a>.</p>
+    <p>Click the menu bar icon for Quick Controls to move and resize desktop photos. Right-click for the full menu. You can also <a href="/reference">build a floating reference board</a>.</p>
     <h2>More desktop workflows</h2><p><a href={links.guides}>Browse all Arras guides</a></p><ul>{Object.entries(guides).filter(([key]) => key !== slug).map(([key, value]) => <li key={key}><a href={`${links.home}guides/${key}`}>{value.title}</a></li>)}</ul>
   </SupportPage>;
 }

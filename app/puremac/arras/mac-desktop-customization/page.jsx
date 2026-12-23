@@ -62,7 +62,7 @@ export default async function DesktopCustomizationPage() {
           </tbody></table>
         </div>
         <p>To add a macOS widget, Control-click the desktop, choose Edit Widgets, then click or drag a widget from the gallery. <a href={APPLE_WIDGETS}>Apple explains the available widget controls.</a></p>
-        <p>On Mac, click the Arras menu bar icon for Quick Controls, then use Add. Each picture has its own window. On <a href="/iphone-ipad">iPhone and iPad</a>, choose Arras Photo from the widget gallery. For a side-by-side look at native and third-party choices, read our <a href={`${links.guides}/best-mac-desktop-photo-widget-apps`}>comparison of the best Mac desktop photo widget apps</a>, or follow the step-by-step <a href={`${links.guides}/how-to-add-photo-widgets-on-macbook`}>MacBook photo widget guide</a>.</p>
+        <p>On Mac, click the Arras menu bar icon for Quick Controls, then use Add. Each picture has its own window. For a side-by-side look at native and third-party choices, read our <a href={`${links.guides}/best-mac-desktop-photo-widget-apps`}>comparison of the best Mac desktop photo widget apps</a>, or follow the step-by-step <a href={`${links.guides}/how-to-add-photo-widgets-on-macbook`}>MacBook photo widget guide</a>.</p>
       </section>
       <section id="wallpaper">
         <h2>Start with a wallpaper and a small palette.</h2>

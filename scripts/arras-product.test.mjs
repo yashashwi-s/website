@@ -329,5 +329,5 @@ test("security headers and .vtt media rules are configured in next.config.mjs", 
   const demoSource = await readFile(new URL("../app/puremac/arras/arras-demo.jsx", import.meta.url), "utf8");
   assert.ok(demoSource.includes("arras-launch.vtt") && !demoSource.includes('src="/2.6/arras-launch.vtt"'));
   const launchSource = await readFile(new URL("../app/puremac/arras/launch.jsx", import.meta.url), "utf8");
-  assert.ok(launchSource.includes('universal={path === "iphone-ipad"}') && !launchSource.includes('mt", "12"'));
+  assert.ok(launchSource.includes('path === "iphone-ipad" ? <p><strong>Coming soon.'), "the iPhone and iPad page must not offer a download before it is available");
 });

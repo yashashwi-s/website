@@ -6,17 +6,17 @@ export const launchDate = "2026-12-18";
 export const launchPages = {
   "iphone-ipad": {
     label: "iPhone & iPad",
-    title: "Framed Photo Widgets for iPhone & iPad | Arras",
-    description: "Add framed photos to your Home Screen, Lock Screen or StandBy. Crop each shape, turn a widget over to read a note, or play a full-screen slideshow.",
+    title: "Coming Soon: Photo Widgets for iPhone & iPad | Arras",
+    description: "Arras is coming soon to iPhone and iPad, with framed photos for your Home Screen, Lock Screen and StandBy. Take a look, and get the Mac app free today.",
   },
   reference: {
     label: "Reference",
-    title: "Reference Boards for Artists on Mac & iPad | Arras",
-    description: "Float a reference board above your drawing app on Mac, import pictures from .pur files and study color, proportion and values on iPad.",
+    title: "Reference Boards for Artists on Mac | Arras",
+    description: "Float a reference board above your drawing app on Mac, import pictures from .pur files and study color, proportion and values as you draw.",
   },
   pro: {
     label: "Pro & pricing",
-    title: "Arras Pro Pricing | Mac, iPhone & iPad Purchases",
+    title: "Arras Pro Pricing | One-Time Purchases for Mac",
     description: "Compare free photo widgets, Arras Pro, Pro with Reference and the Reference Upgrade. Check US prices, Family Sharing and what earlier buyers already own.",
   },
 };

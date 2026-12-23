@@ -16,9 +16,9 @@ const SITE_URL = arrasCanonicalUrl;
 const ARRAS_URL = SITE_URL;
 const OFFICIAL_DMG_URL = `${arrasProduct.repositoryUrl}/releases/latest/download/Arras.dmg`;
 const CONTENT_UPDATED_AT = "2026-12-12";
-const TITLE = "Arras | Framed Photo Widgets for Mac, iPhone & iPad";
+const TITLE = "Arras | Framed Photo Widgets for Your Mac Desktop";
 const DESCRIPTION =
-  "Frame photos on your Mac desktop, iPhone Home Screen or iPad. Make collages, add a StandBy widget and float reference boards. Free on the App Store.";
+  "Frame photos on your Mac desktop without cropping them. Make collages, play slideshows and float reference images. Free on the Mac App Store.";
 const OG_IMAGE = "/puremac/arras/2.6/launch-social.jpg";
 
 export const revalidate = 3600;
@@ -53,13 +53,13 @@ export const metadata = {
     locale: "en_US",
     type: "website",
     videos: [{ url: SITE_URL + launchAssets.film.src, type: "video/mp4", width: 1440, height: 810 }],
-    images: [{ url: `${SITE_URL}${OG_IMAGE}`, width: 1200, height: 630, alt: "Arras framed photos for Mac, iPhone and iPad" }],
+    images: [{ url: `${SITE_URL}${OG_IMAGE}`, width: 1200, height: 630, alt: "Arras framed photos on a Mac" }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: `${SITE_URL}${OG_IMAGE}`, alt: "Arras framed photos for Mac, iPhone and iPad" }],
+    images: [{ url: `${SITE_URL}${OG_IMAGE}`, alt: "Arras framed photos on a Mac" }],
   },
 };
 
@@ -121,11 +121,11 @@ function ArrasJsonLd({ release, downloads, dateModified, product }) {
       applicationCategory: "MultimediaApplication",
       applicationSubCategory: "Photo widgets",
       processorRequirements: "Mac: " + summary.publicArchitectures.join(" or "),
-      operatingSystem: [summary.operatingSystem, "iOS 17 or later", "iPadOS 17 or later"],
+      operatingSystem: [summary.operatingSystem],
       isAccessibleForFree: true,
       license: product.license.url,
       screenshot: [
-        ...[launchAssets.collage, launchAssets.slides, launchAssets.style, launchAssets.study, launchAssets.phone, launchAssets.tablet, launchAssets.mac, launchAssets.inbox].map(asset => SITE_URL + asset.src),
+        ...[launchAssets.collage, launchAssets.slides, launchAssets.style, launchAssets.study, launchAssets.mac].map(asset => SITE_URL + asset.src),
       ],
       image: `${SITE_URL}/puremac/arras-icon.png`,
       author: { "@id": "https://yashashwi.me/#person" },
@@ -169,9 +169,7 @@ function ArrasJsonLd({ release, downloads, dateModified, product }) {
         "Explicit .arras layout backups with stored media",
         "Free Googly Eyes for people and pets, with on-device face detection",
         "Optional Arras Pro: Desktop Decorations, Film Lab, Hanging Frames, Frame Materials and Googly Eyes styles",
-        "Home Screen, Lock Screen and StandBy photo widgets",
-        "Pro iCloud sync of photos, names, notes, looks and crops (Pro with Reference on iPad)",
-        "Pro with Reference adds Mac boards, .pur image import and Study Window, plus value studies, color picking, unit measurements, advanced grids and drawing classes on Mac and iPad",
+        "Pro with Reference adds Mac boards, .pur image import and Study Window, plus value studies, color picking, unit measurements, advanced grids and drawing classes",
         "No Arras account or tracking"
       ],
       ...(downloads?.total > 0
@@ -187,8 +185,8 @@ function ArrasJsonLd({ release, downloads, dateModified, product }) {
     {
       "@type": "VideoObject",
       "@id": `${ARRAS_URL}#launch-film`,
-      name: "Arras 2.6 for Mac, iPhone and iPad",
-      description: "Biscuit follows the cursor with Googly Eyes. See Mac Quick Controls, Pro stickers, snow and film stocks, an iPhone widget flip and iPad Pro with Reference.",
+      name: "Arras 2.6 launch film",
+      description: "Biscuit follows the cursor with Googly Eyes. See Mac Quick Controls, Pro stickers, snow and film stocks, and a first look at iPhone and iPad, coming soon.",
       transcript: launchAssets.film.transcript,
       creditText: "Music — Big Rock by Kevin MacLeod (incompetech.com), edited under CC BY 4.0.",
       thumbnailUrl: [SITE_URL + launchAssets.film.poster],

@@ -105,7 +105,8 @@ const pages = Object.fromEntries(await Promise.all(publicPaths.map(async path =>
     check(offers.some(offer => offer.price === purchasePrice(product.appStore.inAppPurchases.pro) && offer.priceCurrency === "USD" && /Arras Pro/.test(offer.name) && offer.url === storeListing), "SoftwareApplication must identify the optional Arras Pro purchase");
     check(offers.filter(offer => offer.price === "4.99").every(offer => offer.name === "Reference Upgrade"), "Only the Reference Upgrade may use the old paid Store price");
     check(offers.some(offer => offer.name === "Arras Pro with Reference") && offers.some(offer => offer.name === "Reference Upgrade"), "Both Reference purchase paths must be listed");
-    for (const os of ["macOS", "iOS", "iPadOS"]) check(app?.operatingSystem?.some(value => value.startsWith(os)), "Missing " + os);
+    check(app?.operatingSystem?.some(value => value.startsWith("macOS")), "Missing macOS");
+    check(!app?.operatingSystem?.some(value => /^(iOS|iPadOS)/.test(value)), "iPhone and iPad are not available yet");
     check(app?.alternateName?.includes(product.appStore.listingName) && app?.sameAs?.includes(storeListing), "SoftwareApplication must connect Arras to its real Store listing");
     check(!app?.aggregateRating && !app?.review, "Do not invent app ratings or reviews");
     for (const url of [...[].concat(app?.screenshot || []), app?.image]) check(url && new URL(url).origin === canonical, "SoftwareApplication media URLs must use the Arras host");

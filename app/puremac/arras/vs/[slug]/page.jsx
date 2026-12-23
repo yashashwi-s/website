@@ -65,7 +65,7 @@ export default async function ComparisonPage({ params }) {
       <p className="ar-fine">By <a href={arrasProduct.publisher.url}>{arrasProduct.publisher.name}</a>, maker of Arras. Sources checked <time dateTime={comparisonDate}>{displayDate}</time>.</p>
       <section id="at-a-glance">
         <h2>At a glance</h2>
-        <p>This comparison focuses on Mac. Arras 2.6 also includes <a href="/iphone-ipad">iPhone and iPad widgets</a>. See <a href="/reference">Reference for artists</a> and <a href="/pro">which features cost extra</a>.</p>
+        <p>This comparison focuses on Mac. Arras for <a href="/iphone-ipad">iPhone and iPad</a> is coming soon. See <a href="/reference">Reference for artists</a> and <a href="/pro">which features cost extra</a>.</p>
         <div className="ar-table-wrap">
           <table className="ar-comparison-table">
             <thead>

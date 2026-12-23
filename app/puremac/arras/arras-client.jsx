@@ -87,7 +87,7 @@ function Install({ product, storeUrl, storeOffer, stars, downloads, links }) {
       <div>
         <img className="install-icon" loading="lazy" src="/puremac/arras/2.6/install-icon.webp" width="98" height="98" alt="" />
         <h2>Get <em>Arras.</em></h2>
-        <p>{product.operatingSystem} · {product.publicArchitectures.join(" and ")}<br />iOS 17+ · iPadOS 17+</p>
+        <p>{product.operatingSystem} · {product.publicArchitectures.join(" and ")}<br />iPhone and iPad coming soon</p>
         {storeOffer && <a className="install-badge" href={storeUrl} aria-label="Get Arras, free on the Mac App Store">
           <img src="/puremac/arras/mac-app-store-badge.svg" width="172" height="56" alt="Download on the App Store" />
         </a>}
@@ -98,7 +98,7 @@ function Install({ product, storeUrl, storeOffer, stars, downloads, links }) {
       </div>
       <div className="install-info">
         <h3>Free on the App Store</h3>
-        <p>Get Arras on all three devices with the same Apple Account. On Mac, photos, slideshows, collages, saved setups and backups are free. Double-click a new photo to flip it over, or give a pet a pair of eyes that follow your pointer.</p>
+        <p>Photos, slideshows, collages, saved setups and backups are free. Double-click a new photo to flip it over, or give a pet a pair of eyes that follow your pointer.</p>
         <p>Look for the Free label in Decorations and the photo inspector to see which Pro effects are free this season.</p>
         <a href="#googly-eyes">Try Googly Eyes ↑</a>
         <details><summary>Installation <ChevronDown size={18} /></summary>
@@ -128,7 +128,7 @@ export default function ArrasClient({ downloads, stars, links, product }) {
   const storeUrl = getArrasWebsiteStoreUrl(product);
   const answers = [
     ...arrasFaqs.filter(({ id }) => ["exact-photo", "free-open-source", "collages"].includes(id)),
-    ...getArrasStoreFaqs(product).filter(({ id }) => ["mobile-widgets", "reference-boards", "direct-edition"].includes(id)),
+    ...getArrasStoreFaqs(product).filter(({ id }) => ["mobile-widgets", "app-store-library", "direct-edition"].includes(id)),
   ];
   return (
     <main id="arras-page" className="arras-home">
@@ -137,7 +137,7 @@ export default function ArrasClient({ downloads, stars, links, product }) {
         <div className="film-copy">
           <p className="launch-kicker">Arras 2.6 &nbsp; / &nbsp; Photo widgets</p>
           <h1>Your photos.<br /><em>Your Mac.</em></h1>
-          <p>Photo widgets that frame each picture uncropped on your desktop. Now on <a href="/iphone-ipad">iPhone and iPad</a>, too.</p>
+          <p>Photo widgets that frame each picture uncropped on your desktop. <a href="/iphone-ipad">Coming soon</a> to iPhone and iPad.</p>
           <Badge product={product} />
           <small>Free on the App Store · <a href="/pro">Optional Pro features</a> · <ArrasDownloadLink href={links.download}>Free Mac download</ArrasDownloadLink></small>
         </div>

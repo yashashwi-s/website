@@ -59,18 +59,18 @@ export function DeviceArt({ priority = false }) {
 }
 
 export function MobileStory() {
-  return <section id="upcoming" className="upcoming" aria-label="New in Arras 2.6">
+  return <section id="upcoming" className="upcoming" aria-label="Coming soon to iPhone and iPad">
     <div className="ar-wrap"><article className="device-preview">
       <div className="upcoming-copy">
-        <p className="upcoming-label">New in Arras 2.6</p>
-        <h2>Now on <em>iPhone &amp; iPad.</em></h2>
+        <p className="upcoming-label">Coming soon</p>
+        <h2>Next up: <em>iPhone &amp; iPad.</em></h2>
         <p>Frame a favorite for your Home Screen, Lock Screen or StandBy. Pinch and drag to crop it once for square widgets and once for wide ones.</p>
-        <p>Tap a Home Screen widget to adjust the picture. Write a note on the back and use the corner button to turn it over.</p>
-        <a href="/iphone-ipad">Explore iPhone and iPad widgets →</a>
+        <p>Tap a Home Screen widget to adjust the picture. Write a note on the back and use the corner button to turn it over. The widgets will be free.</p>
+        <a href="/iphone-ipad">See what’s coming →</a>
       </div>
       <figure className="launch-shot">
         <img {...launchAssets.devices} loading="lazy" />
-        <figcaption>Free iPhone widgets · <a href="/reference">Pro with Reference on iPad</a></figcaption>
+        <figcaption>Arras on iPhone and iPad, coming soon</figcaption>
       </figure>
     </article></div>
   </section>;
@@ -80,10 +80,10 @@ export default function ReferenceStory() {
   return <section className="upcoming" aria-label="Reference for artists">
     <div className="ar-wrap"><article id="reference" className="reference-preview">
       <div className="upcoming-copy">
-        <p className="upcoming-label">For artists · Mac &amp; iPad</p>
+        <p className="upcoming-label">For artists · Mac</p>
         <h2>Arras <em>Reference.</em></h2>
         <p>Build a board from pictures, a folder or images inside a PureRef (.pur) file. Float the whole board above your drawing app on Mac. Put it away in a click.</p>
-        <p>Try a grid, grayscale or two-value notan free on Mac. Pro with Reference adds the floating Study Window, boards, color picking and drawing classes, plus Reference on iPad.</p>
+        <p>Try a grid, grayscale or two-value notan free on Mac. Pro with Reference adds the floating Study Window, boards, color picking and drawing classes.</p>
         <a href="/reference">See the artist’s workflow →</a>
       </div>
       <img className="launch-visual" {...launchAssets.boards} loading="lazy" />

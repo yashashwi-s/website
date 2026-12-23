@@ -12,7 +12,7 @@ function StudyImage({ shot }) {
 
 export default function ReferencePage() {
   return <LaunchPage path="reference" title={<>Reference boards <em>for artists.</em></>}
-    intro="Keep a photo beside your canvas. Try the grid, compare light and dark or copy a palette swatch here. These tools are free on Mac. The iPad Reference tab requires Pro with Reference."
+    intro="Keep a photo beside your canvas. Try the grid, compare light and dark or copy a palette swatch here. These tools are free on Mac. Some pictures below show Reference on iPad, which is coming soon."
     visual={<ReferenceStudy priority />}>
     <section className="ar-wrap launch-steps">
       <div><p className="launch-kicker">Mac · Pro with Reference</p><h2>A whole board, <em>in one click.</em></h2>
@@ -22,7 +22,7 @@ export default function ReferencePage() {
       <div><h3>Keep the canvas in view</h3>
         <p>Float Board brings the whole set forward and puts the previous board away. Right-click a thumbnail to use the picture on another board. Deleting a board keeps its pictures. Board membership stays on this Mac, outside .arras backups.</p>
         <h3>Bring your pictures across</h3>
-        <p>Mac imports embedded PNG and JPEG pictures from PureRef (.pur) files. Layouts, drawings and text notes stay in the original file. On iPad, study individual photos beside a drawing app in Split View or Slide Over.</p>
+        <p>Mac imports embedded PNG and JPEG pictures from PureRef (.pur) files. Layouts, drawings and text notes stay in the original file.</p>
         <a href="/vs/pureref">Compare the two workflows →</a>
       </div>
     </section>
@@ -39,7 +39,7 @@ export default function ReferencePage() {
       </article>
     </section>
     <section className="ar-wrap launch-pair">
-      <article><p className="launch-kicker">Mac &amp; iPad · Pro with Reference</p>
+      <article><p className="launch-kicker">Mac · Pro with Reference</p>
         <h2>Find the <em>shadow shapes.</em></h2>
         <p>Start with two values, called notan. Then separate the reflected light from the midtones with three, four or five values. Move Balance to shift the boundaries together.</p>
         <h3>Sample the original color</h3>
@@ -52,15 +52,15 @@ export default function ReferencePage() {
         <figure><StudyImage shot={shots.values} /><figcaption>Four values</figcaption></figure>
       </div>
     </section>
-    <div className="ar-wrap study-details" role="group" aria-label="Pro with Reference tools on iPad">
+    <div className="ar-wrap study-details" role="group" aria-label="Pro with Reference tools">
       <figure><StudyImage shot={shots.picker} /><figcaption><strong>Color picker</strong>The yellow feathers read #DDA82E, with a lightness of 72.</figcaption></figure>
       <figure><StudyImage shot={shots.unit} /><figcaption><strong>Set as Unit</strong>The lighthouse is 4.80 times the height of its lantern room.</figcaption></figure>
       <figure><StudyImage shot={shots.grid} /><figcaption><strong>Square Cells &amp; Diagonals</strong>Use the intersections to place the tower and horizon.</figcaption></figure>
     </div>
     <section className="ar-wrap launch-pair">
-      <article><p className="launch-kicker">Mac &amp; iPad · Pro with Reference</p>
+      <article><p className="launch-kicker">Mac · Pro with Reference</p>
         <h2>From gestures <em>to long poses.</em></h2>
-        <p>Warm-up starts with ten 30-second sketches. Class builds to a ten-minute pose. Long study ends with half an hour for one drawing. Add a chime between poses or practice full screen on iPad.</p>
+        <p>Warm-up starts with ten 30-second sketches. Class builds to a ten-minute pose. Long study ends with half an hour for one drawing. Add a chime between poses.</p>
         <StudyImage shot={shots.classes} />
       </article>
       <article><p className="launch-kicker">Free on Mac</p><h2>Start with <em>one image.</em></h2>

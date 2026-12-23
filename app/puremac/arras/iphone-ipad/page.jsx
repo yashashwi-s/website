@@ -6,7 +6,7 @@ import { DeviceArt } from "../arras-upcoming";
 export const metadata = launchMetadata("iphone-ipad");
 export default function MobilePage() {
   return <LaunchPage path="iphone-ipad" title={<>A framed photo for <em>your Home Screen.</em></>}
-    intro="The frame is the widget. Choose a gallery mat, an instant print or a photo that runs to the rounded edges. Free on iPhone and iPad with iOS or iPadOS 17 or later."
+    intro="The frame is the widget. Choose a gallery mat, an instant print or a photo that runs to the rounded edges. Free widgets, coming soon for iOS and iPadOS 17 or later."
     visual={<DeviceArt priority />}>
     <section className="ar-wrap launch-steps">
       <div><p className="launch-kicker">Your first widget</p><h2>One photo. <em>Two crops.</em></h2>
@@ -36,15 +36,15 @@ export default function MobilePage() {
           <img {...shots.standby} loading="lazy" />
           <img {...shots.slideshow} loading="lazy" />
         </div>
-        <p>Pro adds Photo Frame on iPhone. Set the pace of a full-screen slideshow, shuffle the pictures or show a clock.</p>
+        <p>Pro will add Photo Frame on iPhone. Set the pace of a full-screen slideshow, shuffle the pictures or show a clock.</p>
         <p className="shot-note">The Lock Screen and StandBy picture is an illustration made with real Arras widgets.</p>
       </article>
       <article>
         <h2>More room <em>on iPad.</em></h2>
         <p>Give a landscape the width of an Extra Large widget. Pinch to zoom in on a detail or fit the entire picture in the wide crop.</p>
         <img {...shots.wide} className="launch-visual" loading="lazy" />
-        <p>Every widget size is free, including Extra Large. So are Plain, Gallery and Instant. Dark, Brass and Walnut need Pro on iPhone or Pro with Reference on iPad.</p>
-        <a href="/reference">Explore Reference on iPad →</a>
+        <p>Every widget size will be free, including Extra Large. So will Plain, Gallery and Instant. Dark, Brass and Walnut will need Pro on iPhone or Pro with Reference on iPad.</p>
+        <a href="/reference">Explore Reference on Mac →</a>
       </article>
     </section>
     <SyncPrivacy />

@@ -82,7 +82,7 @@ export const comparisons = {
     rows: [
       ["Working surface", "Independent desktop images, editable collages and floating boards. With Pro with Reference, Mac can import PNG and JPEG pictures from .pur files, excluding layout, notes and drawings.", "Dedicated zoomable infinite canvas for large reference collections."],
       ["Above your work", "Set any widget or collage to Floating for free. Pro with Reference adds a resizable Study Window with adjustable opacity and board navigation.", "Offers Always on Top and a documented free-floating mode."],
-      ["Platforms", "Mac, iPhone and iPad. Pro with Reference includes Mac boards, iPad Reference, three to five values, color picking, unit measurements, square and diagonal grids and drawing classes.", "Mac, Windows and Linux."],
+      ["Platforms", "Mac, with iPhone and iPad coming soon. Pro with Reference includes boards, three to five values, color picking, unit measurements, square and diagonal grids and drawing classes.", "Mac, Windows and Linux."],
     ],
     sections: [
       ["Keep a few references within reach", "A palette, a sketch and a crop of your current brief often work best as small windows next to the work itself. In Arras, set each to Floating, give it a note or source link, and keep it where you want it. The rest of your desktop can keep its photos or slideshows at another layer."],
@@ -102,10 +102,10 @@ export const comparisons = {
     rows: [
       ["Photo source", "Add a single photo, a Finder folder, clipboard image, or Photos album.", "Create a widget for a single picture, a slideshow or a Photos album."],
       ["Layout & layers", "Free aspect ratio sizing, editable collages, and Floating depth above apps.", "System widget gallery sizes on the desktop layer."],
-      ["Platforms", "Apple Silicon and Intel Macs with macOS 14+, iPhone and iPad with iOS or iPadOS 17+.", "Available on macOS, iOS and visionOS. The Mac app requires Apple Silicon."],
+      ["Platforms", "Apple Silicon and Intel Macs with macOS 14+. iPhone and iPad are coming soon.", "Available on macOS, iOS and visionOS. The Mac app requires Apple Silicon."],
     ],
     sections: [
-      ["Which kind of photo widget fits your desktop?", "Photo Widget is a good fit if you want a picture among the widgets you already use in the macOS grid. Both apps also run on iPhone. For a desktop with a tall portrait beside a wide photograph, Arras gives each picture its own dimensions and position."],
+      ["Which kind of photo widget fits your desktop?", "Photo Widget is a good fit if you want a picture among the widgets you already use in the macOS grid. For a desktop with a tall portrait beside a wide photograph, Arras gives each picture its own dimensions and position."],
       ["How to arrange photos as a group", "In Arras, add the photos you want to keep together and drag one onto the other to start a collage. Place a caption near the picture it describes. Move the collage by its background, then adjust one member if the layout needs a little more space."],
       ["If your desktop is usually covered by other apps", "Start with a single photo and choose the Floating layer. This keeps the image available above your work and lets you retain another photo in the desktop layer. If you just want an album visible when you reveal the desktop, either app can make sense."],
     ],
@@ -162,10 +162,10 @@ export const comparisons = {
     rows: [
       ["Pricing & account", "Free on the Mac App Store; optional one-time Arras Pro; no account or subscription.", "Freemium with subscription/in-app purchases for premium themes and packs."],
       ["Photo proportions", "True aspect ratio windows plus editable live collages and floating depth.", "Fixed WidgetKit grid sizes geared toward themed aesthetic packs."],
-      ["Widget scope", "Mac desktop photos, slideshows and references, plus framed widgets on iPhone and iPad.", "Broad aesthetic widget catalog across iOS, iPadOS, and macOS (clocks, calendars, quotes)."],
+      ["Widget scope", "Mac desktop photos, slideshows and references.", "Broad aesthetic widget catalog across iOS, iPadOS, and macOS (clocks, calendars, quotes)."],
     ],
     sections: [
-      ["Themed widget suites vs. native photo craft", "Color Widgets is popular for matching iPhone, iPad, and Mac themes with clocks, calendars, and stylized icons. If you specifically want real photographs on your Mac desktop without forced cropping, subscriptions, or accounts, Arras offers independent Mac desktop frames and matching mobile looks."],
+      ["Themed widget suites vs. native photo craft", "Color Widgets is popular for matching iPhone, iPad, and Mac themes with clocks, calendars, and stylized icons. If you specifically want real photographs on your Mac desktop without forced cropping, subscriptions, or accounts, Arras offers independent Mac desktop frames."],
       ["Local privacy and one-time ownership", "Arras stores your photos locally on your Mac with no account sign-in. It is free on the Mac App Store, its source code is open, and the optional Arras Pro unlock is a single one-time purchase rather than a subscription."],
     ],
     guide: [gifGuide, "Put an animated GIF or video on your Mac desktop"],

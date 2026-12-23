@@ -86,19 +86,19 @@ export default function ArrasDemo() {
         <span>0:47</span>
       </figcaption>
       <details className="film-notes"><summary>Film transcript &amp; music</summary>
-        <p>{film.transcript}</p><p><MusicCredit /></p>
+        <p>{film.transcript}</p><p>The iPhone and iPad app shown is coming soon.</p><p><MusicCredit /></p>
       </details>
       <dialog className="desk-film" ref={dialog} aria-label="Arras 2.6 launch film"
         onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}
         onCancel={() => player.current.pause()} onClose={() => player.current.pause()}>
         <button type="button" aria-label="Close film" onClick={() => dialog.current.close()}><X /></button>
         <video ref={player} controls playsInline preload="none" width="1440" height="810"
-          aria-label="Arras 2.6 for Mac, iPhone and iPad. Music only, with on-screen titles.">
+          aria-label="Arras 2.6 launch film. Music only, with on-screen titles.">
           <source src={film.webm} type='video/webm; codecs="av01.0.08M.08, opus"' />
           <source src={film.src} type="video/mp4" />
           <track kind="captions" srcLang="en" label="English" src={`${base}arras-launch.vtt`} />
         </video>
-        <p>Includes Pro effects and iPad tools from Pro with Reference.</p>
+        <p>Includes Pro effects. The iPhone and iPad app shown is coming soon.</p>
         <p><MusicCredit /></p>
       </dialog>
     </figure>

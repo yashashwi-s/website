@@ -16,8 +16,8 @@ const escapeXml = (str) =>
 export async function GET() {
   const base = arrasCanonicalUrl;
   const items = [
-    { title: "Arras 2.6 for Mac, iPhone and iPad", link: `${base}/changelog#v260`,
-      description: "Framed mobile widgets, optional iCloud sync, Mac Quick Controls, seasonal decorations and Reference boards.",
+    { title: "Arras 2.6: free on the Mac App Store", link: `${base}/changelog#v260`,
+      description: "Free Googly Eyes, Quick Controls, seasonal decorations and Reference boards for Mac.",
       date: new Date(`${launchDate}T00:00:00Z`).toUTCString() },
     ...Object.entries(launchPages).map(([path, {title, description}]) => ({
       title, description, link: `${base}/${path}`, date: new Date(`${launchDate}T00:00:00Z`).toUTCString(),
@@ -39,7 +39,7 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Arras for Mac, iPhone &amp; iPad</title>
+    <title>Arras for Mac</title>
     <link>${base}/</link>
     <atom:link href="${base}/feed.xml" rel="self" type="application/rss+xml" />
     <description>Updates and guides for framed photo widgets, desktop collages and Reference.</description>

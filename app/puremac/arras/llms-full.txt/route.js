@@ -38,19 +38,19 @@ export async function GET() {
     .map((item) => `**Q: ${item.question}**\nA: ${item.answer.join(" ")}`)
     .join("\n\n");
 
-  const text = `# Arras for Mac, iPhone and iPad, Complete Reference (llms-full.txt)
+  const text = `# Arras for Mac, Complete Reference (llms-full.txt)
 
 > ${product.shortDescription}
 
 ${launchSummary(product)}
 
 ## Quick Answer Capsules
-- **What is Arras?** Arras (Mac App Store name: ${storeOffer?.listingName || "Arras: Photo Widgets"}; earlier Store name: Arras Widgets; former names: Photo Widget OSX, Tableau) is a native photo widget app for Mac, iPhone and iPad. On Mac it supports uncropped photo widgets, editable desktop collages, animated GIF/APNG, Live Photo and muted video widgets, folder/album slideshows, and floating reference images on a Mac desktop.
+- **What is Arras?** Arras (Mac App Store name: ${storeOffer?.listingName || "Arras: Photo Widgets"}; earlier Store name: Arras Widgets; former names: Photo Widget OSX, Tableau) is a native photo widget app for Mac. It supports uncropped photo widgets, editable desktop collages, animated GIF/APNG, Live Photo and muted video widgets, folder/album slideshows, and floating reference images on a Mac desktop.
 - **Who makes Arras?** Independent developer ${product.publisher.name} (${product.publisher.url}). Support: ${ARRAS_SUPPORT_EMAIL}.
 - **How much does Arras cost?** Arras is free on the Mac App Store (${storeOffer?.url || "https://apps.apple.com/app/id6824271927"}), and its source code is MIT-licensed on GitHub. Everything Arras already did stays free, and Googly Eyes is new and free in ${product.publicRelease.version}. ${storeOffer?.pro ? `${storeOffer.pro.name} is an optional ${storeOffer.pro.price} one-time purchase. ` : ""}Early paid Mac App Store buyers get Arras Pro for life, including Reference. No subscription or account is required.
 - **Which edition gets updates?** Only the App Store edition receives new features. ${product.publicRelease.version} is the final direct-download release: it adds a farewell sheet and one-click Move to App Store, receives no further updates, keeps working and is never locked. Older releases stay on GitHub, marked as replaced.
-- **What is not available yet?** Shared Frames are coming later, will be included in Pro and are not shipped in ${product.publicRelease.version}.
-- **System requirements:** iOS 17+, iPadOS 17+ or ${facts.operatingSystem}; ${facts.architecture}. The Mac App Store edition is sandboxed and distributed by Apple; the final direct download is signed with Developer ID and notarized by Apple.
+- **What is not available yet?** Arras for iPhone and iPad is coming soon and cannot be downloaded yet. Shared Frames are coming later, will be included in Pro and are not shipped in ${product.publicRelease.version}.
+- **System requirements:** ${facts.operatingSystem}; ${facts.architecture}. The Mac App Store edition is sandboxed and distributed by Apple; the final direct download is signed with Developer ID and notarized by Apple.
 - **What Arras does NOT do (accuracy boundaries):** Arras is not a drawing/annotation tool, does not include OCR, is not an infinite collaborative whiteboard. Ordinary desktop widgets preserve aspect ratio; Fixed slideshow sizing intentionally crops. Capture exclusion is a best-effort macOS compatibility request, so users should manually hide private widgets before screen sharing.
 
 ## Shipped Capabilities (v${product.publicRelease.version})
