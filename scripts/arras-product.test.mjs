@@ -274,11 +274,12 @@ test("website buttons use the recorded custom product pages", () => {
   assert.equal(getArrasWebsiteStoreUrl(notLive), null);
 });
 
-test("the direct-user Pro offer ends with December 25, 2026 in the viewer's calendar", () => {
+test("the direct-user Pro offer ends with January 4, 2027 in the viewer's calendar", () => {
   assert.equal(isArrasMoveOfferActive(new Date(2026, 11, 9, 12)), true);
-  assert.equal(isArrasMoveOfferActive(new Date(2026, 11, 25, 23, 59, 59)), true);
-  assert.equal(isArrasMoveOfferActive(new Date(2026, 11, 26, 0, 0, 0)), false);
-  assert.equal(isArrasMoveOfferActive(new Date(2027, 0, 1)), false);
+  assert.equal(isArrasMoveOfferActive(new Date(2026, 11, 31, 23, 59, 59)), true);
+  assert.equal(isArrasMoveOfferActive(new Date(2027, 0, 4, 23, 59, 59)), true);
+  assert.equal(isArrasMoveOfferActive(new Date(2027, 0, 5, 0, 0, 0)), false);
+  assert.equal(isArrasMoveOfferActive(new Date(2027, 1, 1)), false);
   assert.equal(isArrasMoveOfferActive(new Date(2027, 11, 20)), false);
 });
 
@@ -290,11 +291,11 @@ test("installation leads with the Mac App Store and keeps the final direct downl
   assert.match(installation.faqAnswer[1], new RegExp(installation.explanation.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
 });
 
-test("US prices switch together on December 25, 2026", () => {
+test("US prices switch together on January 5, 2027", () => {
   const { pro, reference, upgrade } = fallback.appStore.inAppPurchases;
   const at = iso => [pro, reference, upgrade].map(item => purchasePrice(item, new Date(iso)));
-  assert.deepEqual(at("2026-12-24T23:59:59Z"), ["9.99", "14.99", "4.99"]);
-  assert.deepEqual(at("2026-12-25T00:00:00Z"), ["12.99", "19.99", "6.99"]);
+  assert.deepEqual(at("2027-01-04T23:59:59Z"), ["9.99", "14.99", "4.99"]);
+  assert.deepEqual(at("2027-01-05T00:00:00Z"), ["12.99", "19.99", "6.99"]);
 });
 
 test("remote product metadata does not overwrite reviewed website telemetryDisclosure", async () => {

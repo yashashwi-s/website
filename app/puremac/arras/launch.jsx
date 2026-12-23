@@ -59,7 +59,7 @@ export function Pricing({product = arrasProduct, full = false}) {
       {items.map(item => <div key={item.name}>
         <dt>{item.name} <span>${item.price}</span></dt>
         <dd>{item.description}</dd>
-        {item.price !== item.priceFromDec25USD && <dd className="launch-rise">${item.priceFromDec25USD} from December 25, 2026</dd>}
+        {item.price !== item.priceAfterLaunchUSD && <dd className="launch-rise">${item.priceAfterLaunchUSD} from January 5, 2027</dd>}
       </div>)}
     </dl>
   </section>;

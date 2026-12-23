@@ -142,7 +142,7 @@ function ArrasJsonLd({ release, downloads, dateModified, product }) {
         name: item.name,
         description: "One-time in-app purchase. " + item.description,
         price: item.price,
-        ...(item.price !== item.priceFromDec25USD && { priceValidUntil: "2026-12-24" }),
+        ...(item.price !== item.priceAfterLaunchUSD && { priceValidUntil: "2027-01-04" }),
         priceCurrency: "USD",
         availability: "https://schema.org/InStock",
         url: storeOffer.url,

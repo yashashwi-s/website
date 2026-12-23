@@ -98,7 +98,7 @@ test("honours the kill switch, budgets and storage failures", async () => {
   assert.equal((await handler({ count: async () => 429 }).POST(request(valid))).status, 429);
   assert.equal((await handler({ count: async () => 410 }).POST(request(valid))).status, 410);
   assert.equal((await handler({ count: async () => { throw new Error("down"); } }).POST(request(valid))).status, 503);
-  assert.equal((await handler({ configured: false }).POST(request(valid))).status, 204);
+  assert.equal((await handler({ configured: false }).POST(request(valid))).status, 503);
   assert.equal(migrationSettings({}).enabled, true);
   assert.equal(migrationSettings({ ARRAS_MIGRATION_DISABLED: "1" }).enabled, false);
 });
