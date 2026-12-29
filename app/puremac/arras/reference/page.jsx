@@ -65,7 +65,7 @@ export default function ReferencePage() {
       </article>
       <article><p className="launch-kicker">Free on Mac</p><h2>Start with <em>one image.</em></h2>
         <p>Use the regular grid, grayscale, two-value notan, squint, mirror, palette, measuring, fixed-time drawing, crop and notes. Set a fixed session to stop after 5, 10 or 20 photos.</p>
-        <p>Paid Mac study tools require the App Store edition. Past paid Mac buyers and anyone who bought Pro before December 18, 2026 already have Pro with Reference.</p>
+        <p>Paid Mac study tools require the App Store edition. If you paid for the Mac app before it became free, you already have Pro with Reference.</p>
         <a href="/pro">Check your upgrade options →</a></article>
     </section>
   </LaunchPage>;

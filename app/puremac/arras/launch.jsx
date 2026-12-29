@@ -24,7 +24,7 @@ export function Badge({product = arrasProduct}) {
 const coverage = {
   pro: "All 12 Mac decorations, Film Lab, Hanging Frames, Frame Materials and more. Will also cover Pro on iPhone when Arras arrives there.",
   reference: "Everything in Pro, plus Mac boards, .pur import and Study Window. Study three to five values, sample colors, compare proportions, add square grids and diagonals or run a drawing class. Will also cover iPad when Arras arrives there.",
-  upgrade: "For Pro owners who bought on or after December 18, 2026. Adds everything in Pro with Reference without buying Pro again.",
+  upgrade: "For people who already own Arras Pro. Adds everything in Pro with Reference without buying Pro again.",
 };
 
 export function purchaseOptions(product) {
@@ -40,7 +40,7 @@ export function Pricing({product = arrasProduct, full = false}) {
       <p className="launch-kicker">One App Store listing · Family Sharing</p>
       <h2>Start free. <em>Buy once.</em></h2>
       <p>No subscription. Prices are in US dollars and vary by region. Apple shows your local price before you buy.</p>
-      <p><strong>Already paid for the Mac app?</strong> You have everything, including Reference, for life. Arras Pro bought before December 18, 2026 also includes Reference at no extra cost.</p>
+      <p><strong>Already paid for the Mac app?</strong> You have everything, including Reference, for life. There is nothing else to buy.</p>
       {full ? <Badge product={product} /> : <a href="/pro">Compare features →</a>}
     </div>
     <dl>
