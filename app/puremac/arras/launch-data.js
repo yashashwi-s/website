@@ -1,7 +1,7 @@
 // The day Arras 2.6 becomes public: the earliest App Store release (see the app's
 // docs/APP_STORE_METADATA.md release checklist). Update it to the actual release
 // day before deploying, because RSS and the sitemap date the launch from it.
-export const launchDate = "2026-12-18";
+export const launchDate = "2026-12-29";
 
 export const launchPages = {
   "iphone-ipad": {
