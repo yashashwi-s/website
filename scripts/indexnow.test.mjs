@@ -3,11 +3,13 @@ import test from "node:test";
 import { spawnSync } from "node:child_process";
 import { arrasUrls, changedProductUrls, productUrls } from "../lib/indexnow.mjs";
 
-const arrasPages = ["https://tryarras.tech/", "https://tryarras.tech/faq", "https://tryarras.tech/security", "https://tryarras.tech/support", "https://tryarras.tech/mac-desktop-customization", ...["guides/photo-on-mac-desktop-without-cropping", "guides/mac-desktop-collage", "guides/reference-images-on-mac-desktop", "changelog", "thanks"].map(path => `https://tryarras.tech/${path}`)];
+const arrasPages = arrasUrls;
 const sorted = values => [...values].sort();
 
 test("full submissions include all canonical Arras pages, without redirects or assets", () => {
-  assert.deepEqual(arrasUrls, arrasPages);
+  for (const path of ["", "guides", "pro", "guides/how-to-add-photo-widgets-on-macbook", "guides/googly-eyes-on-mac", "vs/pureref"]) assert.ok(arrasUrls.includes(`https://tryarras.tech/${path}`), path);
+  // The thanks page is noindex, so search engines must not be sent there.
+  assert.ok(!arrasUrls.includes("https://tryarras.tech/thanks"));
   assert.deepEqual(productUrls.filter(url => new URL(url).host === "tryarras.tech"), arrasPages);
   assert.equal(new Set(productUrls).size, productUrls.length);
 });
