@@ -25,7 +25,7 @@ export default function ArrasTelemetryDetails({ installation, links }) {
     <section id="controls">
       <h3>Controls and older versions.</h3>
       <p>The 2.5.x versions have no in-app opt-out switch. The server kill switch is an operational control, not an individual preference. Arras 2.4.9 downloads have telemetry disabled; the limited-statistics description above applies to the direct downloads from 2.5.0 through 2.5.3. The Mac App Store edition excludes these statistics. Updating to the final direct release stops weekly reports.</p>
-      <p>Direct-download update checks are separate and follow the frequency selected in Preferences. They contact GitHub for the feed and release assets. Preferences can separately read the public repository star count; results and failures are cached in memory for an hour, with no polling timer, cookies, credentials or installation ID. macOS may contact Apple for requested Photos/iCloud downloads. {installation.signingSummary} The <a href={`${links.security}#first-launch`}>installation guidance</a> explains the first launch.</p>
+      <p>Direct-download update checks are separate and follow the frequency selected in Settings. They contact GitHub for the feed and release assets. Settings can separately read the public repository star count; results and failures are cached in memory for an hour, with no polling timer, cookies, credentials or installation ID. macOS may contact Apple for requested Photos/iCloud downloads. {installation.signingSummary} The <a href={`${links.security}#first-launch`}>installation guidance</a> explains the first launch.</p>
     </section>
   </details>;
 }

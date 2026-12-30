@@ -45,7 +45,7 @@ export default async function SecurityPage() {
         <p>Import pictures from Finder, drag and drop, the clipboard or the Photos picker. Individual selection passes Arras the pictures you choose. Linking a Photos collection requests Photos library access so the album can refresh. A linked Finder folder uses access to the folder you choose. Full Disk Access is not required.</p>
         <p>The optional Capture Screen Region command uses macOS’s interactive screenshot tool in the direct download and ScreenCaptureKit in the sandboxed edition. Only your selected region is captured after the selection controls close; Screen Recording approval relates to that feature. Ordinary photo widgets do not need Screen Recording or Accessibility permission. Arras does not continuously capture your screen.</p>
         <p>Googly Eyes uses Apple Vision on your Mac to find faces of people and pets in the photos you turn it on for. Face detection runs entirely on your Mac.</p>
-        <p>Launch at Login is optional in both editions. The direct download also offers optional update notifications. These controls are in Preferences.</p>
+        <p>Launch at Login is optional in both editions. The direct download also offers optional update notifications. These controls are in Settings.</p>
       </section>
       <section id="local-data">
         <h2>Your device and private iCloud storage</h2>

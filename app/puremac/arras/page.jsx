@@ -15,10 +15,10 @@ import { ARRAS_SUPPORT_EMAIL } from "@/lib/arras-support.mjs";
 const SITE_URL = arrasCanonicalUrl;
 const ARRAS_URL = SITE_URL;
 const OFFICIAL_DMG_URL = `${arrasProduct.repositoryUrl}/releases/latest/download/Arras.dmg`;
-const CONTENT_UPDATED_AT = "2026-12-12";
-const TITLE = "Arras | Framed Photo Widgets for Your Mac Desktop";
+const CONTENT_UPDATED_AT = "2026-12-31";
+const TITLE = "Photo Widgets for Mac, Uncropped on Your Desktop | Arras";
 const DESCRIPTION =
-  "Frame photos on your Mac desktop without cropping them. Make collages, play slideshows and float reference images. Free on the Mac App Store.";
+  "Put photos on your Mac desktop without cropping them. Make collages, play slideshows and float reference images. Free on the Mac App Store.";
 const OG_IMAGE = "/puremac/arras/2.6/launch-social.jpg";
 
 export const revalidate = 3600;

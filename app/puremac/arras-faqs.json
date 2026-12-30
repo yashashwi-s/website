@@ -86,7 +86,7 @@
   {
     "question": "Can I keep a screenshot or PDF page floating above my work?",
     "answer": [
-      "Yes. Enable Capture Screen Region or Add PDF Page in Preferences → Menu bar, then use that command from Add. Set the resulting widget to floating depth to keep a screenshot or PDF-page reference overlay above application windows. Adjust opacity and resize it while keeping its aspect ratio.",
+      "Yes. Enable Capture Screen Region or Add PDF Page in Settings → General → Menu bar, then use that command from Add. Set the resulting widget to floating depth to keep a screenshot or PDF-page reference overlay above application windows. Adjust opacity and resize it while keeping its aspect ratio.",
       "Capture Screen Region runs a one-time interactive screenshot command, rather than continuously recording your screen. macOS may request Screen Recording permission for that command; ordinary photo widgets do not need it."
     ],
     "sources": [

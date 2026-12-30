@@ -87,7 +87,7 @@ export default async function DesktopCustomizationPage() {
         <ol className="ar-steps">
           <li>In Arras, choose Add → Add Photos or Videos, then select your image.</li>
           <li>Drag the photo into place and resize it from a corner.</li>
-          <li>In Settings → Photos, expand its row, open More options and set Depth to Floating.</li>
+          <li>In Settings → Desktop, expand its row, open More options and set Depth to Floating.</li>
         </ol>
         <p>Arras has four depth settings: Behind Icons, On Desktop, Above Widgets and Floating. Choose On Desktop to keep the photo at desktop level, or Above Widgets to sit over the system widgets. To float an entire collage, open Edit Collage, set Depth to Floating and choose Apply. Its photos and captions share that depth.</p>
         <p>To keep a standalone photo on just your current desktop Space, enable Pin to this Space in More options. Space pinning controls which desktop shows it; Depth controls what it sits above.</p>

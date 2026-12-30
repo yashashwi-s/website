@@ -2,7 +2,7 @@ import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { ArrasNavigation, ArrasFooter } from "./arras-navigation";
 import ArrasDesk from "./arras-desk";
 import ProShowcase from "./arras-pro";
-import { Pricing, SyncPrivacy, Badge } from "./launch";
+import { Pricing, Badge } from "./launch";
 import { launchAssets } from "./launch-data";
 import ReferenceStory, { MobileStory } from "./arras-upcoming";
 import { GooglyTour } from "./arras-eyes";
@@ -61,7 +61,7 @@ function DesktopTour({ links }) {
               {tool.id === "workflows" && <><span id="slideshows" /><span id="layers" /></>}
               <p>{tool.text}</p>
               <a href={tool.href}>Read the guide <ArrowUpRight size={15} /></a>
-              {tool.id === "your-controls" && <a href={launchAssets.setup.src}>View Preferences <ArrowUpRight size={15} /></a>}
+              {tool.id === "your-controls" && <a href={launchAssets.setup.src}>View Settings <ArrowUpRight size={15} /></a>}
               <a className="tour-shot" href={launchAssets[tool.image].src} aria-label={`Enlarge ${tool.title} screenshot`}>
                 <img {...launchAssets[tool.image]} loading="lazy" />
               </a>
@@ -99,6 +99,7 @@ function Install({ product, storeUrl, storeOffer, stars, downloads, links }) {
       <div className="install-info">
         <h3>Free on the App Store</h3>
         <p>Photos, slideshows, collages, saved setups and backups are free. Double-click a new photo to flip it over, or give a pet a pair of eyes that follow your pointer.</p>
+        <p>No account, ads or tracking. Your photos stay on your Mac.</p>
         <p>Look for the Free label in Decorations and the photo inspector to see which Pro effects are free this season.</p>
         <a href="#googly-eyes">Try Googly Eyes ↑</a>
         <details><summary>Installation <ChevronDown size={18} /></summary>
@@ -136,20 +137,19 @@ export default function ArrasClient({ downloads, stars, links, product }) {
       <header id="arras-content" tabIndex={-1} className="film-hero">
         <div className="film-copy">
           <p className="launch-kicker">Arras 2.6 &nbsp; / &nbsp; Photo widgets</p>
-          <h1>Your photos.<br /><em>Your Mac.</em></h1>
-          <p>Photo widgets that frame each picture uncropped on your desktop. <a href="/iphone-ipad">Coming soon</a> to iPhone and iPad.</p>
+          <h1>Photo widgets <br /><em>for your Mac.</em></h1>
+          <p>Put any picture on your desktop in its own shape, without cropping it. <a href="/iphone-ipad">Coming soon</a> to iPhone and iPad.</p>
           <Badge product={product} />
           <small>Free on the App Store · <a href="/pro">Optional Pro features</a> · <ArrasDownloadLink href={links.download}>Free Mac download</ArrasDownloadLink></small>
         </div>
         <ArrasDemo />
       </header>
-      <MobileStory />
       <DesktopTour links={links} />
       <ArrasDesk />
       {storeOffer?.pro && <ProShowcase pro={storeOffer.pro} storeUrl={storeUrl} version={product.publicRelease.version} />}
       <ReferenceStory />
-      <SyncPrivacy />
       <Pricing product={product} />
+      <MobileStory />
       <ArrasCommunity />
       <section className="ar-wrap photo-questions" id="how-to-use">
         <div id="controls-and-limits">
