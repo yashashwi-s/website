@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import "./arras-eyes.css";
 
 // Match GooglyEyesEngine's normalized travel, gaze falloff and drop impulse.
 function pupilPosition(eye, pointer, tilt, mode, side, elapsed) {
@@ -121,6 +122,15 @@ export function GooglyEyes({ mode = "Classic", scale = 1 }) {
   );
 }
 
+export function GooglyDemo() {
+  return (
+    <div className="luna-preview">
+      <img src="/puremac/arras/desk/luna.webp" width="1350" height="900" alt="Luna, a gray and white cat, wearing googly eyes" />
+      <GooglyEyes />
+    </div>
+  );
+}
+
 const modes = ["Original", "Classic", "Cross-eyed", "Sleepy blink"];
 
 export function GooglyTour() {
@@ -129,7 +139,7 @@ export function GooglyTour() {
   return (
     <details className="tour-feature" name="arras-tour">
       <summary>Googly Eyes <ChevronDown size={19} /></summary>
-      <p id="googly-eyes">Move your pointer or tap the photo. On Mac, Arras finds faces in pictures of people and pets. Classic is free. Pro adds adjustable eye size, Cross-eyed and Sleepy blink.</p>
+      <p id="googly-eyes">Move your pointer or tap the photo. On Mac, Arras finds faces in pictures of people and pets. Classic is free. Pro adds adjustable eye size, Cross-eyed and Sleepy blink. <a href="/guides/googly-eyes-on-mac">Put them on your photos →</a></p>
       <div className="eye-size">
         <label htmlFor="eye-scale">Eye size</label>
         <input id="eye-scale" type="range" min="0.6" max="1.8" step="0.1" value={scale}

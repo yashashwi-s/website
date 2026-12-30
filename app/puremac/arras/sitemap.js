@@ -1,13 +1,14 @@
 import { arrasCanonicalUrl } from "@/data/arras-product";
 import { latestRelease } from "@/lib/github-release";
 
-import { guidePublishedDate, guides } from "./guides/guide-data";
+import { guideImage, guidePublishedDate, guides } from "./guides/guide-data";
 import { comparisonRevised, comparisons } from "./vs/comparison-data";
 
 import { launchDate, launchPages, launchAssets as shots } from "./launch-data";
 
 const SITE_URL = arrasCanonicalUrl;
-const HOME_UPDATED = launchDate;
+// When the homepage content last changed.
+const HOME_UPDATED = "2026-12-31";
 const GUIDES_UPDATED = Object.values(guides).reduce(
   (latest, { updated }) => updated && updated > latest ? updated : latest,
   comparisonRevised,
@@ -34,7 +35,7 @@ export default async function sitemap() {
       images: [shots.film.poster, shots.devices.src, shots.mac.src, shots.window.src, shots.controls.src, shots.boards.src, shots.inbox.src].map(path => SITE_URL + path),
     },
     ...Object.keys(launchPages).map(path => ({
-      url: `${SITE_URL}/${path}`, lastModified: HOME_UPDATED, changeFrequency: "monthly", priority: 0.9,
+      url: `${SITE_URL}/${path}`, lastModified: launchDate, changeFrequency: "monthly", priority: 0.9,
       images: gallery[path].map(asset => SITE_URL + asset.src),
     })),
     { url: `${SITE_URL}/mac-desktop-customization`, lastModified: launchDate, changeFrequency: "monthly", priority: 0.7, images: ["collages", "appearance", "slideshow-layers"].map(name => `${SITE_URL}/puremac/arras/features/${name}.webp`) },
@@ -44,7 +45,7 @@ export default async function sitemap() {
       lastModified: guide.updated ?? guidePublishedDate,
       changeFrequency: "monthly",
       priority: 0.7,
-      images: [`${SITE_URL}/puremac/arras/features/${guide.image}.webp`],
+      images: [SITE_URL + guideImage(guide).src],
     })),
     { url: `${SITE_URL}/changelog`, lastModified: lastModified, changeFrequency: "monthly", priority: 0.6 },
     ...Object.entries(comparisons).map(([slug, item]) => ({

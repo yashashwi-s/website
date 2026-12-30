@@ -27,6 +27,7 @@ export default function ProPage() {
         <p className="launch-kicker">Arras Pro · Mac</p>
         <h2>Free <em>this season.</em></h2>
         <p>Look for the Free label in Decorations and the photo inspector. Winter picks include Walnut, Gallery white, Classic Instant, washi tape and Snow. Snow is free through January 7, 2027. When an offer ends, the effect comes off until you unlock Pro. Your picture stays.</p>
+        <a href="/guides/snow-on-mac-desktop">Make it snow on your desktop →</a>
         <FeatureClip name="snow-motion" label="Shake snow off a frame" />
         <img className="launch-visual" {...launchAssets.snow} loading="lazy" />
       </article>

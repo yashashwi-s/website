@@ -3,13 +3,13 @@ import { arrasCanonicalUrl } from "@/data/arras-product";
 import { getArrasLinks } from "../arras-links";
 import { ArrasFooter, ArrasNavigation } from "../arras-navigation";
 import { supportMetadata } from "../support-page";
-import { guides } from "./guide-data";
+import { guideImage, guides } from "./guide-data";
 import "../arras.css";
 
 export const revalidate = 3600;
 
 const title = "Mac Desktop Photo Widget & Collage Guides | Arras";
-const description = "Step-by-step Mac & MacBook guides for uncropped photo widgets, editable collages, folder slideshows, animated GIFs, floating references, and widget fixes.";
+const description = "Step-by-step guides for photo widgets, stickers, collages, slideshows, GIFs, googly eyes and snow on a Mac desktop, plus fixes for common widget problems.";
 export const metadata = supportMetadata("guides", title, description);
 
 export default async function GuidesPage() {
@@ -66,7 +66,7 @@ export default async function GuidesPage() {
         {entries.map(([slug, guide]) => (
           <li key={slug}>
             <a href={`${links.guides}/${slug}`}>
-              <Image src={`/puremac/arras/features/${guide.image}.webp`} width={1470} height={956}
+              <Image {...guideImage(guide)}
                 sizes="(max-width: 650px) 94vw, (max-width: 1000px) 44vw, 380px" alt={guide.alt} />
               <div className="ar-guide-copy">
                 <h2>{guide.title}</h2>

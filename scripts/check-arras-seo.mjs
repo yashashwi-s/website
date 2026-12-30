@@ -22,6 +22,11 @@ const publicPaths = [
     "how-to-add-photo-widgets-on-macbook",
     "polaroid-photo-widget-mac-desktop",
     "open-pur-file-on-mac",
+    "googly-eyes-on-mac",
+    "snow-on-mac-desktop",
+    "stickers-on-mac-desktop",
+    "aesthetic-macbook-widgets",
+    "mood-board-on-mac",
   ].map(slug => `/guides/${slug}`),
   ...[
     "apple-photos-widget",
@@ -125,7 +130,7 @@ const pages = Object.fromEntries(await Promise.all(publicPaths.map(async path =>
     const article = nodes.find(node => node["@type"] === "Article");
     check(article?.url === expected && article?.mainEntityOfPage?.["@id"] === `${expected}#page`, `${path}: guide article must identify its canonical page`);
     check(article?.author?.["@id"] === "https://yashashwi.me/#person" && /maker of Arras/.test(visible(html)), `${path}: guide must disclose the maker relationship`);
-    check(article?.image?.startsWith(`${canonical}/puremac/arras/features/`), `${path}: guide must use an existing real desktop capture`);
+    check(/^\/puremac\/arras\/(?:features|2\.6)\/[\w-]+\.webp$/.test(article?.image?.replace(canonical, "")), `${path}: guide must use an existing Arras image`);
   }
   if (["/faq", "/support"].includes(path)) {
     check(anchors(metadataHtml).some(link => link.href?.startsWith("mailto:yashashwisinghania@gmail.com")), `${path}: support visitors need a direct developer contact`);

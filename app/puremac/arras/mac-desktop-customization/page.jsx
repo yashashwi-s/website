@@ -72,6 +72,7 @@ export default async function DesktopCustomizationPage() {
       <section id="collage">
         <h2>Give the photos a place to belong.</h2>
         <p>In Arras, choose Add → Create Collage, or start with Add → Try an Example. A collage gives a group of pictures one background while each photo remains independently movable and resizable.</p>
+        <p>For layouts you can copy, see <a href={`${links.guides}/aesthetic-macbook-widgets`}>six aesthetic MacBook widget ideas</a>. To collect ideas for a project, <a href={`${links.guides}/mood-board-on-mac`}>make a mood board</a>.</p>
         <p>Start with one larger image and two smaller companions. Align their edges and repeat the gap between them. Drag the collage background to move the arrangement; resize a member from a corner to change its emphasis. The boundary grows and shrinks as its photos change.</p>
         <p>Use a caption for a place, a date or a short phrase. Place it in a clear part of the composition so it remains readable. Lock the arrangement once its placement feels right.</p>
       </section>
@@ -79,7 +80,7 @@ export default async function DesktopCustomizationPage() {
         <h2>Repeat one style, then vary the shapes.</h2>
         <p>Choose a frame, mat and shadow that suit the wallpaper. Polaroid and Gallery are starting points; Copy Appearance carries a style to another photo while keeping its image and position. Repeating those details lets a tall portrait and a wide landscape belong in the same setup.</p>
         <DesktopExample name="appearance" alt="Individually styled rounded, elliptical and arched Arras photos, with collage captions arranged around them on a Mac desktop.">Different silhouettes can still share a palette. Leave enough space around each photo to make the shape visible.</DesktopExample>
-        <p>Keep the ordinary photo sizing when you want to preserve the whole image. Transparent PNGs can add a cutout or a small graphic. A deliberate tilt or unusual shape works best where it has room.</p>
+        <p>Keep the ordinary photo sizing when you want to preserve the whole image. Transparent PNGs work as <a href={`${links.guides}/stickers-on-mac-desktop`}>desktop stickers</a>. A deliberate tilt or unusual shape works best where it has room.</p>
       </section>
       <section id="layers">
         <h2>Pin a photo on your Mac desktop.</h2>

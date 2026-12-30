@@ -1,0 +1,59 @@
+/* Eye centers are relative to the unrotated sticker and the cropped cat portrait. */
+.googly-pair { position: absolute; inset: 0; pointer-events: none; }
+.googly-pair .googly-eye { position: absolute; width: calc(var(--eye-diameter) * var(--eye-scale)); translate: -50% -50%; }
+/* The app's default pet diameter is 38% of the distance between eye centers. */
+.desk-milo { --eye-diameter: 14.4%; }
+.luna-preview { --eye-diameter: 11.2%; }
+.desk-milo .googly-eye:first-child { left: 27.7%; top: 26.9%; }
+.desk-milo .googly-eye:last-child { left: 65.5%; top: 27.2%; }
+.luna-preview .googly-eye:first-child { left: 36.5%; top: 50%; }
+.luna-preview .googly-eye:last-child { left: 66.2%; top: 49.7%; }
+.googly-eye {
+  display: grid;
+  place-items: center;
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 47% 46%, #fffefa, #f7f6f4 40%, #e4e5e8 58%, #adaeb2 68%, #fafafa 70%);
+  box-shadow: 0 2px 5px #1d0f115e, inset 0 0 0 1px #1a1a1f4d, inset 1px 2px 2px #fff8;
+}
+.googly-eye i {
+  width: 45%;
+  aspect-ratio: 1;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 33% 31%, white 0 8%, transparent 10%),
+    radial-gradient(circle at 68% 74%, #fff9 0 4%, transparent 5%),
+    radial-gradient(circle at 38% 37%, #333338, #0f0f12 43%, #050508 74%);
+  box-shadow: 0 1px 3px #0004;
+}
+.googly-eye::after {
+  content: '';
+  position: absolute;
+  inset: 7%;
+  border-radius: inherit;
+  background: radial-gradient(circle at 65% 68%, transparent 58%, #ffffff86 67%, transparent 71%);
+}
+.googly-pair[data-mode='Sleepy blink'] .googly-eye::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(#ede6d9, #d6ccbf 95%, #5e5952 96%);
+  transform: translateY(-60%);
+  animation: cat-blink 4s ease-in-out infinite;
+}
+@keyframes cat-blink {
+  0%, 12%, 100% { transform: translateY(-60%); }
+  4%, 6% { transform: translateY(0); }
+}
+.googly-icon { display: flex; transform: rotate(-10deg); }
+.googly-icon .googly-eye { width: 15px; box-shadow: inset 0 0 0 1px #0005, 0 1px 2px #0004; }
+.googly-icon i { transform: translate(-23%, 16%); transition: transform .22s; }
+button:hover .googly-icon i { transform: translate(24%, -23%); }
+.luna-preview { position: relative; width: min(100%, 855px); touch-action: pan-y pinch-zoom; }
+.luna-preview img { display: block; height: auto; max-height: none; user-select: none; -webkit-user-drag: none; }
+@media (prefers-reduced-motion: reduce) {
+  .googly-pair[data-mode='Sleepy blink'] .googly-eye::before { animation: none; }
+}

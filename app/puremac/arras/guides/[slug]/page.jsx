@@ -5,7 +5,8 @@ import { arrasCanonicalUrl, arrasProduct } from "@/data/arras-product";
 import { getArrasAppStoreOffer, getArrasWebsiteStoreUrl } from "@/lib/arras-installation.mjs";
 import { getArrasLinks } from "../../arras-links";
 import SupportPage, { supportMetadata } from "../../support-page";
-import { guidePublishedDate, guides } from "../guide-data";
+import { GooglyDemo } from "../../arras-eyes";
+import { guideImage, guidePublishedDate, guides } from "../guide-data";
 
 export const revalidate = 3600;
 
@@ -30,6 +31,8 @@ export default async function GuidePage({ params }) {
   const path = `guides/${slug}`;
   const url = `${arrasCanonicalUrl}/${path}`;
   const updated = guide.updated ?? guidePublishedDate;
+  const shot = guideImage(guide);
+  const imageUrl = arrasCanonicalUrl + shot.src;
   const displayDate = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(updated));
   const article = {
     "@type": "Article",
@@ -38,7 +41,7 @@ export default async function GuidePage({ params }) {
     mainEntityOfPage: { "@id": `${url}#page` },
     headline: guide.title,
     description: guide.description,
-    datePublished: guidePublishedDate,
+    datePublished: guide.published ?? guidePublishedDate,
     dateModified: updated,
     author: {
       "@type": "Person",
@@ -48,7 +51,7 @@ export default async function GuidePage({ params }) {
       sameAs: ["https://github.com/yashashwi-s"],
     },
     publisher: { "@id": "https://yashashwi.me/#person" },
-    image: `${arrasCanonicalUrl}/puremac/arras/features/${guide.image}.webp`,
+    image: imageUrl,
     isAccessibleForFree: true,
   };
   const howToSteps = guide.sections.flatMap(section =>
@@ -61,7 +64,7 @@ export default async function GuidePage({ params }) {
       "@id": `${url}#howto`,
       name: guide.howToName || guide.title,
       description: guide.description,
-      image: `${arrasCanonicalUrl}/puremac/arras/features/${guide.image}.webp`,
+      image: imageUrl,
       step: howToSteps.map((step, index) => ({
         "@type": "HowToStep",
         position: index + 1,
@@ -77,7 +80,8 @@ export default async function GuidePage({ params }) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
     <p className="ar-fine">By <a href={arrasProduct.publisher.url}>{arrasProduct.publisher.name}</a>, the maker of Arras. Updated <time dateTime={updated}>{displayDate}</time>.</p>
     {guide.quickAnswer && <p><strong>Quick answer:</strong> {guide.quickAnswer}</p>}
-    <figure className="ar-desktop-shot"><Image src={`/puremac/arras/features/${guide.image}.webp`} width={1470} height={956} sizes="(max-width: 800px) 100vw, 900px" alt={guide.alt} /><figcaption>{guide.caption}</figcaption></figure>
+    {storeOffer && <div className="ar-download-actions"><a className="ar-button" href={storeUrl}>Get Arras, free on the Mac App Store <span aria-hidden="true">↗</span></a></div>}
+    <figure className="ar-desktop-shot">{slug === "googly-eyes-on-mac" ? <GooglyDemo /> : <Image {...shot} sizes="(max-width: 800px) 100vw, 900px" alt={guide.alt} />}<figcaption>{guide.caption}</figcaption></figure>
     {slug === "reference-images-on-mac-desktop" && <figure className="ar-desktop-shot">
       <img {...launchAssets.study} loading="lazy" />
       <figcaption>Study Window in Pro with Reference lets you step through a board and adjust opacity. <a href="/reference">See the study tools →</a></figcaption>
