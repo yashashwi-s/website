@@ -61,7 +61,7 @@
   border-top: 1px solid var(--rule);
 }
 #arras-page .film-copy h1 {
-  font: 400 min(8.1vw, 142px)/.96 var(--display);
+  font: 400 min(7.2vw, 126px)/.96 var(--display);
   letter-spacing: -.043em;
   margin-block: 24px;
 }
