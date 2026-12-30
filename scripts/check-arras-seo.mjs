@@ -21,6 +21,7 @@ const publicPaths = [
     "best-mac-desktop-photo-widget-apps",
     "how-to-add-photo-widgets-on-macbook",
     "polaroid-photo-widget-mac-desktop",
+    "open-pur-file-on-mac",
   ].map(slug => `/guides/${slug}`),
   ...[
     "apple-photos-widget",

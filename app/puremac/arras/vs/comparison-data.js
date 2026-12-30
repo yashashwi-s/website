@@ -74,7 +74,7 @@ export const comparisons = {
   },
   "pureref": {
     name: "PureRef",
-    title: "Arras vs PureRef for floating reference images",
+    title: "PureRef Alternative for Mac: Arras Compared",
     description: "Compare Arras and PureRef on Mac: persistent desktop photo widgets and floating collages vs. a cross-platform infinite reference canvas.",
     image: "slideshow-layers",
     imageAlt: "Arras showing a desktop slideshow and a separate reference set to Floating",
@@ -87,7 +87,7 @@ export const comparisons = {
     sections: [
       ["Keep a few references within reach", "A palette, a sketch and a crop of your current brief often work best as small windows next to the work itself. In Arras, set each to Floating, give it a note or source link, and keep it where you want it. The rest of your desktop can keep its photos or slideshows at another layer."],
       ["When a dedicated board fits better", "PureRef is a natural fit when you want a large collection of references that you can pan and zoom through, organize on one canvas, or open on another operating system. Its handbook also documents floating windows and opacity, so both apps can keep a reference visible while you work."],
-      ["Try an everyday reference setup", "Add two images in Arras. Leave the first on the desktop and set the second to Floating. Enable the Screenshot or PDF command in Preferences if your reference is a region or page. Use Reference Tools for a crop, flip or note, then save the layout if you want it again tomorrow."],
+      ["Try an everyday reference setup", "Add two images in Arras. Leave the first on the desktop and set the second to Floating. Enable the Screenshot or PDF command in Settings → General → Menu bar if your reference is a region or page. Use Reference Tools for a crop, flip or note, then save the layout if you want it again tomorrow."],
     ],
     guide: [referenceGuide, "Pin floating reference images on your Mac"],
     sources: [["PureRef product overview", "https://www.pureref.com/"], ["PureRef handbook", "https://www.pureref.com/handbook/features/"], arrasSource],

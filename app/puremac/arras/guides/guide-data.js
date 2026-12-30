@@ -227,7 +227,7 @@ export const guides = {
           "Apple’s Photos widget works from your Photos library, so it can’t play a Finder folder. Arras can link to one. Add or remove pictures in the folder and the slideshow follows."
         ],
         steps: [
-          { name: "Link the folder", text: "In Arras, choose Add → Linked Folder and select the folder. Arras asks for access to that folder only." },
+          { name: "Link the folder", text: "In Arras, choose Add → Linked Folder… and select the folder. Arras asks for access to that folder only." },
           { name: "Place it", text: "Drag the slideshow into position and resize it from a corner." },
           { name: "Set the pace", text: "Open Edit Slideshow to choose the order and how often the picture changes." }
         ]
@@ -253,14 +253,14 @@ export const guides = {
     image: "collages",
     alt: "Individual uncropped desktop photo widgets styled with frames and mats on macOS",
     caption: "Place any single photo directly from Finder, Photos, or your clipboard with zero album workarounds.",
-    quickAnswer: "Apple’s built-in Photos widget requires creating a dedicated one-photo album in Apple Photos. With Arras, drop any single image from Finder onto the menu bar icon—or paste it straight from your clipboard—to pin it uncropped on your desktop.",
+    quickAnswer: "Apple’s built-in Photos widget requires creating a dedicated one-photo album in Apple Photos. With Arras, drop any single image from Finder onto the menu bar icon, or paste it straight from your clipboard, to pin it uncropped on your desktop.",
     howToName: "How to put a single photo on a Mac desktop without an Apple Photos album",
     sections: [
       {
         id: "no-album-workaround",
         title: "Skip making an album for one picture",
         paragraphs: [
-          "Apple’s built-in macOS Photos widget has no file picker and no option to select one individual image. To show a single picture with Apple’s widget, you have to import it into Apple Photos, create a dedicated one-photo album, and point the widget to that album—and even after all that, macOS still crops it into a rigid square or rectangular WidgetKit box and dims it to monochrome when another app is active.",
+          "Apple’s built-in macOS Photos widget has no file picker and no option to select one individual image. To show a single picture with Apple’s widget, you have to import it into Apple Photos, create a dedicated one-photo album, and point the widget to that album. Even after all that, macOS still crops it into a rigid square or rectangular WidgetKit box and dims it to monochrome when another app is active.",
           "With Arras, you can place any individual JPEG, PNG, HEIC, TIFF, WebP, or GIF straight onto your desktop without touching Apple Photos at all."
         ],
         steps: [
@@ -305,7 +305,7 @@ export const guides = {
         id: "transparent-png",
         title: "Transparent PNG stickers with full alpha preservation",
         paragraphs: [
-          "Most desktop photo widgets flatten images onto an opaque white or gray card, which spoils stickers, logos and cutouts. Arras preserves full PNG alpha transparency on import so cutouts sit directly on your wallpaper—or float cleanly above your editor—with zero boxy background.",
+          "Most desktop photo widgets flatten images onto an opaque white or gray card, which spoils stickers, logos and cutouts. Arras preserves full PNG alpha transparency on import so cutouts sit directly on your wallpaper, or float cleanly above your editor—with zero boxy background.",
           "Choose the Plain look in Appearance with no mat or border, then adjust opacity or slight tilt if you want a subtle graphic accent beside your desktop icons."
         ]
       },
@@ -326,7 +326,7 @@ export const guides = {
         title: "Minimal permissions and easy cleanup",
         paragraphs: [
           "Importing transparent PNGs, pasted clipboard images, and local PDF pages requires neither Screen Recording nor Full Disk Access. macOS only asks for Screen Recording permission if you use the optional Capture Screen Region command, and Arras never records your screen continuously.",
-          "When a temporary reference is no longer needed, dismiss it from the menu bar or Settings—or keep separate setups for work references and personal desktop art so you can clear your screen in one click before a presentation."
+          "When a temporary reference is no longer needed, dismiss it from the menu bar or Settings, or keep separate setups for work references and personal desktop art so you can clear your screen in one click before a presentation."
         ],
         links: [
           { href: "/guides/reference-images-on-mac-desktop", label: "Pin floating reference images on Mac" },
@@ -357,7 +357,7 @@ export const guides = {
         id: "beyond-grid",
         title: "When you outgrow macOS’s fixed widget grid",
         paragraphs: [
-          "Every WidgetKit photo app—including Apple’s own Photos widget—shares three macOS platform constraints: fixed Small, Medium, or Large rectangular aspect ratios that crop non-matching images, desktop-only placement behind all open app windows (often dimmed to monochrome when an app is active), and static timeline snapshots that cannot animate GIFs, loop videos, or host live multi-photo collages.",
+          "Every WidgetKit photo app, including Apple’s own Photos widget, shares three macOS platform constraints: fixed Small, Medium, or Large rectangular aspect ratios that crop non-matching images, desktop-only placement behind all open app windows (often dimmed to monochrome when an app is active), and static timeline snapshots that cannot animate GIFs, loop videos, or host live multi-photo collages.",
           "WidgetWall is a strong choice if you want a broad desktop suite with clocks, timers, notes, and calendars alongside photos. Cozy focuses on curated aesthetic theme packs with matching wallpapers and folder icons. PureRef is the cross-platform standard for illustrators and 3D artists who need a dedicated zoomable infinite reference canvas across Mac, Windows, and Linux.",
           "Arras is built specifically for Mac users who want uncropped photos at their true aspect ratio, editable desktop collages with independent member resizing, linked Finder folder and Photos album slideshows, transparent PNGs, animated GIFs and muted videos, and optional Floating references—running natively on both Apple Silicon and Intel Macs (macOS 14+)."
         ]
@@ -422,7 +422,7 @@ export const guides = {
         title: "Change the photo or album",
         paragraphs: [
           "For Apple’s widget, Control-click it, choose Edit “Photos” and select another album. It works from your Photos library, so to keep one particular picture on screen, make an album with only that photo in it.",
-          "In Arras, right-click the photo and choose Replace Image. The new picture takes over the same spot, size and frame."
+          "In Arras, right-click the menu bar icon, open the photo’s submenu and choose Replace Image…. The new picture takes over the same spot, size and frame."
         ]
       },
       {
@@ -500,7 +500,7 @@ export const guides = {
         ],
         steps: [
           { name: "Import your favorite photos", text: "Drag one or more pictures from Finder onto the Arras menu bar icon, or choose Add → Add Photos or Videos." },
-          { name: "Pick a Polaroid paper look", text: "Open Appearance in Arras Settings and choose Print or Warm Paper for standalone frames—or start with White Polaroid inside an editable collage." },
+          { name: "Pick a Polaroid paper look", text: "Open Appearance in Arras Settings and choose Print or Warm Paper for standalone frames, or start with White Polaroid inside an editable collage." },
           { name: "Dial in mat width, shadow, and tilt", text: "Adjust the mat width, corner radius, border stroke, and a subtle tilt between −4° and +5° (Arras supports −12° to +12°) so the cluster feels like real prints pinned beside your workspace." }
         ]
       },
