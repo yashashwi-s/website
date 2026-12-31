@@ -34,6 +34,7 @@ Full consolidated reference for AI and search tools: ${base}/llms-full.txt
 - [Product page](${base}/): Overview, compatibility, and the free Mac App Store listing.
 - [Full consolidated AI reference](${base}/llms-full.txt): Complete product facts, competitor matrix, workflows, and FAQ capsules.
 - [Installation](${base}/#install): Get Arras free on the Mac App Store, and move from the final direct download.
+- [Photo widget for Mac](${base}/photo-widget-mac): What Arras does as a photo widget for Mac and MacBook, how to add a photo, frames, collages, slideshows and what is free.
 - [Mac desktop customization guide](${base}/mac-desktop-customization): Real desktop examples combining wallpaper, native widgets, Arras photo collages, appearance, layers and saved setups.
 - [Free MacBook collage maker](${base}/macbook-collage-maker): Browser tool that makes a photo collage wallpaper at the exact size of a Mac screen. Photos are not uploaded. Also in German, French, Spanish, Italian and Dutch.
 - [All Mac desktop guides](${base}/guides): Step-by-step workflows for uncropped photos, collages, slideshows, GIFs, and floating references.

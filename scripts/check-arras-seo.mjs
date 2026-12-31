@@ -9,7 +9,7 @@ const arrasOrigin = preview ? new URL(preview).origin : canonical;
 const portfolioOrigin = process.env.PORTFOLIO_REQUEST_BASE_URL || (preview ? new URL(preview).origin : "https://yashashwi.me");
 const publicPaths = [
   "/", "/iphone-ipad", "/reference", "/pro", "/faq", "/security", "/support", "/mac-desktop-customization", "/guides", "/changelog",
-  "/macbook-collage-maker", "/de/macbook-collage", "/fr/collage-macbook", "/es/collage-macbook", "/it/collage-macbook", "/nl/macbook-collage",
+  "/photo-widget-mac", "/macbook-collage-maker", "/de/macbook-collage", "/fr/collage-macbook", "/es/collage-macbook", "/it/collage-macbook", "/nl/macbook-collage",
   ...[
     "photo-on-mac-desktop-without-cropping",
     "mac-desktop-collage",
@@ -34,6 +34,9 @@ const publicPaths = [
     "macbook-neo-widget-ideas",
     "desktop-pets-for-mac",
     "mac-as-digital-photo-frame",
+    "photo-frames-for-mac-desktop",
+    "decorate-mac-desktop",
+    "widget-apps-for-mac",
   ].map(slug => `/guides/${slug}`),
   ...[
     "apple-photos-widget",

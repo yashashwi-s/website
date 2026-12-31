@@ -162,6 +162,7 @@ export default function ArrasClient({ downloads, stars, links, product }) {
           {answers.map(faq => <ArrasAnswer key={faq.id} {...faq} id={`quick-${faq.id}`} />)}
           <details><summary>Mac photo widget guides <ChevronDown size={18} /></summary>
             <a href={links.guide}>Desktop setup guide →</a>
+            <a href="/photo-widget-mac">Photo widget for Mac →</a>
             {Object.entries(guides).map(([slug, guide]) => <a key={slug} href={`${links.guides}/${slug}`}>{guide.title} →</a>)}
           </details>
           <details><summary>Compare Mac photo widgets <ChevronDown size={18} /></summary>

@@ -18,7 +18,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const guide = Object.hasOwn(guides, slug) ? guides[slug] : null;
   if (!guide) notFound();
-  return supportMetadata(`guides/${slug}`, `${guide.title} | Arras`, guide.description);
+  return supportMetadata(`guides/${slug}`, `${guide.title} | Arras`, guide.description, { ogImage: guide.social });
 }
 
 export default async function GuidePage({ params }) {
@@ -90,6 +90,12 @@ export default async function GuidePage({ params }) {
       <section id={section.id} key={section.id}>
         <h2>{section.title}</h2>
         {section.paragraphs.map(text => <p key={text}>{text}</p>)}
+        {section.figure && (
+          <figure className="ar-desktop-shot">
+            <Image {...section.figure.shot} sizes="(max-width: 800px) calc(100vw - 40px), 840px" alt={section.figure.alt} />
+            <figcaption>{section.figure.caption}</figcaption>
+          </figure>
+        )}
         {section.steps && (
           <ol className="ar-steps">
             {section.steps.map(step => (
@@ -130,8 +136,6 @@ export default async function GuidePage({ params }) {
       <a className="ar-button ar-button-secondary" href={arrasProduct.repositoryUrl} referrerPolicy="origin">Source code on GitHub <span aria-hidden="true">↗</span></a>
     </div>
     <p className="ar-fine"><a href={arrasProduct.documentation.featureContractUrl} referrerPolicy="origin">Arras feature documentation ↗</a> · <a href={links.faqs}>Setup questions</a> · <a href={links.support}>Support</a> · <a href={links.security}>Privacy and permissions</a></p>
-    <h2>More in Arras 2.6</h2>
-    <p>Click the menu bar icon for Quick Controls to move and resize desktop photos. Right-click for the full menu. You can also <a href="/reference">build a floating reference board</a>.</p>
-    <h2>More desktop workflows</h2><p><a href={links.guides}>Browse all Arras guides</a></p><ul>{Object.entries(guides).filter(([key]) => key !== slug).map(([key, value]) => <li key={key}><a href={`${links.home}guides/${key}`}>{value.title}</a></li>)}</ul>
+    <h2>More guides</h2><p><a href="/photo-widget-mac">Photo widget for Mac</a> · <a href={links.guides}>See them all with pictures</a></p><ul>{Object.entries(guides).filter(([key]) => key !== slug).map(([key, value]) => <li key={key}><a href={`${links.home}guides/${key}`}>{value.title}</a></li>)}</ul>
   </SupportPage>;
 }
