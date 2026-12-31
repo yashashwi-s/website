@@ -140,7 +140,7 @@ export default function ArrasClient({ downloads, stars, links, product }) {
           <h1>Photo widgets <br /><em>for your Mac.</em></h1>
           <p>Put any picture on your desktop in its own shape, without cropping it. <a href="/iphone-ipad">Coming soon</a> to iPhone and iPad.</p>
           <Badge product={product} />
-          <small>Free on the App Store · <a href="/pro">Optional Pro features</a> · <ArrasDownloadLink href={links.download}>Free Mac download</ArrasDownloadLink></small>
+          <small>Free on the App Store · <a href="/pro">Optional Pro features</a></small>
         </div>
         <ArrasDemo />
       </header>
