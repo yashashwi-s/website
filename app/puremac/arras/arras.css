@@ -183,6 +183,10 @@ html:has(#arras-page) { scroll-behavior: auto; }
 .ar-guide-table thead { background: #eae4d8; }
 .ar-guide-table tbody th { width: 43%; font-weight: 500; }
 .ar-guide-table tr:last-child>* { border-bottom: 0; }
+#arras-page .ar-guide-table :is(th, td) { overflow-wrap: normal; word-break: normal; }
+.ar-guide-table a { text-decoration: underline; text-underline-offset: 3px; }
+.ar-guide-wide tbody th { width: auto; }
+.ar-guide-wide:has(th:nth-child(4)) table { min-width: 540px; }
 .ar-guide-table:focus-visible { outline: 2px solid #aa5539; outline-offset: 4px; }
 
 /* Keep document cards inset despite the generic section spacing above. */

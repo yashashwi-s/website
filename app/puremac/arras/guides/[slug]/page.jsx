@@ -58,7 +58,7 @@ export default async function GuidePage({ params }) {
     (section.steps || []).map(step => ({ ...step, sectionId: section.id }))
   );
   const graph = [article];
-  if (howToSteps.length >= 2) {
+  if (howToSteps.length >= 2 && guide.howTo !== false) {
     graph.push({
       "@type": "HowTo",
       "@id": `${url}#howto`,
@@ -96,6 +96,18 @@ export default async function GuidePage({ params }) {
               <li key={step.name}><strong>{step.name}.</strong> {step.text}</li>
             ))}
           </ol>
+        )}
+        {section.table && (
+          <div className={`ar-guide-table${section.table.head.length > 2 ? " ar-guide-wide" : ""}`} role="region" aria-label={section.title} tabIndex={0}>
+            <table><thead><tr>{section.table.head.map(name => <th key={name} scope="col">{name}</th>)}</tr></thead><tbody>
+              {section.table.rows.map(([name, ...cells]) => (
+                <tr key={name.label ?? name}>
+                  <th scope="row">{name.href ? <a href={name.href}>{name.label}</a> : name}</th>
+                  {cells.map((cell, index) => <td key={index}>{cell}</td>)}
+                </tr>
+              ))}
+            </tbody></table>
+          </div>
         )}
         {section.links && (
           <p>

@@ -8,7 +8,7 @@ export const comparisonPublishedDate = "2026-11-25";
 // When competitor sources were last checked (shown on each page).
 export const comparisonDate = "2026-12-03";
 // When the Arras side of the comparisons last changed (2.6 content).
-export const comparisonRevised = "2026-12-18";
+export const comparisonRevised = "2026-12-31";
 
 export const comparisons = {
   "apple-photos-widget": {
@@ -19,9 +19,9 @@ export const comparisons = {
     imageAlt: "Arras photo widgets with different shapes and frames on a Mac desktop",
     caption: "A real Arras desktop with several independently placed photo widgets.",
     rows: [
-      ["Choose the image", "Import any exact Finder file, clipboard image, or Photos album.", "Choose an Apple Photos album or Memory in widget settings."],
+      ["Choose the image", "Import any exact Finder file, clipboard image, or Photos album.", "The Album widget shows an album you choose. The Featured widget picks photos for you."],
       ["Size and shape", "Resize freely at true aspect ratio in Dynamic mode; optional masks.", "Fixed Small, Medium, or Large widget sizes with auto-crop."],
-      ["Placement & color", "Behind Icons, On Desktop, Above Widgets, or Floating; always full color.", "Desktop or Notification Center; dims to monochrome in Automatic mode."],
+      ["Placement & color", "Behind Icons, On Desktop, Above Widgets, or Floating; always full color.", "Desktop or Notification Center; fades to monochrome unless you turn that off. On macOS 27 the Photos widget has its own full-color switch."],
       ["Motion & collages", "Editable live collages, animated GIF/APNG, and muted local videos.", "Still Photos library images only."],
     ],
     sections: [
@@ -62,10 +62,11 @@ export const comparisons = {
     rows: [
       ["Desktop focus", "Uncropped photos, slideshows, floating references, and editable collages.", "Broad widget suite including clocks, timers, notes, calendars, and photos."],
       ["Image arrangement", "Move and resize each picture in a collage, then move the whole group by its background.", "Offers a Photos widget alongside Video and customizable desktop stickers."],
-      ["How to get it", "Free on the Mac App Store, with optional Arras Pro; MIT-licensed source.", "Free to start with additional widgets available through in-app purchases."],
+      ["How to get it", "Free on the Mac App Store, with optional Arras Pro; MIT-licensed source.", "Free to start, and its Photos widget is free. Premium is US$1.99 a month, US$19.99 a year, or a one-time purchase (US App Store, December 31, 2026)."],
     ],
     sections: [
       ["Start with the kind of desktop you want", "If you want a desktop dashboard with a clock, timers, notes and a few pictures, WidgetWall covers more of that checklist in one place. If the pictures are the composition, Arras gives them the most room to work. Set each image’s size and look, keep its proportions, and decide which pictures should move together."],
+      ["Is WidgetWall free?", "The app is free to download, with a set of free widgets that includes Clock, Photos, Timer and Video. Others, such as Calendar, Weather, Music and Sticky Notes, need Premium. Arras is free too, and its photo widgets, collages and slideshows stay free. Arras Pro is a one-time purchase for extras such as frame materials and Film Lab."],
       ["What an editable collage changes", "A desktop collage in Arras is a group of individually editable photos. Drag the background to move the group out of the way, then resize a single member when you need to see it more clearly. Add a caption to the collage or place text beside an image, and save the arrangement as a Setup."],
       ["A useful way to try Arras", "Add three images of different proportions and group them into one collage. Try a paper background for a photo wall, or a transparent background to let the wallpaper show through. Keep a separate slideshow outside the group so it can rotate independently."],
     ],
@@ -102,7 +103,8 @@ export const comparisons = {
     rows: [
       ["Photo source", "Add a single photo, a Finder folder, clipboard image, or Photos album.", "Create a widget for a single picture, a slideshow or a Photos album."],
       ["Layout & layers", "Free aspect ratio sizing, editable collages, and Floating depth above apps.", "System widget gallery sizes on the desktop layer."],
-      ["Platforms", "Apple Silicon and Intel Macs with macOS 14+. iPhone and iPad are coming soon.", "Available on macOS, iOS and visionOS. The Mac app requires Apple Silicon."],
+      ["Platforms", "Apple Silicon and Intel Macs with macOS 14+. iPhone and iPad are coming soon.", "Available on macOS, iOS and visionOS. The Mac app needs macOS 26 or later and Apple Silicon."],
+      ["Price", "Free on the Mac App Store, with optional Arras Pro as a one-time purchase.", "US$6, one-time purchase for all platforms (December 31, 2026)."],
     ],
     sections: [
       ["Which kind of photo widget fits your desktop?", "Photo Widget is a good fit if you want a picture among the widgets you already use in the macOS grid. For a desktop with a tall portrait beside a wide photograph, Arras gives each picture its own dimensions and position."],

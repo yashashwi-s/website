@@ -63,6 +63,16 @@ export default async function GuidesPage() {
         <p className="ar-intro">{description}</p>
       </header>
       <ul className="ar-wrap ar-guide-grid" aria-label="Arras guides">
+        <li>
+          <a href="/macbook-collage-maker">
+            <Image src="/puremac/arras/2.6/collage-prints.webp" width={1440} height={900} sizes="(max-width: 650px) 94vw, (max-width: 1000px) 44vw, 380px" alt="Seven instant prints scattered on a blush background" />
+            <div className="ar-guide-copy">
+              <h2>Free MacBook collage maker</h2>
+              <p>Add your photos and download a wallpaper that fits your screen. It works in the browser, and nothing is uploaded.</p>
+              <span aria-hidden="true">Open the tool →</span>
+            </div>
+          </a>
+        </li>
         {entries.map(([slug, guide]) => (
           <li key={slug}>
             <a href={`${links.guides}/${slug}`}>
