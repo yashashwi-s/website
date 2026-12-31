@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pause, Play, X } from "lucide-react";
 import { launchAssets } from "./launch-data";
 
@@ -12,7 +12,7 @@ function MusicCredit() {
   return <>Music — <a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Big%20Rock.mp3">“Big Rock”</a> by Kevin MacLeod (incompetech.com), edited for this video under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</>;
 }
 
-// The full film and the silent excerpts only load on an explicit request.
+// Feature excerpts and the full film only load on an explicit request.
 export function FeatureClip({ name, label }) {
   const ref = useRef(null);
   const [started, setStarted] = useState(false);
@@ -43,9 +43,43 @@ export default function ArrasDemo() {
   const player = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [ready, setReady] = useState(false);
+  const loaded = useRef(false);
+  const visible = useRef(false);
+  const pausedByVisitor = useRef(false);
+
+  // The silent preview starts by itself, but only once the page has loaded (so it
+  // never competes with the poster) and only while at least half of it is on screen.
+  function autoplayPreview() {
+    const video = preview.current;
+    if (!video) return;
+    if (!visible.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return video.pause();
+    if (!loaded.current || pausedByVisitor.current || dialog.current.open || navigator.connection?.saveData) return;
+    video.muted = true; // Server-rendered `muted` isn't reliable, and browsers block autoplay with sound.
+    video.loop = true;
+    video.play().catch(() => {}); // Low Power Mode can refuse: the poster and play button stay.
+  }
+
+  useEffect(() => {
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const observer = new IntersectionObserver(([entry]) => {
+      visible.current = entry.intersectionRatio >= .5;
+      autoplayPreview();
+    }, { threshold: .5 });
+    const start = () => { loaded.current = true; autoplayPreview(); };
+    observer.observe(preview.current);
+    motion.addEventListener("change", autoplayPreview);
+    if (document.readyState === "complete") start();
+    else addEventListener("load", start, { once: true });
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", autoplayPreview);
+      removeEventListener("load", start);
+    };
+  }, []);
 
   function togglePreview() {
     const video = preview.current;
+    pausedByVisitor.current = !video.paused;
     if (!video.paused) return video.pause();
     video.loop = !matchMedia("(prefers-reduced-motion: reduce)").matches;
     video.play().catch(() => setReady(false));
@@ -90,7 +124,7 @@ export default function ArrasDemo() {
       </details>
       <dialog className="desk-film" ref={dialog} aria-label="Arras 2.6 launch film"
         onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}
-        onCancel={() => player.current.pause()} onClose={() => player.current.pause()}>
+        onCancel={() => player.current.pause()} onClose={() => { player.current.pause(); autoplayPreview(); }}>
         <button type="button" aria-label="Close film" onClick={() => dialog.current.close()}><X /></button>
         <video ref={player} controls playsInline preload="none" width="1440" height="810"
           aria-label="Arras 2.6 launch film. Music only, with on-screen titles.">
