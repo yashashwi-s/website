@@ -17,7 +17,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   if (!Object.hasOwn(comparisons, slug)) notFound();
   const { title, description } = comparisons[slug];
-  const pageTitle = `${title} (2026)`.length <= 60 ? `${title} (2026)` : title;
+  const pageTitle = `${title} (2027)`.length <= 60 ? `${title} (2027)` : title;
   return supportMetadata(`vs/${slug}`, pageTitle, description);
 }
 
