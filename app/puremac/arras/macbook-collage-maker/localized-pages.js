@@ -1,0 +1,131 @@
+// The collage maker in other languages. Menu names are the ones macOS 27 shows in each language.
+export const collagePages = {
+  en: { path: "macbook-collage-maker", language: "English" },
+  de: {
+    path: "de/macbook-collage", language: "Deutsch", locale: "de_DE",
+    title: "MacBook-Collage als Hintergrundbild erstellen | Arras",
+    description: "Erstelle kostenlos eine Fotocollage in der Größe deines MacBook-Bildschirms. Ohne Konto und ohne Wasserzeichen. Deine Fotos bleiben auf dem Mac.",
+    label: "Kostenloses Werkzeug", heading: "MacBook-Collage erstellen", contents: "Auf dieser Seite",
+    intro: "Füge deine Fotos hinzu, wähle deinen Mac und lade ein Hintergrundbild in genau der richtigen Größe. Ohne Konto, ohne Wasserzeichen und ohne Upload.",
+    sizes: ["Mac oder Display", "Größe in Pixeln"],
+    sections: [
+      { id: "erstellen", title: "So erstellst du die Collage", steps: [
+        ["Füge deine Fotos hinzu.", "Klicke auf „Fotos hinzufügen“ oder ziehe sie auf die Vorschau. Bis zu 40 Fotos sind möglich."],
+        ["Wähle deinen Mac.", "Das Bild entsteht in der echten Größe des Bildschirms und bleibt deshalb scharf."],
+        ["Wähle Layout und Hintergrund.", "Mische die Fotos, bis dir die Reihenfolge gefällt, oder klicke auf zwei Fotos, um sie zu tauschen."],
+        ["Lade das Bild.", "Du bekommst eine JPEG-Datei, die du sofort verwenden kannst."],
+      ] },
+      { id: "hintergrund", title: "Als Hintergrundbild festlegen", paragraphs: ["Klicke im Finder bei gedrückter ctrl-Taste auf die Datei und wähle „Schreibtisch-Hintergrund festlegen“. Du findest die Datei im Ordner „Downloads“."] },
+      { id: "groessen", title: "Größen für MacBook-Hintergründe", sizes: true },
+      { id: "foto-widget", title: "Foto-Widget auf dem Mac hinzufügen", paragraphs: ["Wenn sich das Bild von selbst ändern soll, nimm das Foto-Widget von macOS. Du brauchst macOS Sonoma oder neuer."], steps: [
+        ["Öffne die Widgets.", "Klicke bei gedrückter ctrl-Taste auf den Schreibtisch und wähle „Widgets bearbeiten“."],
+        ["Suche nach „Fotos“.", "„Empfohlen“ zeigt Bilder, die dein Mac auswählt. „Album“ zeigt ein Album, das du selbst bestimmst."],
+        ["Ziehe das Widget auf den Schreibtisch.", "Um das Album zu ändern, klicke bei gedrückter ctrl-Taste auf das Widget und wähle „Fotos“ bearbeiten."],
+      ] },
+      { id: "farbe", title: "Das Widget wird grau?", paragraphs: ["macOS dunkelt Widgets ab, sobald du in einer App arbeitest. Öffne Systemeinstellungen → Schreibtisch & Dock und stelle „Widgets auf dem Schreibtisch abdunkeln“ auf „Nie“. Unter macOS 27 hat das Foto-Widget auch eine eigene Option: „Immer in voller Farbe anzeigen“."] },
+      { id: "arras", title: "Fotos, die du jederzeit verschieben kannst", app: true, paragraphs: ["Ein Hintergrundbild ist fertig, sobald du es gesichert hast. Mit Arras liegt jedes Foto einzeln auf deinem Schreibtisch und behält seine eigene Form. Du kannst es verschieben, vergrößern, rahmen und mit anderen zu einer Collage verbinden.", "Arras ist kostenlos im Mac App Store und läuft ab macOS 14. Die App gibt es zurzeit nur auf Englisch."] },
+    ],
+  },
+  fr: {
+    path: "fr/collage-macbook", language: "Français", locale: "fr_FR",
+    title: "Collage photo pour fond d’écran MacBook, gratuit | Arras",
+    description: "Créez gratuitement un collage photo à la taille exacte de l’écran de votre MacBook. Sans compte ni filigrane. Vos photos restent sur votre Mac.",
+    label: "Outil gratuit", heading: "Collage photo pour MacBook", contents: "Sur cette page",
+    intro: "Ajoutez vos photos, choisissez votre Mac et téléchargez un fond d’écran à la bonne taille. Sans compte, sans filigrane et sans envoi de vos photos.",
+    sizes: ["Mac ou écran", "Taille en pixels"],
+    sections: [
+      { id: "creer", title: "Créer votre collage", steps: [
+        ["Ajoutez vos photos.", "Cliquez sur « Ajouter des photos » ou déposez-les sur l’aperçu. Vous pouvez en mettre jusqu’à 40."],
+        ["Choisissez votre Mac.", "L’image est créée à la taille réelle de l’écran, elle reste donc bien nette."],
+        ["Choisissez la disposition et le fond.", "Mélangez les photos jusqu’à ce que l’ordre vous plaise, ou cliquez sur deux photos pour les échanger."],
+        ["Téléchargez l’image.", "Vous obtenez un fichier JPEG, prêt à l’emploi."],
+      ] },
+      { id: "fond-ecran", title: "L’utiliser comme fond d’écran", paragraphs: ["Dans le Finder, ouvrez le dossier Téléchargements. Cliquez sur le fichier en maintenant la touche Contrôle, puis choisissez « Choisir l’image du bureau »."] },
+      { id: "tailles", title: "Tailles de fond d’écran pour MacBook", sizes: true },
+      { id: "widget-photo", title: "Ajouter un widget photo sur Mac", paragraphs: ["Si vous préférez une photo qui change toute seule, utilisez le widget Photos de macOS. Il faut macOS Sonoma ou une version plus récente."], steps: [
+        ["Ouvrez les widgets.", "Cliquez sur le bureau en maintenant la touche Contrôle, puis choisissez « Modifier les widgets »."],
+        ["Cherchez Photos.", "« Recommandées » montre des images choisies par votre Mac. « Album » montre l’album que vous choisissez."],
+        ["Faites glisser le widget sur le bureau.", "Pour changer d’album, cliquez dessus en maintenant la touche Contrôle, puis choisissez Modifier « Photos »."],
+      ] },
+      { id: "couleur", title: "Le widget devient gris ?", paragraphs: ["macOS assombrit les widgets quand vous travaillez dans une app. Ouvrez Réglages Système → Bureau et Dock et réglez « Assombrir les widgets sur le bureau » sur « Jamais ». Sous macOS 27, le widget Photos a aussi sa propre option : « Toujours afficher en couleurs »."] },
+      { id: "arras", title: "Des photos que vous pouvez toujours déplacer", app: true, paragraphs: ["Un fond d’écran ne change plus une fois enregistré. Avec Arras, chaque photo est posée séparément sur le bureau et garde sa propre forme. Vous pouvez la déplacer, l’agrandir, l’encadrer et la réunir avec d’autres dans un collage.", "Arras est gratuit sur le Mac App Store et fonctionne à partir de macOS 14. L’app est pour l’instant en anglais."] },
+    ],
+  },
+  es: {
+    path: "es/collage-macbook", language: "Español", locale: "es_ES",
+    title: "Collage de fotos para fondo de MacBook, gratis | Arras",
+    description: "Crea gratis un collage de fotos con el tamaño exacto de la pantalla de tu MacBook. Sin cuenta ni marca de agua. Tus fotos no salen de tu Mac.",
+    label: "Herramienta gratuita", heading: "Collage de fotos para MacBook", contents: "En esta página",
+    intro: "Añade tus fotos, elige tu Mac y descarga un fondo de pantalla con el tamaño justo. Sin cuenta, sin marca de agua y sin subir tus fotos a ningún sitio.",
+    sizes: ["Mac o pantalla", "Tamaño en píxeles"],
+    sections: [
+      { id: "crear", title: "Cómo crear el collage", steps: [
+        ["Añade tus fotos.", "Haz clic en “Añadir fotos” o suéltalas sobre la vista previa. Puedes usar hasta 40."],
+        ["Elige tu Mac.", "La imagen se crea con el tamaño real de la pantalla, así que se ve nítida."],
+        ["Elige el diseño y el fondo.", "Mezcla las fotos hasta que te guste el orden, o haz clic en dos para intercambiarlas."],
+        ["Descarga la imagen.", "Obtienes un archivo JPEG listo para usar."],
+      ] },
+      { id: "fondo", title: "Ponerlo como fondo de pantalla", paragraphs: ["En el Finder, abre la carpeta Descargas. Haz clic en el archivo con la tecla Control pulsada y elige “Ajustar la imagen del escritorio”."] },
+      { id: "tamanos", title: "Tamaños de fondo de pantalla para MacBook", sizes: true },
+      { id: "widget-de-fotos", title: "Añadir un widget de fotos en el Mac", paragraphs: ["Si prefieres una foto que cambie sola, usa el widget de Fotos de macOS. Necesitas macOS Sonoma o posterior."], steps: [
+        ["Abre los widgets.", "Haz clic en el escritorio con la tecla Control pulsada y elige “Editar widgets”."],
+        ["Busca Fotos.", "“Destacadas” muestra imágenes que elige tu Mac. “Álbum” muestra el álbum que tú quieras."],
+        ["Arrastra el widget al escritorio.", "Para cambiar de álbum, haz clic en él con la tecla Control pulsada y elige Editar “Fotos”."],
+      ] },
+      { id: "color", title: "¿El widget se pone gris?", paragraphs: ["macOS atenúa los widgets cuando trabajas en una app. Abre Ajustes del Sistema → Escritorio y Dock y pon “Atenuar widgets en el escritorio” en “Nunca”. En macOS 27, el widget de Fotos también tiene su propia opción: “Mostrar siempre a todo color”."] },
+      { id: "arras", title: "Fotos que puedes mover cuando quieras", app: true, paragraphs: ["Un fondo de pantalla ya no cambia cuando lo guardas. Con Arras, cada foto está suelta en el escritorio y conserva su forma. Puedes moverla, ampliarla, ponerle un marco y juntarla con otras en un collage.", "Arras es gratis en el Mac App Store y funciona con macOS 14 o posterior. Por ahora la app está solo en inglés."] },
+    ],
+  },
+  it: {
+    path: "it/collage-macbook", language: "Italiano", locale: "it_IT",
+    title: "Collage di foto per lo sfondo del MacBook, gratis | Arras",
+    description: "Crea gratis un collage di foto della misura esatta dello schermo del tuo MacBook. Senza account né filigrana. Le tue foto restano sul Mac.",
+    label: "Strumento gratuito", heading: "Collage di foto per MacBook", contents: "In questa pagina",
+    intro: "Aggiungi le tue foto, scegli il tuo Mac e scarica uno sfondo della misura giusta. Senza account, senza filigrana e senza caricare le foto online.",
+    sizes: ["Mac o monitor", "Dimensioni in pixel"],
+    sections: [
+      { id: "creare", title: "Come creare il collage", steps: [
+        ["Aggiungi le tue foto.", "Fai clic su “Aggiungi foto” o trascinale sull’anteprima. Puoi usarne fino a 40."],
+        ["Scegli il tuo Mac.", "L’immagine viene creata alla misura reale dello schermo, quindi resta nitida."],
+        ["Scegli disposizione e sfondo.", "Mescola le foto finché l’ordine ti piace, oppure fai clic su due foto per scambiarle."],
+        ["Scarica l’immagine.", "Ottieni un file JPEG pronto da usare."],
+      ] },
+      { id: "sfondo", title: "Usarlo come sfondo", paragraphs: ["Nel Finder, apri la cartella Download. Fai clic sul file tenendo premuto Ctrl e scegli “Imposta immagine della scrivania”."] },
+      { id: "dimensioni", title: "Dimensioni degli sfondi per MacBook", sizes: true },
+      { id: "widget-foto", title: "Aggiungere un widget Foto sul Mac", paragraphs: ["Se preferisci una foto che cambia da sola, usa il widget Foto di macOS. Serve macOS Sonoma o successivo."], steps: [
+        ["Apri i widget.", "Fai clic sulla scrivania tenendo premuto Ctrl e scegli “Modifica widget”."],
+        ["Cerca Foto.", "“In primo piano” mostra immagini scelte dal Mac. “Album” mostra l’album che decidi tu."],
+        ["Trascina il widget sulla scrivania.", "Per cambiare album, fai clic sul widget tenendo premuto Ctrl e scegli Modifica “Foto”."],
+      ] },
+      { id: "colore", title: "Il widget diventa grigio?", paragraphs: ["macOS attenua i widget mentre lavori in un’app. Apri Impostazioni di Sistema → Scrivania e Dock e imposta “Attenua i widget sulla scrivania” su “Mai”. Su macOS 27 il widget Foto ha anche un’opzione tutta sua: “Mostra sempre a colori”."] },
+      { id: "arras", title: "Foto che puoi spostare quando vuoi", app: true, paragraphs: ["Uno sfondo non cambia più una volta salvato. Con Arras ogni foto sta per conto suo sulla scrivania e mantiene la propria forma. Puoi spostarla, ingrandirla, incorniciarla e unirla ad altre in un collage.", "Arras è gratis sul Mac App Store e funziona con macOS 14 o successivo. Per ora l’app è solo in inglese."] },
+    ],
+  },
+  nl: {
+    path: "nl/macbook-collage", language: "Nederlands", locale: "nl_NL",
+    title: "Collage maken als achtergrond voor je MacBook | Arras",
+    description: "Maak gratis een fotocollage in het exacte formaat van je MacBook-scherm. Zonder account of watermerk. Je foto’s blijven op je Mac.",
+    label: "Gratis hulpmiddel", heading: "MacBook-collage maken", contents: "Op deze pagina",
+    intro: "Voeg je foto’s toe, kies je Mac en download een achtergrond in precies het juiste formaat. Zonder account, zonder watermerk en zonder je foto’s te uploaden.",
+    sizes: ["Mac of beeldscherm", "Formaat in pixels"],
+    sections: [
+      { id: "maken", title: "Zo maak je de collage", steps: [
+        ["Voeg je foto’s toe.", "Klik op ‘Foto’s toevoegen’ of sleep ze naar de voorvertoning. Je kunt er tot 40 gebruiken."],
+        ["Kies je Mac.", "De afbeelding wordt gemaakt op de echte grootte van het scherm en blijft dus scherp."],
+        ["Kies een indeling en een achtergrond.", "Hussel de foto’s tot de volgorde je bevalt, of klik op twee foto’s om ze te verwisselen."],
+        ["Download de afbeelding.", "Je krijgt een JPEG-bestand dat je meteen kunt gebruiken."],
+      ] },
+      { id: "achtergrond", title: "Als achtergrond instellen", paragraphs: ["Open in de Finder de map Downloads. Klik met de Control-toets ingedrukt op het bestand en kies ‘Stel bureaubladafbeelding in’."] },
+      { id: "formaten", title: "Formaten voor MacBook-achtergronden", sizes: true },
+      { id: "foto-widget", title: "Een fotowidget toevoegen op je Mac", paragraphs: ["Wil je liever een foto die vanzelf verandert? Gebruik dan de Foto’s-widget van macOS. Je hebt macOS Sonoma of nieuwer nodig."], steps: [
+        ["Open de widgets.", "Klik met de Control-toets ingedrukt op het bureaublad en kies ‘Wijzig widgets’."],
+        ["Zoek naar Foto’s.", "‘Uitgelicht’ toont foto’s die je Mac kiest. ‘Album’ toont het album dat jij kiest."],
+        ["Sleep de widget naar het bureaublad.", "Een ander album kiezen? Klik met de Control-toets ingedrukt op de widget en kies Wijzig ‘Foto’s’."],
+      ] },
+      { id: "kleur", title: "Wordt de widget grijs?", paragraphs: ["macOS dimt widgets terwijl je in een app werkt. Open Systeeminstellingen → Bureaublad en Dock en zet ‘Dim widgets op bureaublad’ op ‘Nooit’. In macOS 27 heeft de Foto’s-widget ook een eigen optie: ‘Altijd in kleur weergeven’."] },
+      { id: "arras", title: "Foto’s die je altijd kunt verplaatsen", app: true, paragraphs: ["Een achtergrond verandert niet meer als je hem eenmaal hebt bewaard. Met Arras staat elke foto los op je bureaublad en houdt hij zijn eigen vorm. Je kunt hem verplaatsen, vergroten, inlijsten en met andere foto’s samenvoegen tot een collage.", "Arras is gratis in de Mac App Store en werkt vanaf macOS 14. De app is voorlopig alleen in het Engels."] },
+    ],
+  },
+};
+
+export const translatedCollagePages = Object.entries(collagePages).filter(([language]) => language !== "en");

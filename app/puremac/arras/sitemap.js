@@ -4,11 +4,13 @@ import { latestRelease } from "@/lib/github-release";
 import { guideImage, guidePublishedDate, guides } from "./guides/guide-data";
 import { comparisonRevised, comparisons } from "./vs/comparison-data";
 
+import { collagePages } from "./macbook-collage-maker/localized-pages";
 import { launchDate, launchPages, launchAssets as shots } from "./launch-data";
 
 const SITE_URL = arrasCanonicalUrl;
 // When the homepage content last changed.
 const HOME_UPDATED = "2026-12-31";
+const COLLAGE_MAKER_UPDATED = "2026-12-31";
 const GUIDES_UPDATED = Object.values(guides).reduce(
   (latest, { updated }) => updated && updated > latest ? updated : latest,
   comparisonRevised,
@@ -39,6 +41,11 @@ export default async function sitemap() {
       images: gallery[path].map(asset => SITE_URL + asset.src),
     })),
     { url: `${SITE_URL}/mac-desktop-customization`, lastModified: launchDate, changeFrequency: "monthly", priority: 0.7, images: ["collages", "appearance", "slideshow-layers"].map(name => `${SITE_URL}/puremac/arras/features/${name}.webp`) },
+    ...Object.values(collagePages).map(({ path }) => ({
+      url: `${SITE_URL}/${path}`, lastModified: COLLAGE_MAKER_UPDATED, changeFrequency: "monthly", priority: 0.8,
+      images: [`${SITE_URL}/puremac/arras/2.6/collage-grid.webp`, `${SITE_URL}/puremac/arras/2.6/collage-prints.webp`],
+      alternates: { languages: Object.fromEntries(Object.entries(collagePages).map(([language, page]) => [language, `${SITE_URL}/${page.path}`])) },
+    })),
     { url: `${SITE_URL}/guides`, lastModified: GUIDES_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     ...Object.entries(guides).map(([slug, guide]) => ({
       url: `${SITE_URL}/guides/${slug}`,

@@ -11,7 +11,7 @@
     "check:arras-seo": "node scripts/check-arras-seo.mjs && node scripts/check-legacy-urls.mjs",
     "check:arras-product": "node scripts/check-arras-product.mjs",
     "test:arras-telemetry": "node --test scripts/test-arras-telemetry.mjs scripts/test-arras-telemetry-redis.mjs scripts/test-arras-website-statistics.mjs scripts/test-arras-migration.mjs",
-    "test:arras-metadata": "node --test scripts/arras-product.test.mjs scripts/github-release.test.mjs scripts/arras-download.test.mjs scripts/arras-aeo.test.mjs",
+    "test:arras-metadata": "node --test scripts/arras-product.test.mjs scripts/github-release.test.mjs scripts/arras-download.test.mjs scripts/arras-aeo.test.mjs scripts/collage-layout.test.mjs",
     "sync:arras-product": "node scripts/sync-arras-product.mjs",
     "audit:arras": "npm run test:arras-metadata && node scripts/audit-arras.mjs"
   },

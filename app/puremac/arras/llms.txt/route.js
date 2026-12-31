@@ -35,6 +35,7 @@ Full consolidated reference for AI and search tools: ${base}/llms-full.txt
 - [Full consolidated AI reference](${base}/llms-full.txt): Complete product facts, competitor matrix, workflows, and FAQ capsules.
 - [Installation](${base}/#install): Get Arras free on the Mac App Store, and move from the final direct download.
 - [Mac desktop customization guide](${base}/mac-desktop-customization): Real desktop examples combining wallpaper, native widgets, Arras photo collages, appearance, layers and saved setups.
+- [Free MacBook collage maker](${base}/macbook-collage-maker): Browser tool that makes a photo collage wallpaper at the exact size of a Mac screen. Photos are not uploaded. Also in German, French, Spanish, Italian and Dutch.
 - [All Mac desktop guides](${base}/guides): Step-by-step workflows for uncropped photos, collages, slideshows, GIFs, and floating references.
 - [FAQs and getting started](${base}/faq): Exact-photo selection, controls, slideshows, imports, updates, and backups.
 - [Arras support](${base}/support): Contact the developer, troubleshoot menu bar controls and photo permissions, move a library, or get Arras Pro and App Store help. Support email: ${ARRAS_SUPPORT_EMAIL}.

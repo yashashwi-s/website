@@ -19,7 +19,7 @@ export function supportMetadata(path, title, description, { ogImage, noindex = f
   };
 }
 
-export default function SupportPage({ links, active, label, title, intro, sections, children, pageType = "WebPage", headerAside }) {
+export default function SupportPage({ links, active, label, title, intro, sections, children, pageType = "WebPage", headerAside, tool, lang, contents = "On this page" }) {
   const url = `${arrasCanonicalUrl}/${active === "faqs" ? "faq" : active}`;
   const schemaName = typeof title === "string" && title.trim() ? title : label;
   const structuredData = {
@@ -27,7 +27,7 @@ export default function SupportPage({ links, active, label, title, intro, sectio
     "@graph": [
       { "@type": pageType, "@id": `${url}#page`, url, name: schemaName, description: intro,
         isPartOf: { "@id": `${arrasCanonicalUrl}/#website` },
-        about: { "@id": `${arrasCanonicalUrl}#software` },
+        about: { "@id": `${arrasCanonicalUrl}#software` }, ...(lang && { inLanguage: lang }),
         breadcrumb: { "@id": `${url}#breadcrumb` } },
       { "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`, itemListElement: [
         { "@type": "ListItem", position: 1, name: "Arras", item: `${arrasCanonicalUrl}/` },
@@ -36,7 +36,7 @@ export default function SupportPage({ links, active, label, title, intro, sectio
     ],
   };
   return (
-    <main id="arras-page" className="ar-support">
+    <main id="arras-page" className="ar-support" lang={lang}>
       <ArrasNavigation links={links} active={active} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <header id="arras-content" tabIndex={-1} className={`ar-wrap ar-support-header${headerAside ? " ar-support-header-split" : ""}`}>
@@ -48,8 +48,9 @@ export default function SupportPage({ links, active, label, title, intro, sectio
         </div>
         {headerAside}
       </header>
+      {tool}
       <div className="ar-wrap ar-document">
-        <aside><nav aria-label="On this page"><p className="ar-label">On this page</p>{sections.map(([id, sectionTitle]) => <a key={id} href={`#${id}`}>{sectionTitle}</a>)}</nav></aside>
+        <aside><nav aria-label={contents}><p className="ar-label">{contents}</p>{sections.map(([id, sectionTitle]) => <a key={id} href={`#${id}`}>{sectionTitle}</a>)}</nav></aside>
         <article className="ar-document-body">{children}</article>
       </div>
       <ArrasFooter links={links} />

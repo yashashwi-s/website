@@ -50,7 +50,7 @@ export const guides = {
   "mac-desktop-collage": {
     title: "Make a Photo Collage on Your Mac Desktop",
     description: "Make a photo collage that lives on your Mac desktop. Move, resize or swap any picture later, add captions and choose a glass or paper background.",
-    updated: "2026-11-25",
+    updated: "2026-12-31",
     image: "collages",
     alt: "A paper collage and a transparent collage with individually framed photos and editable captions on a real Mac desktop",
     caption: "Paper and transparent editable collages captured on a real Mac desktop with sample photos.",
@@ -76,6 +76,17 @@ export const guides = {
         title: "Save setups and portable .arras backups",
         paragraphs: [
           "Save your finished collage as a named Setup in Setups so you can switch between work, creative, and personal desktops anytime. Session Undo/Redo covers movement, resizing, and membership edits, and Export Backup writes a portable .arras archive with your layout and stored media."
+        ]
+      },
+      {
+        id: "wallpaper",
+        title: "Just need a collage wallpaper?",
+        paragraphs: [
+          "If you want one flat picture for your background, you don’t need an app. Our free collage maker runs in your browser and downloads a wallpaper at the exact size of your MacBook screen."
+        ],
+        links: [
+          { href: "/macbook-collage-maker", label: "Make a MacBook collage wallpaper" },
+          { href: "/guides/how-to-make-a-collage-on-mac", label: "Five free ways to make a collage on a Mac" }
         ]
       }
     ]
@@ -117,11 +128,11 @@ export const guides = {
   "fix-mac-desktop-photo-widget-black-and-white": {
     title: "Why Mac Widgets Turn Black and White, and the Fix",
     description: "Mac widgets fade to black and white when you click into an app. Set Dim widgets on desktop to Never in System Settings to keep them in color.",
-    updated: "2026-12-29",
+    updated: "2026-12-31",
     image: "appearance",
     alt: "Full-color Mac desktop photo widgets with Arras staying vivid beside open app windows",
     caption: "Arras photos keep their color whichever app is in front.",
-    quickAnswer: "macOS dims desktop widgets when you click into an app. Open System Settings → Desktop & Dock → Widgets and set Dim widgets on desktop to Never. On older versions of macOS the same setting is called Widget style, and the choice is Full-color.",
+    quickAnswer: "macOS dims desktop widgets when you click into an app. Open System Settings → Desktop & Dock → Widgets and set Dim widgets on desktop to Never. On macOS 27 the Photos widget also has its own Always Display In Full Color switch. On older versions the main setting is called Widget style, and the choice is Full-color.",
     howToName: "How to stop Mac widgets turning black and white",
     sections: [
       {
@@ -152,9 +163,10 @@ export const guides = {
       },
       {
         id: "arras-full-color",
-        title: "Color photos, dimmed widgets",
+        title: "Keep only your photos in color",
         paragraphs: [
-          "The setting applies to every widget at once, so macOS can’t dim the calendar and leave your photos alone. Arras photos are ordinary windows instead of macOS widgets, so they stay in color whichever setting you choose. They also keep their own shape instead of being cropped."
+          "On macOS 27, Apple’s Photos widget can stay bright while the others fade. Control-click it, choose Edit “Photos” and turn on Always Display In Full Color.",
+          "Earlier versions have one setting for every widget. Arras photos are ordinary windows instead of macOS widgets, so they stay in color whichever setting you choose, on macOS 14 and later. They also keep their own shape instead of being cropped."
         ],
         links: [
           { href: "/guides/how-to-add-photo-widgets-on-macbook", label: "Add or change a photo widget on Mac" },
@@ -246,7 +258,8 @@ export const guides = {
         ],
         links: [
           { href: "/guides/how-to-add-photo-widgets-on-macbook", label: "Add or change a photo widget on Mac" },
-          { href: "/guides/animated-gif-and-video-on-mac-desktop", label: "Put a GIF or video on the desktop" }
+          { href: "/guides/animated-gif-and-video-on-mac-desktop", label: "Put a GIF or video on the desktop" },
+          { href: "/guides/mac-as-digital-photo-frame", label: "Use a Mac as a digital photo frame" }
         ]
       }
     ]
@@ -343,7 +356,7 @@ export const guides = {
   "best-mac-desktop-photo-widget-apps": {
     title: "Best Photo Widget Apps for Mac, Compared (2026)",
     description: "Apple’s Photos widget, Arras, Photo Widget, Smart Photo Widget, WidgetWall and PureRef compared: what each does best, what it costs and who it suits.",
-    updated: "2026-12-09",
+    updated: "2026-12-31",
     shot: { src: "/puremac/arras/2.6/mac-desktop.webp", width: 1440, height: 900 },
     alt: "A Mac desktop with photos in walnut, gallery white and brass frames, instant prints, a stamp and a dog sticker",
     caption: "Arras on a Mac desktop. Every photo keeps its own shape and frame.",
@@ -356,6 +369,24 @@ export const guides = {
           "The best Mac desktop photo widget app depends on what you actually want on your screen: a picture inside Apple’s system widget grid, an all-in-one utility dashboard, a zoomable artist canvas, or uncropped photos and editable collages directly on your wallpaper.",
           "Apple’s built-in Photos widget is free and pre-installed on macOS Sonoma and later for rotating an Apple Photos album inside the WidgetKit grid. Photo Widget by Sindre Sorhus is a clean, lightweight WidgetKit app for single photos and albums across Apple Silicon Mac, iPhone, iPad, and Vision Pro. Smart Photo Widget adds automatic subject framing, date overlays, and filters for photo collections.",
           "If you run an Intel Mac, keep photos in regular Finder folders rather than Apple Photos, or want tall portraits and wide panoramas to keep their true proportions without cropping, you will quickly run into WidgetKit’s system limits and need a native AppKit desktop app."
+        ],
+        table: {
+          head: ["App", "Best for", "Price"],
+          rows: [
+            ["Photos widget by Apple", "An album in the widget grid", "Included with macOS"],
+            ["Arras", "Photos in their own shape, collages and folder slideshows", "Free. Arras Pro is an optional one-time purchase"],
+            ["Photo Widget", "A single photo or album in a system widget", "US$6 once. Needs macOS 26 and Apple silicon"],
+            ["Smart Photo Widget", "Automatic framing and date overlays", "Free to download. Premium is US$2.99 a year or US$14.99 once"],
+            ["WidgetWall", "Photos beside clocks, notes and games", "Free to start. Premium from US$1.99 a month"],
+            ["PureRef", "Large reference boards for artists", "Choose what you pay for personal use"]
+          ]
+        }
+      },
+      {
+        id: "free",
+        title: "Which ones are free?",
+        paragraphs: [
+          "Apple’s Photos widget and Arras are free to keep using. WidgetWall and Smart Photo Widget are free to download and sell more inside the app. We checked these prices on the US App Store and the makers’ websites on December 31, 2026."
         ]
       },
       {
@@ -403,11 +434,11 @@ export const guides = {
   "how-to-add-photo-widgets-on-macbook": {
     title: "Add, Change or Remove a Photo Widget on Mac",
     description: "Add a photo widget to your Mac or MacBook desktop, choose its album, change or resize it, remove it, and fix one that looks gray or is missing.",
-    updated: "2026-12-29",
+    updated: "2026-12-31",
     image: "collages",
     alt: "Photo widgets and editable collages arranged on a MacBook desktop using Arras",
     caption: "Arras photo widgets and editable collages on a MacBook desktop. Each photo keeps its own shape.",
-    quickAnswer: "Control-click the desktop, choose Edit Widgets, search for Photos and drag a size onto the desktop. To change its album, Control-click the widget and choose Edit “Photos”. To remove it, open Edit Widgets again and click the widget’s Remove button. Apple’s widget crops photos to fixed sizes. To show one whole picture straight from Finder, use a photo widget app such as Arras, which is free.",
+    quickAnswer: "Control-click the desktop, choose Edit Widgets, search for Photos and drag the Album widget onto the desktop. To choose its album, Control-click the widget and choose Edit “Photos”. To remove it, open Edit Widgets again and click the widget’s Remove button. Apple’s widget crops photos to fixed sizes. To show one whole picture straight from Finder, use a photo widget app such as Arras, which is free.",
     howToName: "How to add a photo widget on Mac and MacBook",
     sections: [
       {
@@ -418,7 +449,7 @@ export const guides = {
         ],
         steps: [
           { name: "Open the widget gallery", text: "Control-click the desktop wallpaper (two-finger tap on a trackpad) and choose Edit Widgets." },
-          { name: "Place a Photos widget", text: "Search for Photos, pick a size, and drag it anywhere on the desktop." },
+          { name: "Place a Photos widget", text: "Search for Photos and drag Album onto the desktop to choose what it shows. Featured picks photos for you." },
           { name: "Choose the album", text: "Control-click the widget, choose Edit “Photos”, and pick the album it should show." }
         ]
       },
@@ -428,6 +459,9 @@ export const guides = {
         paragraphs: [
           "For Apple’s widget, Control-click it, choose Edit “Photos” and select another album. It works from your Photos library, so to keep one particular picture on screen, make an album with only that photo in it.",
           "In Arras, right-click the menu bar icon, open the photo’s submenu and choose Replace Image…. The new picture takes over the same spot, size and frame."
+        ],
+        links: [
+          { href: "/guides/change-photo-widget-on-mac", label: "No option to edit the widget? Here’s why" }
         ]
       },
       {
@@ -450,7 +484,7 @@ export const guides = {
         id: "not-working",
         title: "Photo widget not working?",
         paragraphs: [
-          "It turned gray or black and white. In System Settings → Desktop & Dock → Widgets, set Dim widgets on desktop to Never. On older versions of macOS the setting is called Widget style, and the choice is Full-color.",
+          "It turned gray or black and white. In System Settings → Desktop & Dock → Widgets, set Dim widgets on desktop to Never. On macOS 27 you can also Control-click the widget, choose Edit “Photos” and turn on Always Display In Full Color.",
           "It disappeared. In the same place, check that Show Widgets: On Desktop is on.",
           "It shows the wrong pictures or a blank tile. Open Photos and check that the album still exists and its pictures have downloaded, then choose the album again with Edit “Photos”."
         ],
@@ -811,7 +845,9 @@ export const guides = {
           "Save the arrangement under Setups before you try another one, and switch back whenever you want. To hide personal photos on calls, open Settings → Privacy."
         ],
         links: [
-          { href: "/mac-desktop-customization", label: "The full desktop customization guide" }
+          { href: "/mac-desktop-customization", label: "The full desktop customization guide" },
+          { href: "/guides/make-mac-widgets-transparent", label: "Make widgets clear or tinted" },
+          { href: "/guides/macbook-neo-widget-ideas", label: "Ideas for the MacBook Neo" }
         ]
       }
     ]
@@ -877,6 +913,423 @@ export const guides = {
         links: [
           { href: "/vs/apple-freeform", label: "Arras and Freeform compared" }
         ]
+      }
+    ]
+  },
+  "how-to-make-a-collage-on-mac": {
+    title: "How to Make a Collage on a Mac: 5 Free Ways",
+    description: "Make a photo collage on a Mac or MacBook for free with your browser, Shortcuts, Freeform, Preview or Photos. Steps for each and which one to pick.",
+    published: "2026-12-31",
+    updated: "2026-12-31",
+    shot: { src: "/puremac/arras/2.6/collage-grid.webp", width: 1440, height: 936 },
+    alt: "Seven photos fitted together edge to edge as a MacBook wallpaper",
+    caption: "Made with our free collage maker at the size of a MacBook Air screen.",
+    quickAnswer: "For a wallpaper, use our free MacBook collage maker: add photos, choose your Mac and download the picture. To stay in Apple’s own apps, combine photos into a grid with Shortcuts, arrange them by hand in Freeform or paste them together in Preview. The Photos app has no collage button, but it can print a contact sheet.",
+    howTo: false,
+    sections: [
+      {
+        id: "which",
+        title: "Which one should you use?",
+        paragraphs: ["All five are free. Four of them are already on your Mac."],
+        table: {
+          head: ["What you want", "Use"],
+          rows: [
+            ["A wallpaper that fits your MacBook", "The free collage maker"],
+            ["A quick grid from your photo library", "Shortcuts"],
+            ["To arrange photos by hand, with text and shapes", "Freeform"],
+            ["To join two or three pictures", "Preview"],
+            ["A page of small photos to print", "A contact sheet in Photos"]
+          ]
+        }
+      },
+      {
+        id: "browser",
+        title: "1. Make a wallpaper collage in your browser",
+        paragraphs: ["The MacBook collage maker works in Safari, Chrome and other browsers. It draws the picture on your Mac, so your photos aren’t uploaded."],
+        steps: [
+          { name: "Add your photos", text: "Open the collage maker and drop your pictures on the preview." },
+          { name: "Choose your Mac", text: "The collage is made at that screen’s exact size." },
+          { name: "Pick a layout", text: "Fill the screen, keep whole photos or scatter instant prints. Shuffle until you like it." },
+          { name: "Download it", text: "In Finder, Control-click the file and choose Set Desktop Picture." }
+        ],
+        links: [{ href: "/macbook-collage-maker", label: "Open the free collage maker" }]
+      },
+      {
+        id: "shortcuts",
+        title: "2. Make a grid with Shortcuts",
+        paragraphs: ["Shortcuts comes with macOS and can combine photos into one picture. Build this once and you can run it again with other photos."],
+        steps: [
+          { name: "Start a shortcut", text: "Open Shortcuts and click the plus button." },
+          { name: "Add Select Photos", text: "Search the actions for it, add it, and turn on Select Multiple." },
+          { name: "Add Combine Images", text: "Set it to In a Grid. You can set the spacing between pictures too." },
+          { name: "Add Save File", text: "Turn on Ask Where to Save if you want to choose the folder each time." },
+          { name: "Run it", text: "Click the play button and pick your photos." }
+        ]
+      },
+      {
+        id: "freeform",
+        title: "3. Arrange photos by hand in Freeform",
+        paragraphs: [
+          "Freeform is Apple’s whiteboard app. Drag photos from Finder or Photos onto a new board, then move, resize and overlap them as you like. You can add text, shapes and sticky notes.",
+          "When it’s done, choose File → Export as PDF. If you want a picture instead, press Shift-Command-4 and drag around the board."
+        ],
+        links: [{ href: "/vs/apple-freeform", label: "Arras and Freeform compared" }]
+      },
+      {
+        id: "preview",
+        title: "4. Join a few pictures in Preview",
+        paragraphs: ["Preview has no collage feature, but you can paste pictures onto a bigger canvas."],
+        steps: [
+          { name: "Make a canvas", text: "Copy any photo, then choose File → New from Clipboard." },
+          { name: "Make it larger", text: "Choose Tools → Adjust Size, turn off Scale proportionally and type the size you need." },
+          { name: "Clear it", text: "Press Command-A and then Delete, so the canvas is empty." },
+          { name: "Paste your photos", text: "Copy each picture and paste it. Drag it into place and resize it from a corner before you paste the next one." }
+        ]
+      },
+      {
+        id: "contact-sheet",
+        title: "5. Print a contact sheet from Photos",
+        paragraphs: ["In Photos, select the pictures, choose File → Print and pick Contact Sheet. You can set the number of columns. To keep it as a file, save it as a PDF from the print window."]
+      },
+      {
+        id: "keep-changing",
+        title: "Make a collage you can still change tomorrow",
+        paragraphs: [
+          "Everything above gives you one finished picture. Swapping a photo later means making it again.",
+          "Arras builds the collage on the desktop itself. Every photo stays a separate piece, so you can drag it, resize it, swap it or give it a frame whenever you like. Group a few and they move together. It’s free on the Mac App Store."
+        ],
+        links: [{ href: "/guides/mac-desktop-collage", label: "Make a collage on your desktop" }]
+      }
+    ]
+  },
+  "change-photo-widget-on-mac": {
+    title: "How to Change the Photo Widget on a Mac",
+    description: "Choose which album or photo your Mac’s Photos widget shows, change its size, and find out why there is no option to edit it.",
+    published: "2026-12-31",
+    updated: "2026-12-31",
+    image: "appearance",
+    alt: "Photos in round, arched and rectangular frames on a Mac desktop, made with Arras",
+    caption: "These photos are in Arras, where each one can be swapped without moving it.",
+    quickAnswer: "Control-click the widget, choose Edit “Photos” and pick another album. If there’s no album to pick, you added the Featured widget, which chooses photos for you. Remove it, open Edit Widgets, and add the Photos widget called Album.",
+    howToName: "How to change the album in the Mac Photos widget",
+    sections: [
+      {
+        id: "featured-or-album",
+        title: "Check which Photos widget you have",
+        paragraphs: ["macOS has two Photos widgets that look almost the same on the desktop. Only one lets you choose the pictures."],
+        table: {
+          head: ["Widget", "What it shows", "Can you choose?"],
+          rows: [
+            ["Featured", "Photos your Mac picks from your library", "No"],
+            ["Album", "One album, shuffled through the day", "Yes, any album"]
+          ]
+        }
+      },
+      {
+        id: "change-album",
+        title: "Change the album",
+        paragraphs: ["This works with the Album widget."],
+        steps: [
+          { name: "Open the widget’s options", text: "Control-click the widget and choose Edit “Photos”." },
+          { name: "Pick an album", text: "Click the current album’s name. You can choose Favorites, a smart album or one of your own." },
+          { name: "Finish", text: "Click Done. The widget starts showing pictures from the new album." }
+        ]
+      },
+      {
+        id: "no-edit",
+        title: "There’s no option to edit",
+        paragraphs: [
+          "You probably have the Featured widget. Control-click it and choose Remove Widget. Then Control-click the wallpaper, choose Edit Widgets, search for Photos and drag Album onto the desktop.",
+          "Some widgets have nothing to set up. If Edit isn’t in the menu when you Control-click one, that widget can’t be changed."
+        ]
+      },
+      {
+        id: "one-photo",
+        title: "Show one particular photo",
+        paragraphs: ["The Album widget shuffles, so it won’t stay on a picture you choose. The way around it is to make a new album in Photos, put only that picture in it, and choose that album in the widget."],
+        links: [{ href: "/guides/single-photo-on-mac-desktop-without-album", label: "Put a single photo on your desktop without an album" }]
+      },
+      {
+        id: "size",
+        title: "Change the size or remove it",
+        paragraphs: ["Control-click the widget and choose another size, such as Small, Medium or Large. The photo is cropped to fit each one. To take it off the desktop, choose Remove Widget from the same menu."]
+      },
+      {
+        id: "color",
+        title: "Stop it turning gray",
+        paragraphs: ["On macOS 27, Control-click the widget, choose Edit “Photos” and turn on Always Display In Full Color. On earlier versions, or to keep every widget in color, use the setting for dimming desktop widgets."],
+        links: [{ href: "/guides/fix-mac-desktop-photo-widget-black-and-white", label: "Keep Mac widgets in color" }]
+      },
+      {
+        id: "arras",
+        title: "Choose any photo, in any shape",
+        paragraphs: [
+          "Arras is a free Mac app that puts the exact picture you pick on your desktop. It works with files from Finder as well as your photo library, and it doesn’t crop them.",
+          "To change a photo later, right-click the Arras menu bar icon, open that photo’s submenu and choose Replace Image…. The new picture keeps the same place, size and frame."
+        ],
+        links: [
+          { href: "/guides/how-to-add-photo-widgets-on-macbook", label: "Add a photo widget from the start" },
+          { href: "/vs/apple-photos-widget", label: "Arras and Apple’s Photos widget compared" }
+        ]
+      }
+    ]
+  },
+  "make-mac-widgets-transparent": {
+    title: "How to Make Mac Widgets Transparent or Clear",
+    description: "Make Mac widgets see-through with the Clear style, tint them any color, or go back to solid. Plus what to do on older versions of macOS.",
+    published: "2026-12-31",
+    updated: "2026-12-31",
+    image: "collages",
+    alt: "A photo collage on a paper background beside one with a transparent background on a Mac desktop",
+    caption: "A paper collage and a transparent one in Arras. The wallpaper shows between the photos.",
+    quickAnswer: "On macOS 26 or later, open System Settings → Appearance and set Icon & widget style to Clear. Your widgets and app icons turn to clear glass. Choose Default to make them solid again.",
+    howToName: "How to make Mac widgets transparent",
+    sections: [
+      {
+        id: "clear",
+        title: "Make widgets clear",
+        paragraphs: ["You need macOS 26 or later."],
+        steps: [
+          { name: "Open Appearance", text: "Choose Apple menu → System Settings, then click Appearance in the sidebar." },
+          { name: "Choose Clear", text: "Find Icon & widget style and select Clear. You can keep it light, keep it dark or let it follow the time of day." },
+          { name: "Set how clear the glass is", text: "On macOS 27, drag the Liquid Glass slider all the way to the left for the clearest look." }
+        ]
+      },
+      {
+        id: "styles",
+        title: "What each style does",
+        paragraphs: ["The style applies to your app icons and your widgets together. macOS can’t make only one widget clear."],
+        table: {
+          head: ["Style", "How widgets look"],
+          rows: [
+            ["Default", "Solid, in their usual colors"],
+            ["Dark", "Solid, on a dark background"],
+            ["Clear", "See-through, with the wallpaper showing"],
+            ["Tinted", "One color of your choice on a dark background"]
+          ]
+        }
+      },
+      {
+        id: "color",
+        title: "Make widgets colorful",
+        paragraphs: ["Choose Tinted, then pick a color. To get the original colors back, choose Default. If the color still disappears when you open an app, macOS is dimming your widgets, which is a separate setting."],
+        links: [{ href: "/guides/fix-mac-desktop-photo-widget-black-and-white", label: "Stop widgets turning gray" }]
+      },
+      {
+        id: "readable",
+        title: "If the text is hard to read",
+        paragraphs: ["Try a plainer wallpaper first. You can also open System Settings → Accessibility → Display and turn on Reduce transparency, which gives menus and widgets a more solid background."]
+      },
+      {
+        id: "older-macos",
+        title: "On macOS Sonoma or Sequoia",
+        paragraphs: ["There’s no Clear style on these versions. The closest thing is to let widgets fade into the wallpaper: open System Settings → Desktop & Dock and set Widget style to Monochrome."]
+      },
+      {
+        id: "photos",
+        title: "Make a photo see-through",
+        paragraphs: [
+          "Clear glass changes the widget’s background, not the photo in it. To let your wallpaper show through a picture, use Arras, a free photo widget app. Select a photo and lower its opacity, down to 10 percent.",
+          "You can also use a PNG with a transparent background, or give a collage a transparent background so only the photos show. Both work on macOS 14 and later."
+        ],
+        links: [
+          { href: "/guides/stickers-on-mac-desktop", label: "Put a transparent PNG on your desktop" },
+          { href: "/guides/mac-desktop-collage", label: "Make a transparent collage" }
+        ]
+      }
+    ]
+  },
+  "macbook-neo-widget-ideas": {
+    title: "MacBook Neo Widget Ideas for a Small Screen",
+    description: "Five desktop layouts for the 13-inch MacBook Neo, with colors for silver, blush, citrus and indigo and a wallpaper size that fits exactly.",
+    published: "2026-12-31",
+    updated: "2026-12-31",
+    shot: { src: "/puremac/arras/2.6/collage-prints.webp", width: 1440, height: 900 },
+    alt: "Seven instant prints scattered on a blush background, sized for a MacBook Neo screen",
+    caption: "A 2408 × 1506 wallpaper for the MacBook Neo, made with our free collage maker.",
+    quickAnswer: "The MacBook Neo has a 13-inch, 2408 × 1506 screen, so two or three widgets are plenty. Put a photo and your calendar down one side, match them to your Mac’s color, and leave the middle clear for windows.",
+    sections: [
+      {
+        id: "room",
+        title: "Make some room first",
+        paragraphs: [
+          "Open System Settings → Desktop & Dock and turn on Automatically hide and show the Dock. Then Control-click the desktop and choose Use Stacks, which sorts loose files into a few neat piles.",
+          "Keep widgets to one side. macOS stacks your files on the right, so the left edge is usually the easiest place."
+        ]
+      },
+      {
+        id: "one-column",
+        title: "1. One tidy column",
+        paragraphs: ["Add a small Calendar widget and a small Weather widget from Edit Widgets. Put one portrait photo under them and make it the same width. It reads as a single strip and leaves most of the screen free."],
+        links: [{ href: "/guides/how-to-add-photo-widgets-on-macbook", label: "Add a photo widget" }]
+      },
+      {
+        id: "match-color",
+        title: "2. Match your MacBook",
+        paragraphs: ["Pick photos that pick up the color of the lid, then use the same shade behind them."],
+        table: {
+          head: ["Your Neo", "Photos that suit it", "Background"],
+          rows: [
+            ["Silver", "Black and white, snow, city streets", "White or pale gray"],
+            ["Blush", "Sunsets, flowers, skin tones", "Warm pink or cream"],
+            ["Citrus", "Lemons, summer grass, yellow doors", "Soft yellow or white"],
+            ["Indigo", "Night skies, the sea, dusk", "Deep blue or black"]
+          ]
+        }
+      },
+      {
+        id: "prints",
+        title: "3. A few instant prints",
+        paragraphs: ["Three small prints with a slight tilt look good in the top corner. In Arras, choose the Print look, tilt each one a few degrees and let the edges overlap."],
+        links: [{ href: "/guides/polaroid-photo-widget-mac-desktop", label: "Make Polaroid-style prints" }]
+      },
+      {
+        id: "wallpaper",
+        title: "4. A collage that fits the screen",
+        paragraphs: ["If you’d rather have no widgets at all, put the photos in the wallpaper. Our collage maker has a MacBook Neo size, and an option that leaves room for your desktop icons."],
+        links: [{ href: "/macbook-collage-maker", label: "Make a MacBook Neo collage wallpaper" }]
+      },
+      {
+        id: "study",
+        title: "5. One desktop for class, one for home",
+        paragraphs: ["Keep Reminders, Calendar and one calm photo for class. Fill the desktop with friends and trips for the evening. In Arras you can save each arrangement as a Setup and switch from the menu bar."]
+      },
+      {
+        id: "apps",
+        title: "Which apps to use",
+        paragraphs: ["Calendar, Weather, Reminders and Clock widgets come with macOS. Arras adds photos in their own shape, frames, collages and slideshows. It’s free on the Mac App Store, and it runs on the MacBook Neo and any other Mac with macOS 14 or later."],
+        links: [
+          { href: "/guides/aesthetic-macbook-widgets", label: "Six aesthetic MacBook layouts" },
+          { href: "/guides/make-mac-widgets-transparent", label: "Make widgets clear or tinted" }
+        ]
+      }
+    ]
+  },
+  "desktop-pets-for-mac": {
+    title: "Desktop Pets for Mac: 7 to Try for Free",
+    description: "Seven pet apps for Mac that are free to download, with cats, dogs and tiny creatures for the Dock, menu bar or desktop, and what each one needs.",
+    published: "2026-12-31",
+    updated: "2026-12-31",
+    shot: { src: "/puremac/arras/2.6/mac-desktop.webp", width: 1440, height: 900 },
+    alt: "A golden retriever cut out as a sticker among framed photos on a Mac desktop",
+    caption: "Your own dog as a desktop sticker, made with Arras.",
+    quickAnswer: "Dockitty puts a cat in your Dock, Macopet walks a dachshund along the bottom of the screen, and Pets Therapy lets pixel animals wander over your windows. All seven apps here are free to download from the Mac App Store. To put your own pet on the desktop, cut it out of a photo and add it as a sticker.",
+    sections: [
+      {
+        id: "list",
+        title: "Seven desktop pet apps",
+        paragraphs: ["We read each app’s Mac App Store page on December 31, 2026. We haven’t tested them ourselves."],
+        table: {
+          head: ["App", "The pet", "Needs", "Paid extras"],
+          rows: [
+            [{ href: "https://apps.apple.com/app/id6743999434", label: "Dockitty" }, "A cat that lives in your Dock", "macOS 14.6", "Yes"],
+            [{ href: "https://apps.apple.com/app/id6830164265", label: "Macopet" }, "A dachshund that lives along the bottom of the screen and on your windows", "macOS 13", "Yes"],
+            [{ href: "https://apps.apple.com/app/id1575542220", label: "Pets Therapy" }, "Pixel animals that walk along your windows, from more than 100 kinds", "macOS 12", "Yes"],
+            [{ href: "https://apps.apple.com/app/id6760296752", label: "Wandow" }, "A dog that sits at the edge of the screen and reacts to your pointer", "macOS 15.5", "Yes"],
+            [{ href: "https://apps.apple.com/app/id6754293545", label: "Sheepo Desktop" }, "Sheep you collect by finishing focus sessions and breaks", "macOS 13.1", "None listed"],
+            [{ href: "https://apps.apple.com/app/id6822832831", label: "Nuzzle" }, "A pixel pet in the menu bar that pops out for short visits", "macOS 14", "None listed"],
+            [{ href: "https://apps.apple.com/app/id6813994296", label: "Pibochi" }, "A menu bar pet that grows as you use your Mac", "macOS 14", "Yes"]
+          ]
+        }
+      },
+      {
+        id: "choose",
+        title: "Which kind to pick",
+        paragraphs: [
+          "A menu bar pet stays out of the way, so it suits a small MacBook screen. A Dock pet is easy to see but disappears if you hide the Dock. A pet that walks over your windows is the most fun, and the most distracting in a meeting.",
+          "Anything that moves all day uses some battery. If your MacBook runs down faster than usual, quit the pet when you’re unplugged."
+        ]
+      },
+      {
+        id: "your-own",
+        title: "Put your own pet on the desktop",
+        paragraphs: ["These steps use a photo you already have. Arras is a free photo widget app for Mac, and we make it."],
+        steps: [
+          { name: "Cut out your pet", text: "In Finder, Control-click the photo and choose Quick Actions → Remove Background. Finder saves a PNG next to the original." },
+          { name: "Add it to the desktop", text: "Drag the PNG onto the Arras menu bar icon." },
+          { name: "Place it", text: "Drag your pet to a corner and resize it. Set Depth to Floating if you want it above your windows." }
+        ],
+        links: [{ href: "/guides/stickers-on-mac-desktop", label: "More ways to make stickers" }]
+      },
+      {
+        id: "eyes",
+        title: "Give it googly eyes",
+        paragraphs: ["Arras can add a pair of eyes to any photo, and they follow your pointer around the screen. The Classic eyes are free."],
+        links: [{ href: "/guides/googly-eyes-on-mac", label: "Try the eyes on a sample photo" }]
+      },
+      {
+        id: "gif",
+        title: "Use an animated GIF",
+        paragraphs: ["If you have a GIF of a walking cat or a bouncing slime, drop it on the Arras menu bar icon. It plays on the desktop with a transparent background if the file has one."],
+        links: [{ href: "/guides/animated-gif-and-video-on-mac-desktop", label: "Put a GIF on your Mac desktop" }]
+      }
+    ]
+  },
+  "mac-as-digital-photo-frame": {
+    title: "How to Use a Mac as a Digital Photo Frame",
+    description: "Turn a Mac, MacBook or iMac into a photo frame with a screen saver, a full-screen slideshow, or framed photos on the desktop while you work.",
+    published: "2026-12-31",
+    updated: "2026-12-31",
+    shot: { src: "/puremac/arras/2.6/mac-slides.webp", width: 1280, height: 1060 },
+    alt: "Slideshow timing, order and size controls in Arras on a Mac",
+    caption: "Slideshow settings in Arras.",
+    quickAnswer: "For a Mac nobody is using, set your photos as the screen saver in System Settings → Wallpaper → Screen Saver, and stop the display from turning off. For a Mac you’re working on, keep a framed slideshow on the desktop with Arras, which is free.",
+    howToName: "How to show your photos as a Mac screen saver",
+    sections: [
+      {
+        id: "compare",
+        title: "Three ways to do it",
+        paragraphs: ["The right one depends on whether you need the Mac at the same time."],
+        table: {
+          head: ["Method", "Good for", "Can you work?"],
+          rows: [
+            ["Screen saver", "An iMac or old MacBook on a shelf", "No, it stops when you touch the Mac"],
+            ["Slideshow in Photos", "Showing an album to visitors", "No, it fills the screen"],
+            ["Photos on the desktop", "A Mac you use every day", "Yes"]
+          ]
+        }
+      },
+      {
+        id: "screen-saver",
+        title: "Use your photos as the screen saver",
+        paragraphs: ["This is built into macOS and starts by itself when the Mac is idle."],
+        steps: [
+          { name: "Open the screen savers", text: "Choose Apple menu → System Settings → Wallpaper, click Screen Saver and select Custom." },
+          { name: "Choose Photos", text: "Scroll down to Other and click Photos." },
+          { name: "Pick the pictures", text: "Click Options, then choose a folder or part of your photo library." },
+          { name: "Pick a style", text: "Click Style to choose how the photos change, then click OK." }
+        ]
+      },
+      {
+        id: "stay-on",
+        title: "Keep the display on",
+        paragraphs: [
+          "Plug the Mac in. Open System Settings → Lock Screen and set Turn display off on power adapter when inactive to Never. Otherwise the screen goes dark after a few minutes.",
+          "Set it back when you’re done. A display that’s always on uses more electricity, and a Mac that never locks is open to anyone nearby."
+        ]
+      },
+      {
+        id: "photos",
+        title: "Play an album in Photos",
+        paragraphs: ["In Photos, open an album, select the pictures, then Control-click one and choose Play Slideshow. Press Escape to stop."],
+        links: [{ href: "/guides/mac-desktop-slideshow-from-finder-folder", label: "Play a folder from Finder" }]
+      },
+      {
+        id: "desktop",
+        title: "Keep a photo frame on the desktop",
+        paragraphs: [
+          "Arras puts a framed slideshow on your desktop, behind your windows. Choose a Finder folder or a Photos album and set how often it changes. New pictures in the folder join in by themselves.",
+          "Give it a frame and leave it on Fixed sizing, so it stays the same size as the pictures change. If you have a second display, put the frame there and it’s always in view."
+        ],
+        links: [
+          { href: "/guides/mac-desktop-slideshow-from-finder-folder", label: "Set up a folder slideshow" },
+          { href: "/pro", label: "See the wood and metal frames in Pro" }
+        ]
+      },
+      {
+        id: "ipad",
+        title: "Use an old iPad instead",
+        paragraphs: ["An iPad on a stand makes a good photo frame and uses less power than a Mac. You can add the Photos widget to its Home Screen, or start a slideshow in the Photos app."]
       }
     ]
   }

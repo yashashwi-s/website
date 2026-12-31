@@ -9,6 +9,7 @@ const arrasOrigin = preview ? new URL(preview).origin : canonical;
 const portfolioOrigin = process.env.PORTFOLIO_REQUEST_BASE_URL || (preview ? new URL(preview).origin : "https://yashashwi.me");
 const publicPaths = [
   "/", "/iphone-ipad", "/reference", "/pro", "/faq", "/security", "/support", "/mac-desktop-customization", "/guides", "/changelog",
+  "/macbook-collage-maker", "/de/macbook-collage", "/fr/collage-macbook", "/es/collage-macbook", "/it/collage-macbook", "/nl/macbook-collage",
   ...[
     "photo-on-mac-desktop-without-cropping",
     "mac-desktop-collage",
@@ -27,6 +28,12 @@ const publicPaths = [
     "stickers-on-mac-desktop",
     "aesthetic-macbook-widgets",
     "mood-board-on-mac",
+    "how-to-make-a-collage-on-mac",
+    "change-photo-widget-on-mac",
+    "make-mac-widgets-transparent",
+    "macbook-neo-widget-ideas",
+    "desktop-pets-for-mac",
+    "mac-as-digital-photo-frame",
   ].map(slug => `/guides/${slug}`),
   ...[
     "apple-photos-widget",
@@ -154,6 +161,11 @@ for (const path of ["/unknown-arras-page", "/guides/unknown-guide", "/guides/toS
   const html = await response.text();
   check(response.status === 404, `${path}: unknown Arras URLs must return 404`);
   check(visible(html).includes("Page not found") && anchors(html).some(link => link.href === "/guides"), `${path}: show the Arras 404 with a way back to the guides`);
+}
+const translations = ["/macbook-collage-maker", "/de/macbook-collage", "/fr/collage-macbook", "/es/collage-macbook", "/it/collage-macbook", "/nl/macbook-collage"];
+for (const path of translations) {
+  const alternates = [...pages[path].html.matchAll(/<link\b[^>]*>/gi)].map(match => attributes(match[0])).filter(link => link.hreflang).map(link => link.href);
+  check(alternates.length === translations.length + 1 && translations.every(other => alternates.includes(`${canonical}${other}`)), `${path}: every translation must list all the others`);
 }
 for (const field of ["title", "description"]) {
   check(new Set(Object.values(pages).map(page => page[field])).size === publicPaths.length, `Each Arras page needs a unique ${field}`);
