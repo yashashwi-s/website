@@ -5,44 +5,264 @@ export function guideImage({ image, shot }) {
   return shot ?? { src: `/puremac/arras/features/${image}.webp`, width: 1470, height: 956 };
 }
 
+// The composed desktop scenes in 2.6/ also have a social card. Use the result as a guide's main picture or a section's figure.
+const scene = (name, alt, caption) => ({
+  shot: { src: `/puremac/arras/2.6/${name}.webp`, width: 1920, height: 1200 },
+  social: `/puremac/arras/2.6/${name}-social.jpg`,
+  alt,
+  caption,
+});
+
 export const guides = {
-  "photo-on-mac-desktop-without-cropping": {
-    title: "Put a Photo on Your Mac Desktop Without Cropping",
-    description: "Add an uncropped photo widget to your Mac desktop at its true aspect ratio. Keep portraits tall and panoramas wide without changing your wallpaper.",
-    updated: "2026-11-25",
-    image: "slideshow-layers",
-    alt: "A tall portrait photo slideshow and a separate floating photo widget at their natural proportions on a Mac desktop",
-    caption: "A portrait slideshow and a separate floating photo at their true aspect ratios on a real Mac desktop.",
+  "best-mac-desktop-photo-widget-apps": {
+    title: "Best Photo Widgets for Mac and MacBook (2027)",
+    description: "The best photo widget for Mac is Arras: free, any photo, any shape, with collages and slideshows. See how five other photo widget apps compare.",
+    updated: "2027-01-01",
+    ...scene("macbook-photo-wall", "Framed photos, instant prints and a dog sticker arranged on a MacBook desktop with Arras", "Nine photos on one MacBook desktop, each in its own shape and frame."),
+    quickAnswer: "Arras is our pick for the best photo widget on a Mac. It’s free on the Mac App Store, shows any photo in its own shape, and does collages, folder slideshows, GIFs and videos too. It runs on every Mac with macOS 14 or later, including Intel models.",
     sections: [
       {
-        id: "wallpaper-vs-widget",
-        title: "Desktop wallpaper vs. desktop photo widget",
+        id: "quick-pick",
+        title: "The best photo widget apps for Mac, compared",
         paragraphs: [
-          "There are two different ways people try to put a photo on a Mac desktop without cropping. If you want one image to fill your entire screen background, open System Settings → Wallpaper and change Fill Screen to Fit to Screen (which prevents cropping by adding colored bars on the sides). If you want to keep your wallpaper and place one or more uncropped photos on top of it as widgets, Apple’s built-in Photos widget forces every picture into a fixed square or rectangular WidgetKit grid and automatically crops tall portraits and wide panoramas.",
-          "Arras solves the desktop widget side of the problem. Every Arras widget is an independent native AppKit window that matches your image’s true aspect ratio, so portraits stay tall, panoramas stay wide, and nothing gets sliced off by a widget grid."
+          "I make Arras, so of course it’s first. Here’s what each app does and what it costs, so you can check the reasoning. Prices are from the US App Store and the makers’ websites on December 31, 2026."
+        ],
+        table: {
+          head: ["App", "What it shows", "How it looks", "Price"],
+          rows: [
+            [{ href: "/photo-widget-mac", label: "1. Arras" }, "Photos, collages, slideshows, GIFs, videos and stickers", "Any shape and size, with frames", "Free. Optional one-time Pro"],
+            [{ href: "/vs/photo-widget-sindre-sorhus", label: "2. Photo Widget" }, "One photo, a slideshow or an album", "macOS widget sizes", "US$6. Needs macOS 26 and Apple silicon"],
+            [{ href: "/vs/smart-photo-widget", label: "3. Smart Photo Widget" }, "Collections with automatic framing", "macOS widget sizes", "Free to download. Premium is US$2.99 a year or US$14.99 once"],
+            [{ href: "/vs/widgetwall", label: "4. WidgetWall" }, "Photos among clocks, timers and games", "Themed desktop widgets", "Free to start. Premium from US$1.99 a month"],
+            [{ href: "/vs/apple-photos-widget", label: "5. Apple’s Photos widget" }, "One album, or photos your Mac picks", "Cropped to fixed sizes", "Included with macOS"],
+            [{ href: "/vs/photostickies", label: "6. PhotoStickies" }, "Floating pictures and webcam feeds", "Plain floating windows", "Free. Last updated in 2021"]
+          ]
+        }
+      },
+      {
+        id: "why-arras",
+        title: "Why Arras comes first",
+        paragraphs: [
+          "A photo widget has one job: show the photo. Most Mac widgets start with a fixed box and trim your picture until it fits. A tall portrait loses its top and bottom. A panorama loses its ends.",
+          "Arras works the other way round. The frame takes the shape of the photo, and you drag a corner to make it any size you like."
+        ],
+        figure: scene("photo-widget-sizes", "A lighthouse photo trimmed to small, medium and large widget sizes, beside the whole photo in a white frame", "One photo in three fixed widget sizes, and the same photo in Arras.")
+      },
+      {
+        id: "more-than-one",
+        title: "Collages, slideshows and everything else",
+        paragraphs: [
+          "Drag one photo onto another and you have a collage. Every picture in it can still be moved, resized or swapped next week. Link a Finder folder or a Photos album and one frame plays through it. Drop in a GIF and it moves. Pick a pet photo, switch on googly eyes, and it watches your pointer.",
+          "All of that is free. Arras Pro is a single payment for extras such as brass frames, instant film and seasonal decorations. There’s no subscription."
+        ],
+        figure: scene("collage-on-macbook", "A photo collage on a paper background on a MacBook desktop", "A collage in Arras. Each photo is still a separate piece."),
+        links: [
+          { href: "/guides/mac-desktop-collage", label: "Make a desktop collage" },
+          { href: "/guides/mac-desktop-slideshow-from-finder-folder", label: "Play a folder as a slideshow" }
         ]
       },
+      {
+        id: "macbook",
+        title: "The best photo widget for a MacBook",
+        paragraphs: [
+          "Screen space is tight on a MacBook, so size matters more. An Arras photo can be as small as you want and still show the whole picture. It keeps its color when you open an app, and your photos hide for full-screen apps and calls if you turn that on in Settings → Privacy.",
+          "Plug in a monitor and Arras remembers where each photo sits on each screen. Unplug it, and everything on the MacBook stays where you left it."
+        ],
+        links: [
+          { href: "/guides/how-to-add-photo-widgets-on-macbook", label: "Add a photo widget to a MacBook" },
+          { href: "/guides/macbook-neo-widget-ideas", label: "Layouts for the MacBook Neo" }
+        ]
+      },
+      {
+        id: "free",
+        title: "Which photo widgets are free?",
+        paragraphs: [
+          "Arras and Apple’s Photos widget are free to use for as long as you like. With Arras, that covers unlimited photos, collages and slideshows. WidgetWall and Smart Photo Widget are free to download and charge for some features. Photo Widget is a paid app."
+        ]
+      },
+      {
+        id: "privacy",
+        title: "Where your photos go",
+        paragraphs: [
+          "Nowhere. Arras keeps them on your Mac. There’s no account and no advertising, and Apple’s privacy label for the app says Data Not Collected. iCloud sync is there if you want it and off until you turn it on. The source code is public, so anyone can check."
+        ],
+        links: [{ href: "/security", label: "How Arras handles your photos" }]
+      },
+      {
+        id: "how-we-chose",
+        title: "How we compared them",
+        paragraphs: [
+          "We looked at five things: whether the photo is cropped, where the pictures can come from, whether you can group them, which Macs it runs on, and what it costs over time. For the other apps we used their App Store pages and their makers’ websites. Each comparison lists its sources."
+        ],
+        links: [
+          { href: "/vs/apple-photos-widget", label: "Arras and Apple’s Photos widget" },
+          { href: "/vs/photo-widget-sindre-sorhus", label: "Arras and Photo Widget" },
+          { href: "/vs/widgetwall", label: "Arras and WidgetWall" },
+          { href: "/vs/smart-photo-widget", label: "Arras and Smart Photo Widget" },
+          { href: "/vs/photostickies", label: "Arras and PhotoStickies" },
+          { href: "/vs/color-widgets", label: "Arras and Color Widgets" },
+          { href: "/vs/cozy", label: "Arras and Cozy" }
+        ]
+      }
+    ]
+  },
+  "how-to-add-photo-widgets-on-macbook": {
+    title: "How to Add a Photo Widget on a MacBook or Mac",
+    description: "Two ways to put a photo widget on your MacBook desktop: any picture in its own shape with Arras, free, or an album with Apple’s Photos widget.",
+    updated: "2027-01-01",
+    ...scene("photo-widgets-beside-work-mac", "Four framed photos on a MacBook desktop beside an open document", "Photo widgets beside your work on a MacBook, made with Arras."),
+    quickAnswer: "For one particular photo, install Arras free from the Mac App Store and drag the picture onto its menu bar icon. For an album, Control-click the desktop, choose Edit Widgets, search for Photos and drag the Album widget onto the desktop. Then Control-click it and choose Edit “Photos” to pick the album.",
+    howToName: "How to add a photo widget on a MacBook",
+    sections: [
+      {
+        id: "arras-method",
+        title: "Add any photo with Arras",
+        paragraphs: [
+          "This works with any picture on your Mac, and it takes about a minute. The photo keeps its own shape, so nothing is cut off."
+        ],
+        steps: [
+          { name: "Install Arras", text: "Get Arras free from the Mac App Store and open it. Its icon appears in the menu bar." },
+          { name: "Add a picture", text: "Drag a JPEG, PNG, HEIC, WebP or GIF from Finder onto the menu bar icon, or choose Add → Add Photos or Videos." },
+          { name: "Place it", text: "Drag the photo where you want it. Pull a corner to make it bigger or smaller." },
+          { name: "Give it a frame", text: "Pick a look such as Thin Frame, Print or Soft Shadow, or leave it plain." }
+        ],
+        figure: scene("macbook-photo-wall", "Framed photos, instant prints and a dog sticker on a MacBook desktop", "Add as many photos as you like and frame each one differently."),
+        links: [
+          { href: "/guides/photo-frames-for-mac-desktop", label: "See the frames" },
+          { href: "/guides/mac-desktop-slideshow-from-finder-folder", label: "Turn a folder into a slideshow" }
+        ]
+      },
+      {
+        id: "built-in-method",
+        title: "Add an album with Apple’s Photos widget",
+        paragraphs: [
+          "This widget comes with macOS Sonoma and later. It shows pictures from your Photos library, trimmed to a fixed size."
+        ],
+        steps: [
+          { name: "Open the widget gallery", text: "Control-click the desktop wallpaper (two-finger tap on a trackpad) and choose Edit Widgets." },
+          { name: "Place a Photos widget", text: "Search for Photos and drag Album onto the desktop to choose what it shows. Featured picks photos for you." },
+          { name: "Choose the album", text: "Control-click the widget, choose Edit “Photos”, and pick the album it should show." }
+        ]
+      },
+      {
+        id: "change-photo",
+        title: "Change the photo or album",
+        paragraphs: [
+          "In Arras, right-click the menu bar icon, open the photo’s submenu and choose Replace Image…. The new picture takes over the same spot, size and frame.",
+          "For Apple’s widget, Control-click it, choose Edit “Photos” and select another album. To keep one picture on screen, you have to make an album with only that photo in it."
+        ],
+        figure: scene("replace-photo-same-frame", "The same walnut frame on a Mac desktop before and after its photo is replaced", "Replace Image swaps the photo and keeps the frame."),
+        links: [
+          { href: "/guides/change-photo-widget-on-mac", label: "No option to edit the widget? Here’s why" }
+        ]
+      },
+      {
+        id: "edit-or-resize",
+        title: "Resize a photo widget",
+        paragraphs: [
+          "Drag any corner of an Arras photo and it scales smoothly. A portrait stays tall and a panorama stays wide.",
+          "Apple’s widget comes in a few fixed sizes. Control-click it to choose another one, and the photo is trimmed to fit."
+        ]
+      },
+      {
+        id: "remove",
+        title: "Remove a photo widget",
+        paragraphs: [
+          "Right-click an Arras photo and choose Remove. Your original file stays where it is.",
+          "For Apple’s widget, Control-click it and choose Remove Widget. To hide every macOS widget for now, open System Settings → Desktop & Dock → Widgets and turn off Show Widgets: On Desktop."
+        ]
+      },
+      {
+        id: "not-working",
+        title: "Photo widget not working?",
+        paragraphs: [
+          "It turned gray or black and white. In System Settings → Desktop & Dock → Widgets, set Dim widgets on desktop to Never. Arras photos stay in color without changing anything.",
+          "It disappeared. In the same place, check that Show Widgets: On Desktop is on.",
+          "It keeps changing the picture. Apple’s Album widget shuffles through the album. Use a one-photo album, or pin the photo with Arras."
+        ],
+        links: [
+          { href: "/guides/fix-mac-desktop-photo-widget-black-and-white", label: "Fix a black and white widget" }
+        ]
+      },
+      {
+        id: "macbook-tips",
+        title: "On a MacBook with an external display",
+        paragraphs: [
+          "Arras remembers where each photo sits on each display. Unplug the monitor and its photos hide. Plug it back in and they return to the same place.",
+          "To clear photos away during calls or in full-screen apps, open Settings → Privacy in Arras."
+        ],
+        links: [
+          { href: "/guides/best-mac-desktop-photo-widget-apps", label: "The best photo widgets for Mac" },
+          { href: "/guides/aesthetic-macbook-widgets", label: "Six desktop ideas to copy" }
+        ]
+      }
+    ]
+  },
+  "photo-frames-for-mac-desktop": {
+    title: "Photo Frames for Your Mac Desktop",
+    description: "Hang a photo on your Mac desktop in a walnut, white or brass frame, or as an instant print. How to add one, and which photos suit each frame.",
+    published: "2027-01-01",
+    updated: "2027-01-01",
+    ...scene("photo-frames-mac", "One mountain photo in walnut, gallery white, brass, film negative, postage stamp and torn paper frames", "The six frame materials in Arras, on the same photo."),
+    quickAnswer: "Install Arras free from the Mac App Store, drag a photo onto its menu bar icon, then open the photo’s Effects tab and choose a Frame Material. Walnut and Gallery white are free right now. Simple frames, mats and instant-print borders are always free.",
+    howToName: "How to put a photo frame on a Mac desktop",
+    sections: [
       {
         id: "add",
-        title: "Add the original photo from Finder or Photos",
-        paragraphs: [
-          "Open Arras from the menu bar and choose Add → Add Photos or Videos, or drag an image file directly onto the Arras menu bar icon. You can also choose Add → Try an Example to start with bundled artwork and swap in your own image later with Photo Tools → Replace Image.",
-          "Arras copies imported media into its local library on your Mac, so your desktop widget keeps displaying even if you move or reorganize the original file in Finder."
+        title: "Hang your first photo",
+        paragraphs: ["The frame follows the shape of the picture, so a portrait gets a tall frame and a landscape gets a wide one."],
+        steps: [
+          { name: "Get Arras", text: "Install it from the Mac App Store and open it." },
+          { name: "Add a photo", text: "Drag one from Finder onto the Arras icon in the menu bar." },
+          { name: "Choose the frame", text: "In the Arras window, click the photo, open Effects and pick a Frame Material." },
+          { name: "Hang it", text: "Drag it into place, pull a corner to size it, then lock its position." }
         ]
       },
       {
-        id: "fit",
-        title: "Resize at the photo’s natural proportions",
-        paragraphs: [
-          "Drag anywhere on the photo to move it across your desktop. Hover a corner and drag to resize smoothly while locking its original aspect ratio. Hold Shift while dragging to constrain movement to one axis, or hold Command to temporarily disable edge snapping.",
-          "Choose the Plain or Thin Frame look in Appearance when you want the uncropped image to stay front and center. Masks (circle, squircle, arch) and Reference Tools crops are completely optional. For multi-photo slideshows, keep Dynamic sizing enabled so each picture keeps its own natural proportions instead of cropping to a Fixed box."
-        ]
+        id: "which-frame",
+        title: "Which frame suits which photo",
+        paragraphs: ["A frame should pick up something already in the picture. These pairings are a good place to start."],
+        table: {
+          head: ["Frame", "Good with"],
+          rows: [
+            ["Walnut", "Landscapes, old towns, anything with warm light"],
+            ["Gallery white", "Architecture, minimal photos, black and white"],
+            ["Brass", "Portraits, paintings, night skies"],
+            ["Film negative", "Street photos, gigs, a set of travel shots"],
+            ["Postage stamp", "Landmarks, animals, small bright pictures"],
+            ["Torn paper", "Notes, sketches, family snapshots"]
+          ]
+        }
       },
       {
-        id: "place",
-        title: "Pin the photo to your desktop or float it above apps",
+        id: "instant-prints",
+        title: "Instant prints and photo-booth strips",
         paragraphs: [
-          "In Arras Settings, choose a depth layer for each widget: Behind Icons, On Desktop, Above Widgets, or Floating. Set Depth to On Desktop to keep the photo beside your files, or use Lock Position so stray clicks never nudge it out of place. Save your layout as a named Setup before experimenting with a new arrangement."
+          "For something less formal, use a print. The Print look puts a white border around any photo and is always free. Film Lab adds film stocks with their own color, and can develop the picture slowly, the way a real one does. You can write a line along the bottom too.",
+          "Tilt each print a few degrees and let the edges overlap. Straight rows look like a contact sheet."
+        ],
+        figure: scene("instant-prints-mac", "A cat photo as a classic, square and wide instant print, expired film, a half-frame pair and a photo-booth strip", "One photo on six film stocks."),
+        links: [{ href: "/guides/polaroid-photo-widget-mac-desktop", label: "Make Polaroid-style prints" }]
+      },
+      {
+        id: "wall",
+        title: "Arrange a gallery wall",
+        paragraphs: [
+          "Put the largest frame in first, a little off center. Add two or three smaller ones around it and keep the gaps between them about the same. Two kinds of frame are enough for one wall.",
+          "When you like it, save it under Setups. You can switch to an empty desktop for work and bring the wall back in one click."
+        ],
+        figure: scene("evening-macbook-desktop", "Six framed photos hung as a gallery wall on a MacBook with a dusk wallpaper", "Walnut, white and brass on a dark wallpaper.")
+      },
+      {
+        id: "free",
+        title: "What’s free and what’s in Pro",
+        paragraphs: [
+          "Thin frames, mats, borders, shadows, rounded corners and arches are free for good, and so is the Print look. Walnut, Gallery white and Classic Instant are free for now as well.",
+          "Brass, film negative, postage stamp and torn paper come with Arras Pro, along with the other film stocks and frames that hang from a nail, a pin or tape. It’s one payment. You can try any of them on your own photo before you decide."
+        ],
+        links: [
+          { href: "/pro", label: "See everything in Pro" },
+          { href: "/guides/how-to-add-photo-widgets-on-macbook", label: "Add a photo widget to your Mac" }
         ]
       }
     ]
@@ -50,171 +270,397 @@ export const guides = {
   "mac-desktop-collage": {
     title: "Make a Photo Collage on Your Mac Desktop",
     description: "Make a photo collage that lives on your Mac desktop. Move, resize or swap any picture later, add captions and choose a glass or paper background.",
-    updated: "2026-12-31",
-    image: "collages",
-    alt: "A paper collage and a transparent collage with individually framed photos and editable captions on a real Mac desktop",
-    caption: "Paper and transparent editable collages captured on a real Mac desktop with sample photos.",
+    updated: "2027-01-01",
+    ...scene("glass-collage-on-macbook", "Four photos in a glass collage on a MacBook desktop", "A collage on glass. The wallpaper shows through the background."),
+    quickAnswer: "In Arras, which is free, drag one desktop photo onto another and they become a collage. Drag the background to move the whole group, or drag a single photo to rearrange it. You can add, swap or resize pictures whenever you like.",
+    howToName: "How to make a photo collage on a Mac desktop",
     sections: [
       {
         id: "create",
-        title: "Build a group you can keep editing",
-        paragraphs: [
-          "Most collage makers export a single flattened JPEG, which means changing one photo or adjusting spacing forces you to rebuild the whole image. In Arras, choose Add → Create Collage in Settings (or drag one desktop photo onto another) to build a live collage directly on your Mac desktop.",
-          "Pick System Glass, White Polaroid, Gallery, Ink, or Transparent as your collage style. Drag the collage background to move the entire group together, or drag any individual photo inside it to reposition, resize, or detach it."
+        title: "Start a collage",
+        figure: scene("collage-on-macbook", "The same four photos in a collage on white paper", "The same collage on paper. Change the background whenever you like."),
+        paragraphs: ["Most collage makers hand you a finished JPEG. To change one photo you have to make it again. This kind stays open."],
+        steps: [
+          { name: "Get Arras", text: "Install it free from the Mac App Store and open it." },
+          { name: "Pick your photos", text: "Choose Add → Create Collage, or drag one photo on your desktop onto another." },
+          { name: "Choose a background", text: "Glass, white paper, gallery, ink or transparent." }
         ]
       },
       {
         id: "arrange",
-        title: "Align, style, and label each member",
+        title: "Arrange it",
         paragraphs: [
-          "Hover a photo’s corner to resize it; the collage backdrop automatically grows and shrinks to fit while nearby alignment guides keep edges crisp. Select multiple rows in Settings to align, distribute, or nudge photos cleanly.",
-          "Use Copy Appearance to apply a frame, mat, shadow, or tilt from one photo to another without overwriting its image or placement. Add a collage caption or place free-standing text labels with custom fonts. Depth and Space pinning belong to the collage group, while detached members keep their own standalone values."
+          "Drag a photo to move it and pull a corner to resize it. The background grows and shrinks to fit, and guides appear when edges line up. Start with one large picture and two or three smaller ones, and keep the gaps even.",
+          "Add a caption underneath, or place text anywhere in any font on your Mac. When one photo looks right, use Copy Appearance to give the others the same frame."
         ]
       },
       {
         id: "save",
-        title: "Save setups and portable .arras backups",
+        title: "Save it and start another",
         paragraphs: [
-          "Save your finished collage as a named Setup in Setups so you can switch between work, creative, and personal desktops anytime. Session Undo/Redo covers movement, resizing, and membership edits, and Export Backup writes a portable .arras archive with your layout and stored media."
+          "Save the arrangement under Setups, then switch between collages from the menu bar. One for work, one for home. Undo covers moves and resizing, and Export Backup saves everything, photos included, in one file."
         ]
       },
       {
         id: "wallpaper",
         title: "Just need a collage wallpaper?",
         paragraphs: [
-          "If you want one flat picture for your background, you don’t need an app. Our free collage maker runs in your browser and downloads a wallpaper at the exact size of your MacBook screen."
+          "For one flat picture as a background, use our free collage maker. It runs in your browser and downloads a wallpaper at the exact size of your MacBook screen."
         ],
         links: [
           { href: "/macbook-collage-maker", label: "Make a MacBook collage wallpaper" },
-          { href: "/guides/how-to-make-a-collage-on-mac", label: "Five free ways to make a collage on a Mac" }
+          { href: "/guides/how-to-make-a-collage-on-mac", label: "Six free ways to make a collage on a Mac" }
         ]
       }
     ]
   },
-  "reference-images-on-mac-desktop": {
-    title: "Keep an Image Always on Top on Mac",
-    description: "Float a photo, screenshot or PDF page above every window on your Mac, free with Arras. Useful for drawing references, designs and notes.",
-    updated: "2026-11-25",
-    image: "appearance",
-    alt: "Independently shaped photo references and transparent collages on a real Mac desktop",
-    caption: "Independent photo widgets and transparent collages on a Mac desktop; any widget or collage can be set to Floating depth.",
+  "decorate-mac-desktop": {
+    title: "How to Decorate Your Mac Desktop",
+    description: "Decorate a Mac desktop with framed photos, string lights, falling petals or snow. Five ideas with the steps, and which ones are free.",
+    published: "2027-01-01",
+    updated: "2027-01-01",
+    ...scene("string-lights-mac-desktop", "String lights glowing along the tops of framed photos on a Mac desktop", "String lights hang from the frames you already have."),
+    quickAnswer: "Start with two or three photos in matching frames, then add one decoration for the season. In Arras, open the window and choose Decorations for string lights, petals, leaves or snow. Snow is free for everyone through January 7, 2027.",
+    howToName: "How to decorate a Mac desktop",
     sections: [
       {
-        id: "float",
-        title: "Float a photo above your open apps",
-        paragraphs: [
-          "Add any image in Arras, then right-click the Arras menu bar icon → Widgets → select your photo → Float Above Windows (or set Depth to Floating in Settings). Because Arras widgets are non-activating AppKit windows, scrolling to adjust opacity or viewing a floating reference never steals keyboard focus from your editor or design app.",
-          "Resize from any corner and lock its position once placed. For multiple references, such as a color palette, typography sample, and layout screenshot, group them into a collage and set the collage’s depth to Floating. Choose Pin to this Space if you only want the reference on your current desktop Space."
-        ]
-      },
-      {
-        id: "context",
-        title: "Non-destructive Reference Tools, screenshots, and PDFs",
-        paragraphs: [
-          "On Mac, the regular grid, grayscale, two-value notan, squint, mirror, palette, measuring and fixed-time drawing are free. Pro with Reference adds the floating Study Window, boards, three to five values, a color picker, Set as Unit, square and diagonal grids and drawing classes.",
-          "Open Tools → Reference Tools to apply non-destructive crop, quarter-turn rotation, horizontal/vertical flips, or grayscale (handy for checking tonal values), plus attach notes and a source link without modifying the stored original.",
-          "In Settings → General → Menu bar, turn on Paste as Widget, Capture Screen Region, and Add PDF Page to turn clipboard images, screen snips, or a PDF diagram directly into a floating reference. Screen-region capture uses macOS Screen Recording permission; ordinary local photo widgets need neither Accessibility nor Full Disk Access."
-        ]
-      },
-      {
-        id: "reuse",
-        title: "Privacy and reusable project setups",
-        paragraphs: [
-          "Save each project’s references as a named Setup so you can swap workspaces in one click, or toggle all widgets instantly with your global keyboard shortcut. Before sharing your screen in a call or recording, hide private widgets manually (screen-capture exclusion is a compatibility request and modern recorders may still include visible windows)."
-        ]
-      }
-    ]
-  },
-  "fix-mac-desktop-photo-widget-black-and-white": {
-    title: "Why Mac Widgets Turn Black and White, and the Fix",
-    description: "Mac widgets fade to black and white when you click into an app. Set Dim widgets on desktop to Never in System Settings to keep them in color.",
-    updated: "2026-12-31",
-    image: "appearance",
-    alt: "Full-color Mac desktop photo widgets with Arras staying vivid beside open app windows",
-    caption: "Arras photos keep their color whichever app is in front.",
-    quickAnswer: "macOS dims desktop widgets when you click into an app. Open System Settings → Desktop & Dock → Widgets and set Dim widgets on desktop to Never. On macOS 27 the Photos widget also has its own Always Display In Full Color switch. On older versions the main setting is called Widget style, and the choice is Full-color.",
-    howToName: "How to stop Mac widgets turning black and white",
-    sections: [
-      {
-        id: "why-monochrome",
-        title: "Why your widgets lose their color",
-        paragraphs: [
-          "macOS switches desktop widgets to monochrome while an app is in front, so they blend into the wallpaper. Click the desktop and the color returns. That suits a clock. It’s less welcome on a photo of your family."
-        ]
-      },
-      {
-        id: "system-settings-fix",
-        title: "Keep every widget in color",
-        paragraphs: [
-          "One setting covers all desktop widgets."
-        ],
+        id: "photos",
+        title: "1. Hang a few photos",
+        paragraphs: ["Photos do more for a desktop than any theme pack, because nobody else has yours. Two or three is plenty on a laptop."],
         steps: [
-          { name: "Open Desktop & Dock", text: "Choose Apple menu → System Settings, then click Desktop & Dock in the sidebar." },
-          { name: "Find Widgets", text: "Scroll down to the Widgets section." },
-          { name: "Turn dimming off", text: "Set Dim widgets on desktop to Never. On older versions of macOS, set Widget style to Full-color." }
+          { name: "Get Arras", text: "Install it free from the Mac App Store." },
+          { name: "Add your photos", text: "Drag them from Finder onto the Arras icon in the menu bar." },
+          { name: "Frame them", text: "Give them the same frame, or two that go together." }
+        ],
+        links: [{ href: "/guides/photo-frames-for-mac-desktop", label: "Choose a frame" }]
+      },
+      {
+        id: "lights",
+        title: "2. Turn on string lights",
+        paragraphs: ["Click Decorations in the Arras window, then String lights. They hang along the top of each photo. Choose Warm for a quiet evening look or Multicolor for a party, and let them twinkle or chase."]
+      },
+      {
+        id: "season",
+        title: "3. Match the season",
+        paragraphs: ["Petals drift down in spring, leaves pile up along your frames in autumn, and there’s rain, fireflies and New Year confetti. Diwali, Holi, Halloween, Christmas and Ramadan have sets of their own."],
+        figure: scene("spring-petals-mac-desktop", "Pink petals drifting across a Mac desktop with framed photos", "Spring petals.")
+      },
+      {
+        id: "snow",
+        title: "4. Let it snow",
+        paragraphs: ["Snow falls across the desktop and settles on top of each frame. Brush it off with your pointer, or drag a photo quickly and shake it loose."],
+        figure: scene("snow-mac-desktop", "Snow settled along the tops of framed photos on a Mac desktop", "Snow collects on the frames and slowly melts."),
+        links: [{ href: "/guides/snow-on-mac-desktop", label: "Make it snow" }]
+      },
+      {
+        id: "friends",
+        title: "5. Add something silly",
+        paragraphs: ["Cut your dog out of a photo and stick them beside your icons. Put googly eyes on your boss’s holiday picture, or your own. The eyes follow your pointer around the screen."],
+        figure: scene("pets-googly-eyes-mac", "Pet photos with googly eyes on a Mac desktop", "Classic googly eyes are free."),
+        links: [
+          { href: "/guides/googly-eyes-on-mac", label: "Try the googly eyes" },
+          { href: "/guides/stickers-on-mac-desktop", label: "Make a sticker" }
         ]
       },
       {
-        id: "settings-explained",
-        title: "What the three choices do",
+        id: "battery",
+        title: "Will it slow down your Mac?",
+        paragraphs: ["Decorations pause when windows cover your photos, and they move less in Low Power Mode. With Reduce Motion on they stay still. Turn them off in one click when you need to concentrate."]
+      },
+      {
+        id: "free",
+        title: "What it costs",
+        paragraphs: ["Arras is free, with as many photos, collages and slideshows as you like. Snow is free through January 7, 2027. After that, all twelve decorations are part of Arras Pro, which is one payment and not a subscription."],
+        links: [{ href: "/pro", label: "See all the decorations" }]
+      }
+    ]
+  },
+  "widget-apps-for-mac": {
+    title: "Best Widget Apps for Mac in 2027",
+    description: "Seven widget apps worth putting on a Mac desktop, one for each job: photos, calendar, weather, to-dos, batteries, habits and deliveries.",
+    published: "2027-01-01",
+    updated: "2027-01-01",
+    ...scene("macbook-neo-one-column", "A calendar widget, a weather widget and a framed photo in one column on a pink MacBook", "A calendar, the weather and one good photo cover most desktops."),
+    quickAnswer: "Start with Arras for photos, Fantastical for your calendar, Mercury Weather for the forecast and Things for to-dos. Arras is free. Add AllMyBatteries, Streaks or Parcel if you need them, and stop at four or five widgets.",
+    sections: [
+      {
+        id: "list",
+        title: "The best Mac widget app for each job",
         paragraphs: [
-          "Automatically switches between monochrome and color. Always keeps widgets monochrome. Never keeps them in color. On older versions these are Automatic, Monochrome and Full-color."
+          "Pick one good app per job. I make Arras and have no connection to the others. Prices are from the US App Store on January 1, 2027."
+        ],
+        table: {
+          head: ["App", "Use it for", "Price"],
+          rows: [
+            [{ href: "/photo-widget-mac", label: "Arras" }, "Photos, collages, slideshows and stickers", "Free. Optional one-time Pro"],
+            [{ href: "https://apps.apple.com/app/id975937182", label: "Fantastical" }, "Your calendar", "Free to download. More with a subscription"],
+            [{ href: "https://apps.apple.com/app/id1621800675", label: "Mercury Weather" }, "The forecast", "Free to download"],
+            [{ href: "https://apps.apple.com/app/id904280696", label: "Things 3" }, "To-dos", "US$49.99 once"],
+            [{ href: "https://apps.apple.com/app/id1621263412", label: "AllMyBatteries" }, "Battery levels for your Mac, iPhone and AirPods", "Free to download"],
+            [{ href: "https://apps.apple.com/app/id963034692", label: "Streaks" }, "Habits", "US$5.99 once"],
+            [{ href: "https://apps.apple.com/app/id375589283", label: "Parcel" }, "Deliveries", "Free for three at a time. US$6.99 a year for more"]
+          ]
+        }
+      },
+      {
+        id: "photos",
+        title: "Photos: Arras",
+        paragraphs: [
+          "A desktop full of numbers gets dull quickly. Arras puts your own pictures on it, in their own shape, with a frame if you like one. Portraits stay tall, panoramas stay wide and nothing is trimmed to fit a box.",
+          "Group photos into a collage, play a folder as a slideshow, drop in a GIF or cut your dog out as a sticker. Photos stay on your Mac, and you don’t need an account. It’s free, and works on macOS 14 and later."
+        ],
+        figure: scene("macbook-photo-wall", "Framed photos and instant prints arranged on a MacBook desktop", "A photo wall made with Arras."),
+        links: [
+          { href: "/guides/how-to-add-photo-widgets-on-macbook", label: "Add a photo widget" },
+          { href: "/guides/best-mac-desktop-photo-widget-apps", label: "The best photo widgets for Mac" }
         ]
       },
       {
-        id: "arras-full-color",
-        title: "Keep only your photos in color",
+        id: "calendar",
+        title: "Calendar and weather",
         paragraphs: [
-          "On macOS 27, Apple’s Photos widget can stay bright while the others fade. Control-click it, choose Edit “Photos” and turn on Always Display In Full Color.",
-          "Earlier versions have one setting for every widget. Arras photos are ordinary windows instead of macOS widgets, so they stay in color whichever setting you choose, on macOS 14 and later. They also keep their own shape instead of being cropped."
+          "Apple’s Calendar and Weather widgets are already on your Mac, so try those first. Fantastical has a long list of widgets and takes plain sentences like “Lunch with Sam on Friday at 1”. Mercury Weather draws the forecast as a colored chart, which is easier to read at a glance than a row of icons."
+        ]
+      },
+      {
+        id: "todo",
+        title: "To-dos and habits",
+        paragraphs: [
+          "Things shows your lists on the desktop or in Notification Center. It’s a paid app, with a 15-day trial on its maker’s website. If you only need a shopping list, Apple’s Reminders widget is enough. Streaks is for the things you want to do every day, like reading or stretching."
+        ]
+      },
+      {
+        id: "small-jobs",
+        title: "Batteries and deliveries",
+        paragraphs: [
+          "AllMyBatteries keeps track of your Mac, iPhone, Watch and AirPods in one place. Parcel shows what’s arriving and when. The free version follows up to three deliveries."
+        ]
+      },
+      {
+        id: "add",
+        title: "How to add widgets to a Mac desktop",
+        paragraphs: ["Most of these apps add their widgets to the macOS gallery. Arras has its own menu bar icon, so you can add a photo without opening the gallery."],
+        steps: [
+          { name: "Install the app and open it once", text: "macOS lists its widgets after the first launch." },
+          { name: "Open the gallery", text: "Control-click the wallpaper and choose Edit Widgets." },
+          { name: "Drag one out", text: "Search for the app and drag a widget onto the desktop." },
+          { name: "Add a photo", text: "Drag any picture from Finder onto the Arras menu bar icon." }
+        ]
+      },
+      {
+        id: "tidy",
+        title: "How many is too many?",
+        paragraphs: [
+          "On a laptop, one column of three or four looks good and leaves room to work. If the widgets fade to gray when you open an app, open System Settings → Desktop & Dock and set Dim widgets on desktop to Never."
         ],
         links: [
-          { href: "/guides/how-to-add-photo-widgets-on-macbook", label: "Add or change a photo widget on Mac" },
-          { href: "/vs/apple-photos-widget", label: "Compare Arras and Apple’s Photos widget" }
+          { href: "/guides/aesthetic-macbook-widgets", label: "Six desktop layouts to copy" },
+          { href: "/guides/make-mac-widgets-transparent", label: "Make widgets clear or tinted" }
         ]
       }
     ]
   },
-  "animated-gif-and-video-on-mac-desktop": {
-    title: "How to Put a GIF or Video on Your Mac Desktop",
-    description: "Pin animated GIFs, APNGs, and muted local videos directly on your Mac desktop alongside still photos using native Core Animation playback.",
-    updated: "2026-12-31",
-    image: "slideshow-layers",
-    alt: "Arras desktop photo and motion widgets arranged cleanly on a macOS wallpaper",
-    caption: "Combine still photos, slideshows, animated GIFs/APNGs, and muted local videos on one desktop.",
-    quickAnswer: "Apple’s built-in Photos widget cannot play GIFs or videos because WidgetKit only renders static snapshots. In Arras, drag a local GIF, APNG, or video file onto the menu bar icon to loop it natively at its true aspect ratio.",
-    howToName: "How to put an animated GIF or muted video on a Mac desktop",
+  "aesthetic-macbook-widgets": {
+    title: "Aesthetic MacBook Widgets: 6 Desktop Ideas",
+    description: "Six desktop ideas for a MacBook, from one quiet photo to a wall of instant prints, with the widgets and settings to copy for each.",
+    published: "2026-12-31",
+    updated: "2027-01-01",
+    ...scene("evening-macbook-desktop", "Six framed photos arranged as a gallery wall on a MacBook with a dusk wallpaper", "Different shapes sit together when the frames and colors repeat."),
+    quickAnswer: "Start with a plain wallpaper, pick two or three photos that share a color, and give them the same frame. macOS has the calendar and weather widgets. Arras, free on the Mac App Store, adds photos in their own shape, collages and slideshows.",
     sections: [
       {
-        id: "why-native-fails",
-        title: "Why the built-in widget shows still photos",
+        id: "one-photo",
+        title: "1. One quiet photo",
+        figure: scene("single-photo-mac-desktop", "One mountain photo in a walnut frame on a MacBook desktop", "One photo and a lot of space."),
         paragraphs: [
-          "macOS WidgetKit widgets are designed for static snapshots refreshed on a system timeline, so Apple’s built-in Photos widget cannot animate GIFs or play looping video clips on your desktop. Even if you import a GIF into an Apple Photos album, the native widget only displays a frozen first frame.",
-          "Arras renders animated GIF and APNG files through macOS Core Animation and supports muted local video widgets alongside still photos. All media stays stored locally on your Mac with no browser engine, streaming URLs, or cloud account required."
+          "Put a single picture in a corner and leave the rest of the desktop empty. In Arras, choose Thin Frame or Soft Shadow and resize the photo until it’s about a quarter of the screen height. This one suits a small MacBook display best."
         ]
       },
       {
-        id: "add-motion",
-        title: "Add a GIF, APNG, or local video widget",
+        id: "instant-prints",
+        title: "2. A wall of instant prints",
+        figure: scene("macbook-neo-prints", "Three instant prints overlapping in the corner of a MacBook", "Tilt them a few degrees and let the edges touch."),
         paragraphs: [
-          "You can style animated widgets with the same frames, corner radius, opacity, masks, and depth layers (Behind Icons, On Desktop, Above Widgets, or Floating) as still photographs, or combine them with still images inside an editable desktop collage."
-        ],
-        steps: [
-          { name: "Import the animated file", text: "Open Arras from the menu bar and choose Add → Add Photos or Videos, or drag a local GIF, APNG, or video file directly onto the Arras menu bar icon." },
-          { name: "Position and resize without cropping", text: "Drag the widget anywhere on your desktop and resize from any corner while keeping the clip’s natural aspect ratio." },
-          { name: "Pick depth and framing", text: "Open Settings to choose a frame or Plain look, set Depth to On Desktop or Floating, and lock its position once placed." }
-        ]
-      },
-      {
-        id: "battery-and-motion",
-        title: "MacBook battery life, Reduce Motion, and fullscreen hiding",
-        paragraphs: [
-          "Muted local video widgets in Arras automatically pause when hidden, when fully covered by another application window, and whenever macOS Low Power Mode is active.",
-          "To keep your workspace distraction-free during presentations or video calls, enable automatic fullscreen hiding and conferencing-app hiding in Settings → Privacy. Arras also respects macOS Reduce Motion for interface transitions and slideshow crossfades."
+          "Add five or six photos and choose the Print look. Tilt each one a few degrees, some left and some right, and let the edges overlap. Style one, then use Copy Appearance for the others."
         ],
         links: [
-          { href: "/guides/mac-desktop-collage", label: "Build an editable desktop collage" },
-          { href: "/guides/best-mac-desktop-photo-widget-apps", label: "Compare Mac photo widget apps" }
+          { href: "/guides/polaroid-photo-widget-mac-desktop", label: "Make Polaroid-style prints" }
+        ]
+      },
+      {
+        id: "one-color",
+        title: "3. One color",
+        paragraphs: [
+          "Take a color from your wallpaper and only use photos that have it too. Warm Paper mats work with beige, brown and green. Dark Mat works with night skies and black and white pictures."
+        ]
+      },
+      {
+        id: "calendar",
+        title: "4. Photos beside your calendar",
+        paragraphs: [
+          "Control-click the desktop, choose Edit Widgets and add Calendar and Weather from macOS. Put one Arras photo next to them and match its height. Apple’s widgets can fade to gray while you work. To keep their color, open System Settings → Desktop & Dock and set Dim widgets on desktop to Never."
+        ],
+        links: [
+          { href: "/guides/fix-mac-desktop-photo-widget-black-and-white", label: "Keep widgets in color" }
+        ]
+      },
+      {
+        id: "slideshow",
+        title: "5. A frame that changes",
+        paragraphs: [
+          "Link a Finder folder or a Photos album and let one frame rotate through it. Choose Fixed sizing so the frame stays put when the picture changes. A slow pace is easier to live with."
+        ],
+        links: [
+          { href: "/guides/mac-desktop-slideshow-from-finder-folder", label: "Play a folder as a slideshow" }
+        ]
+      },
+      {
+        id: "season",
+        title: "6. Something for the season",
+        figure: scene("spring-petals-mac-desktop", "Pink petals drifting across framed photos on a MacBook", "Petals for spring."),
+        paragraphs: [
+          "Snow can settle on your frames in winter, and leaves in autumn. Snow is free through January 7, 2027. The other decorations are part of Arras Pro."
+        ],
+        links: [
+          { href: "/guides/snow-on-mac-desktop", label: "Make it snow" }
+        ]
+      },
+      {
+        id: "keep-it",
+        title: "Keep the look you like",
+        paragraphs: [
+          "Save the arrangement under Setups before you try another one, and switch back whenever you want. To hide personal photos on calls, open Settings → Privacy."
+        ],
+        links: [
+          { href: "/mac-desktop-customization", label: "The full desktop customization guide" },
+          { href: "/guides/make-mac-widgets-transparent", label: "Make widgets clear or tinted" },
+          { href: "/guides/macbook-neo-widget-ideas", label: "Ideas for the MacBook Neo" }
+        ]
+      }
+    ]
+  },
+  "desktop-pets-for-mac": {
+    title: "Desktop Pets for Mac: Put Your Own on Screen",
+    description: "Put your own dog or cat on your Mac desktop as a sticker with googly eyes, free. Plus seven animated desktop pet apps and what each one needs.",
+    published: "2026-12-31",
+    updated: "2027-01-01",
+    ...scene("dog-sticker-above-windows", "A golden retriever sticker sitting on top of an open window on a Mac", "Your own dog as a desktop pet, made with Arras."),
+    quickAnswer: "The best desktop pet is the one you already have. Cut your dog or cat out of a photo with Finder’s Remove Background, then drag the picture onto Arras, which is free. Your pet sits on the desktop or on top of your windows. For an animated character, Dockitty, Macopet and Pets Therapy are free to download.",
+    howToName: "How to put your own pet on a Mac desktop",
+    sections: [
+      {
+        id: "your-own",
+        title: "Put your own pet on the desktop",
+        paragraphs: ["Any clear photo works. One where your pet is sitting, with the whole body in view, looks best on a window. Arras is a free photo widget app for Mac, and we make it."],
+        steps: [
+          { name: "Cut out your pet", text: "In Finder, Control-click the photo and choose Quick Actions → Remove Background. Finder saves a PNG next to the original." },
+          { name: "Add it to the desktop", text: "Drag the PNG onto the Arras menu bar icon." },
+          { name: "Place it", text: "Drag your pet to a corner and resize it. Set Depth to Floating to sit it on top of your windows." }
+        ],
+        links: [{ href: "/guides/stickers-on-mac-desktop", label: "More ways to make stickers" }]
+      },
+      {
+        id: "eyes",
+        title: "Give it googly eyes",
+        paragraphs: ["Turn on Googly Eyes for the photo and your pet watches your pointer. The eyes wobble when you pick the picture up. The Classic pair is free."],
+        figure: scene("pets-googly-eyes-mac", "Pet photos wearing googly eyes on a Mac desktop", "Every pet looks at your pointer."),
+        links: [{ href: "/guides/googly-eyes-on-mac", label: "Try the eyes on a sample photo" }]
+      },
+      {
+        id: "gif",
+        title: "Use an animated GIF",
+        paragraphs: ["If you have a GIF of a walking cat or a bouncing slime, drop it on the Arras menu bar icon. It plays on the desktop with a transparent background if the file has one."],
+        links: [{ href: "/guides/animated-gif-and-video-on-mac-desktop", label: "Put a GIF on your Mac desktop" }]
+      },
+      {
+        id: "list",
+        title: "Seven animated pet apps",
+        paragraphs: ["These apps bring a pet of their own. The details come from each app’s Mac App Store page on December 31, 2026. All seven are free to download."],
+        table: {
+          head: ["App", "The pet", "Needs", "Paid extras"],
+          rows: [
+            [{ href: "https://apps.apple.com/app/id6743999434", label: "Dockitty" }, "A cat that lives in your Dock", "macOS 14.6", "Yes"],
+            [{ href: "https://apps.apple.com/app/id6830164265", label: "Macopet" }, "A dachshund that lives along the bottom of the screen and on your windows", "macOS 13", "Yes"],
+            [{ href: "https://apps.apple.com/app/id1575542220", label: "Pets Therapy" }, "Pixel animals that walk along your windows, from more than 100 kinds", "macOS 12", "Yes"],
+            [{ href: "https://apps.apple.com/app/id6760296752", label: "Wandow" }, "A dog that sits at the edge of the screen and reacts to your pointer", "macOS 15.5", "Yes"],
+            [{ href: "https://apps.apple.com/app/id6754293545", label: "Sheepo Desktop" }, "Sheep you collect by finishing focus sessions and breaks", "macOS 13.1", "None listed"],
+            [{ href: "https://apps.apple.com/app/id6822832831", label: "Nuzzle" }, "A pixel pet in the menu bar that pops out for short visits", "macOS 14", "None listed"],
+            [{ href: "https://apps.apple.com/app/id6813994296", label: "Pibochi" }, "A menu bar pet that grows as you use your Mac", "macOS 14", "Yes"]
+          ]
+        }
+      },
+      {
+        id: "choose",
+        title: "Which kind to pick",
+        paragraphs: [
+          "A sticker of your own pet stays where you put it, so it works on a small screen and during a meeting. A pet that walks over your windows is fun for an afternoon and harder to work beside.",
+          "Anything that moves all day uses some battery. If your MacBook runs down faster than usual, quit the animated pet when you’re unplugged."
+        ]
+      }
+    ]
+  },
+  "macbook-neo-widget-ideas": {
+    title: "MacBook Neo Widget Ideas for a Small Screen",
+    description: "Five desktop layouts for the 13-inch MacBook Neo, with colors for silver, blush, citrus and indigo and a wallpaper size that fits exactly.",
+    published: "2026-12-31",
+    updated: "2027-01-01",
+    ...scene("macbook-neo-colors", "Four MacBooks in silver, blush, citrus and indigo, each with photos that match its color", "Photos matched to the four MacBook Neo colors."),
+    quickAnswer: "The MacBook Neo has a 13-inch, 2408 × 1506 screen, so two or three widgets are plenty. Put a photo and your calendar down one side, match them to your Mac’s color, and leave the middle clear for windows.",
+    sections: [
+      {
+        id: "room",
+        title: "Make some room first",
+        paragraphs: [
+          "Open System Settings → Desktop & Dock and turn on Automatically hide and show the Dock. Then Control-click the desktop and choose Use Stacks, which sorts loose files into a few neat piles.",
+          "Keep widgets to one side. macOS stacks your files on the right, so the left edge is usually the easiest place."
+        ]
+      },
+      {
+        id: "one-column",
+        title: "1. One tidy column",
+        figure: scene("macbook-neo-one-column", "A calendar, the weather and one framed photo in a single column", "Everything on the left, the rest of the screen free."),
+        paragraphs: ["Add a small Calendar widget and a small Weather widget from Edit Widgets. Put one portrait photo under them and make it the same width. It reads as a single strip and leaves most of the screen free."],
+        links: [{ href: "/guides/how-to-add-photo-widgets-on-macbook", label: "Add a photo widget" }]
+      },
+      {
+        id: "match-color",
+        title: "2. Match your MacBook",
+        paragraphs: ["Pick photos that pick up the color of the lid, then use the same shade behind them."],
+        table: {
+          head: ["Your Neo", "Photos that suit it", "Background"],
+          rows: [
+            ["Silver", "Black and white, snow, city streets", "White or pale gray"],
+            ["Blush", "Sunsets, flowers, skin tones", "Warm pink or cream"],
+            ["Citrus", "Lemons, summer grass, yellow doors", "Soft yellow or white"],
+            ["Indigo", "Night skies, the sea, dusk", "Deep blue or black"]
+          ]
+        }
+      },
+      {
+        id: "prints",
+        title: "3. A few instant prints",
+        figure: scene("macbook-neo-prints", "Three instant prints overlapping in the corner of a MacBook with a dusk wallpaper", "Three prints, each tilted a little."),
+        paragraphs: ["Three small prints with a slight tilt look good in the top corner. In Arras, choose the Print look, tilt each one a few degrees and let the edges overlap."],
+        links: [{ href: "/guides/polaroid-photo-widget-mac-desktop", label: "Make Polaroid-style prints" }]
+      },
+      {
+        id: "wallpaper",
+        title: "4. A collage that fits the screen",
+        paragraphs: ["If you’d rather have no widgets at all, put the photos in the wallpaper. Our collage maker has a MacBook Neo size, and an option that leaves room for your desktop icons."],
+        links: [{ href: "/macbook-collage-maker", label: "Make a MacBook Neo collage wallpaper" }]
+      },
+      {
+        id: "study",
+        title: "5. One desktop for class, one for home",
+        paragraphs: ["Keep Reminders, Calendar and one calm photo for class. Fill the desktop with friends and trips for the evening. In Arras you can save each arrangement as a Setup and switch from the menu bar."]
+      },
+      {
+        id: "apps",
+        title: "Which apps to use",
+        paragraphs: ["Calendar, Weather, Reminders and Clock widgets come with macOS. Arras adds photos in their own shape, frames, collages and slideshows. It’s free on the Mac App Store, and it runs on the MacBook Neo and any other Mac with macOS 14 or later."],
+        links: [
+          { href: "/guides/aesthetic-macbook-widgets", label: "Six aesthetic MacBook layouts" },
+          { href: "/guides/make-mac-widgets-transparent", label: "Make widgets clear or tinted" }
         ]
       }
     ]
@@ -222,10 +668,8 @@ export const guides = {
   "mac-desktop-slideshow-from-finder-folder": {
     title: "Play a Finder Folder as a Slideshow on Mac",
     description: "Select photos in Finder and press Option-Command-Y for a quick slideshow, or keep a folder playing on your Mac desktop while you work.",
-    updated: "2026-12-29",
-    shot: { src: "/puremac/arras/2.6/mac-slides.webp", width: 1280, height: 1060 },
-    alt: "Slideshow timing, order and size controls in Arras on a Mac",
-    caption: "Choose the order, the pace and the sizing for each slideshow.",
+    updated: "2027-01-01",
+    ...scene("folder-slideshow-mac", "A framed mountain photo with four more photos waiting behind it", "One frame on your desktop plays through the whole folder."),
     quickAnswer: "Select the photos in Finder and press Option-Command-Y to play them as a Quick Look slideshow. It closes when you’re done looking. To keep a folder playing on your desktop while you work, link it to a slideshow in Arras.",
     howToName: "How to make a Mac desktop slideshow from a Finder folder",
     sections: [
@@ -264,340 +708,44 @@ export const guides = {
       }
     ]
   },
-  "single-photo-on-mac-desktop-without-album": {
-    title: "Pin a Picture to Your Mac Desktop, No Album",
-    description: "Pin one picture to your Mac desktop straight from Finder or the clipboard. You don’t need to make a one-photo album in Apple Photos.",
-    updated: "2026-12-31",
-    image: "collages",
-    alt: "Individual uncropped desktop photo widgets styled with frames and mats on macOS",
-    caption: "Place any single photo directly from Finder, Photos, or your clipboard with zero album workarounds.",
-    quickAnswer: "Apple’s built-in Photos widget requires creating a dedicated one-photo album in Apple Photos. With Arras, drop any single image from Finder onto the menu bar icon, or paste it straight from your clipboard, to pin it uncropped on your desktop.",
-    howToName: "How to put a single photo on a Mac desktop without an Apple Photos album",
-    sections: [
-      {
-        id: "no-album-workaround",
-        title: "Skip making an album for one picture",
-        paragraphs: [
-          "Apple’s built-in macOS Photos widget has no file picker and no option to select one individual image. To show a single picture with Apple’s widget, you have to import it into Apple Photos, create a dedicated one-photo album, and point the widget to that album. Even after all that, macOS still crops it into a rigid square or rectangular WidgetKit box and dims it to monochrome when another app is active.",
-          "With Arras, you can place any individual JPEG, PNG, HEIC, TIFF, WebP, or GIF straight onto your desktop without touching Apple Photos at all."
-        ],
-        steps: [
-          { name: "Drop or paste your single image", text: "Drag any photo from Finder onto the Arras menu bar icon, use Add → Add Photos or Videos, or enable Paste as Widget in Settings to place a copied image directly from your clipboard." },
-          { name: "Place and resize at true proportions", text: "Drag the photo into position and resize from any corner while keeping its original aspect ratio intact." },
-          { name: "Style and lock the widget", text: "Pick a look in Appearance (Plain, Thin Frame, Print, Soft Shadow, Dark Mat, or Warm Paper) and lock its position so stray clicks never move it." }
-        ]
-      },
-      {
-        id: "style-and-lock",
-        title: "Frame it, place it, and lock it in place",
-        paragraphs: [
-          "Fine-tune mat width, corner radius, border stroke, shadow, opacity, or subtle tilt (−12° to +12°) right from Appearance controls. Choose Behind Icons, On Desktop, Above Widgets, or Floating depending on whether the photo should live beside your files or stay visible above your open windows.",
-          "Right-click the widget to lock its position so it stays anchored across macOS restarts and display reconnects."
-        ]
-      },
-      {
-        id: "replace-and-backup",
-        title: "Swap the photo later without redoing your layout",
-        paragraphs: [
-          "Arras copies your imported photo into its local library on your Mac, so moving, renaming, or tidying up the original file in Finder never leaves a broken desktop widget. When you want a fresh picture in the exact same spot, open Photo Tools → Replace Image to swap the photo while preserving your frame, size, mat, and screen coordinates.",
-          "If you ever want to reuse the same frame look on a second picture, click Copy Appearance instead of recreating your settings by hand."
-        ],
-        links: [
-          { href: "/guides/photo-on-mac-desktop-without-cropping", label: "Put a photo on Mac without cropping" },
-          { href: "/guides/how-to-add-photo-widgets-on-macbook", label: "Add & edit photo widgets on MacBook" }
-        ]
-      }
-    ]
-  },
-  "pin-transparent-png-screenshot-or-pdf-on-mac-desktop": {
-    title: "Pin a PNG, Screenshot or PDF to Your Mac Desktop",
-    description: "Place transparent PNG stickers, one-time screen-region captures, or imported PDF pages directly on your Mac desktop or floating above apps.",
-    updated: "2026-12-03",
-    image: "appearance",
-    alt: "Custom shaped and borderless Mac desktop image widgets arranged on macOS",
-    caption: "Pin transparent PNGs with alpha preserved, quick screen snips, or reference PDF pages anywhere on your Mac.",
-    quickAnswer: "Drop any transparent PNG onto Arras’s menu bar icon with the Plain look to keep its cutout alpha channel on your wallpaper. For screenshots or PDF pages, enable Capture Screen Region, Add PDF Page, and Paste as Widget in Settings → General → Menu bar.",
-    howToName: "How to pin a transparent PNG, screenshot, or PDF page on a Mac desktop",
-    sections: [
-      {
-        id: "transparent-png",
-        title: "Transparent PNG stickers with full alpha preservation",
-        paragraphs: [
-          "Most desktop photo widgets flatten images onto an opaque white or gray card, which spoils stickers, logos and cutouts. Arras preserves full PNG alpha transparency on import so cutouts sit directly on your wallpaper, or float cleanly above your editor—with zero boxy background.",
-          "Choose the Plain look in Appearance with no mat or border, then adjust opacity or slight tilt if you want a subtle graphic accent beside your desktop icons."
-        ]
-      },
-      {
-        id: "screenshot-and-pdf",
-        title: "Capture a screen region or import a PDF page",
-        paragraphs: [
-          "When you need to pin a chart, receipt, color palette, keyboard-shortcut cheat sheet, or architecture diagram from a PDF, you do not have to export a temporary PNG first:"
-        ],
-        steps: [
-          { name: "Enable menu bar capture commands", text: "Open Settings → General → Menu bar in Arras and turn on Capture Screen Region, Add PDF Page, and Paste as Widget." },
-          { name: "Capture or pick your page", text: "Choose Add → Capture Screen Region to snip any area of your screen, or Add → Add PDF Page to select a specific page from a local PDF." },
-          { name: "Float and annotate non-destructively", text: "Set Depth to Floating so the snip or PDF stays above your browser or code editor, and use Tools → Reference Tools to crop, rotate, flip, check grayscale values, or attach a note and source link." }
-        ]
-      },
-      {
-        id: "permissions-and-cleanup",
-        title: "Minimal permissions and easy cleanup",
-        paragraphs: [
-          "Importing transparent PNGs, pasted clipboard images, and local PDF pages requires neither Screen Recording nor Full Disk Access. macOS only asks for Screen Recording permission if you use the optional Capture Screen Region command, and Arras never records your screen continuously.",
-          "When a temporary reference is no longer needed, dismiss it from the menu bar or Settings, or keep separate setups for work references and personal desktop art so you can clear your screen in one click before a presentation."
-        ],
-        links: [
-          { href: "/guides/reference-images-on-mac-desktop", label: "Pin floating reference images on Mac" },
-          { href: "/vs/screenfloat", label: "Compare Arras vs ScreenFloat 2" }
-        ]
-      }
-    ]
-  },
-  "best-mac-desktop-photo-widget-apps": {
-    title: "Best Photo Widget Apps for Mac, Compared (2026)",
-    description: "Apple’s Photos widget, Arras, Photo Widget, Smart Photo Widget, WidgetWall and PureRef compared: what each does best, what it costs and who it suits.",
-    updated: "2026-12-31",
-    shot: { src: "/puremac/arras/2.6/mac-desktop.webp", width: 1440, height: 900 },
-    alt: "A Mac desktop with photos in walnut, gallery white and brass frames, instant prints, a stamp and a dog sticker",
-    caption: "Arras on a Mac desktop. Every photo keeps its own shape and frame.",
-    quickAnswer: "For an album in the macOS widget grid, use Apple’s Photos widget. For photos in their own shape, collages and Finder folders, use Arras, which is free. For clocks and calendars alongside photos, look at WidgetWall. For a large zoomable reference board, use PureRef.",
-    sections: [
-      {
-        id: "quick-pick",
-        title: "Which Mac photo widget app fits your setup?",
-        paragraphs: [
-          "The best Mac desktop photo widget app depends on what you actually want on your screen: a picture inside Apple’s system widget grid, an all-in-one utility dashboard, a zoomable artist canvas, or uncropped photos and editable collages directly on your wallpaper.",
-          "Apple’s built-in Photos widget is free and pre-installed on macOS Sonoma and later for rotating an Apple Photos album inside the WidgetKit grid. Photo Widget by Sindre Sorhus is a clean, lightweight WidgetKit app for single photos and albums across Apple Silicon Mac, iPhone, iPad, and Vision Pro. Smart Photo Widget adds automatic subject framing, date overlays, and filters for photo collections.",
-          "If you run an Intel Mac, keep photos in regular Finder folders rather than Apple Photos, or want tall portraits and wide panoramas to keep their true proportions without cropping, you will quickly run into WidgetKit’s system limits and need a native AppKit desktop app."
-        ],
-        table: {
-          head: ["App", "Best for", "Price"],
-          rows: [
-            ["Photos widget by Apple", "An album in the widget grid", "Included with macOS"],
-            ["Arras", "Photos in their own shape, collages and folder slideshows", "Free. Arras Pro is an optional one-time purchase"],
-            ["Photo Widget", "A single photo or album in a system widget", "US$6 once. Needs macOS 26 and Apple silicon"],
-            ["Smart Photo Widget", "Automatic framing and date overlays", "Free to download. Premium is US$2.99 a year or US$14.99 once"],
-            ["WidgetWall", "Photos beside clocks, notes and games", "Free to start. Premium from US$1.99 a month"],
-            ["PureRef", "Large reference boards for artists", "Choose what you pay for personal use"]
-          ]
-        }
-      },
-      {
-        id: "free",
-        title: "Which ones are free?",
-        paragraphs: [
-          "Apple’s Photos widget and Arras are free to keep using. WidgetWall and Smart Photo Widget are free to download and sell more inside the app. We checked these prices on the US App Store and the makers’ websites on December 31, 2026."
-        ]
-      },
-      {
-        id: "beyond-grid",
-        title: "When you outgrow macOS’s fixed widget grid",
-        paragraphs: [
-          "Every WidgetKit photo app, including Apple’s own Photos widget, shares three macOS platform constraints: fixed Small, Medium, or Large rectangular aspect ratios that crop non-matching images, desktop-only placement behind all open app windows (often dimmed to monochrome when an app is active), and static timeline snapshots that cannot animate GIFs, loop videos, or host live multi-photo collages.",
-          "WidgetWall is a strong choice if you want a broad desktop suite with clocks, timers, notes, and calendars alongside photos. Cozy focuses on curated aesthetic theme packs with matching wallpapers and folder icons. PureRef is the cross-platform standard for illustrators and 3D artists who need a dedicated zoomable infinite reference canvas across Mac, Windows, and Linux.",
-          "Arras is built specifically for Mac users who want uncropped photos at their true aspect ratio, editable desktop collages with independent member resizing, linked Finder folder and Photos album slideshows, transparent PNGs, animated GIFs and muted videos, and optional Floating references—running natively on both Apple Silicon and Intel Macs (macOS 14+)."
-        ]
-      },
-      {
-        id: "pricing-and-privacy",
-        title: "Pricing models, open-source trust, and local photo privacy",
-        paragraphs: [
-          "Before installing a desktop widget app that reads your personal photos, check two things: how it charges and where your images live. Several popular cross-device widget suites rely on recurring subscriptions or in-app pack unlocks, and some require cloud accounts.",
-          "Arras stores photos locally unless you turn on private iCloud sync. It has no account or advertising. It is free on the Mac App Store as Arras: Photo Widgets: a sandboxed app that collects no data, with its source code open under the MIT License on GitHub. Everything Arras already did stays free. Arras Pro is optional, a one-time purchase that adds Desktop Decorations, Film Lab, Hanging Frames, Frame Materials and Googly Eyes styles. No subscription is involved."
-        ],
-        links: [
-          { href: "/security", label: "Read Arras security, privacy & notarization" },
-          { href: "/guides/how-to-add-photo-widgets-on-macbook", label: "Step-by-step MacBook setup guide" }
-        ]
-      },
-      {
-        id: "next-steps",
-        title: "Compare specific apps side by side",
-        paragraphs: [
-          "Every head-to-head comparison below includes a feature table, primary vendor sources, and a direct note on when the other app is the better choice for your workflow:"
-        ],
-        links: [
-          { href: "/vs/apple-photos-widget", label: "Arras vs Apple Photos Widget" },
-          { href: "/vs/photo-widget-sindre-sorhus", label: "Arras vs Sindre Sorhus Photo Widget" },
-          { href: "/vs/smart-photo-widget", label: "Arras vs Smart Photo Widget" },
-          { href: "/vs/widgetwall", label: "Arras vs WidgetWall" },
-          { href: "/vs/pureref", label: "Arras vs PureRef" },
-          { href: "/vs/cozy", label: "Arras vs Cozy" },
-          { href: "/vs/color-widgets", label: "Arras vs Color Widgets" },
-          { href: "/vs/photostickies", label: "Arras vs PhotoStickies" },
-          { href: "/vs/screenfloat", label: "Arras vs ScreenFloat 2" },
-          { href: "/vs/apple-freeform", label: "Arras vs Apple Freeform" }
-        ]
-      }
-    ]
-  },
-  "how-to-add-photo-widgets-on-macbook": {
-    title: "Add, Change or Remove a Photo Widget on Mac",
-    description: "Add a photo widget to your Mac or MacBook desktop, choose its album, change or resize it, remove it, and fix one that looks gray or is missing.",
-    updated: "2026-12-31",
-    image: "collages",
-    alt: "Photo widgets and editable collages arranged on a MacBook desktop using Arras",
-    caption: "Arras photo widgets and editable collages on a MacBook desktop. Each photo keeps its own shape.",
-    quickAnswer: "Control-click the desktop, choose Edit Widgets, search for Photos and drag the Album widget onto the desktop. To choose its album, Control-click the widget and choose Edit “Photos”. To remove it, open Edit Widgets again and click the widget’s Remove button. Apple’s widget crops photos to fixed sizes. To show one whole picture straight from Finder, use a photo widget app such as Arras, which is free.",
-    howToName: "How to add a photo widget on Mac and MacBook",
-    sections: [
-      {
-        id: "built-in-method",
-        title: "Add Apple’s Photos widget",
-        paragraphs: [
-          "Photos comes with macOS Sonoma and later. It suits an album you already keep in Apple Photos, lined up beside Calendar or Weather."
-        ],
-        steps: [
-          { name: "Open the widget gallery", text: "Control-click the desktop wallpaper (two-finger tap on a trackpad) and choose Edit Widgets." },
-          { name: "Place a Photos widget", text: "Search for Photos and drag Album onto the desktop to choose what it shows. Featured picks photos for you." },
-          { name: "Choose the album", text: "Control-click the widget, choose Edit “Photos”, and pick the album it should show." }
-        ]
-      },
-      {
-        id: "change-photo",
-        title: "Change the photo or album",
-        paragraphs: [
-          "For Apple’s widget, Control-click it, choose Edit “Photos” and select another album. It works from your Photos library, so to keep one particular picture on screen, make an album with only that photo in it.",
-          "In Arras, right-click the menu bar icon, open the photo’s submenu and choose Replace Image…. The new picture takes over the same spot, size and frame."
-        ],
-        links: [
-          { href: "/guides/change-photo-widget-on-mac", label: "No option to edit the widget? Here’s why" }
-        ]
-      },
-      {
-        id: "edit-or-resize",
-        title: "Resize a photo widget",
-        paragraphs: [
-          "Control-click Apple’s widget and choose a different size. The sizes are fixed, and photos are cropped to fit them.",
-          "An Arras photo resizes freely. Drag any corner and it keeps its proportions, so a portrait stays tall and a panorama stays wide."
-        ]
-      },
-      {
-        id: "remove",
-        title: "Remove a photo widget",
-        paragraphs: [
-          "Control-click the wallpaper, choose Edit Widgets, then click the Remove button on the widget. To hide every widget for now, open System Settings → Desktop & Dock → Widgets and turn off Show Widgets: On Desktop.",
-          "To remove an Arras photo, right-click it and choose Remove. Your original file stays where it is."
-        ]
-      },
-      {
-        id: "not-working",
-        title: "Photo widget not working?",
-        paragraphs: [
-          "It turned gray or black and white. In System Settings → Desktop & Dock → Widgets, set Dim widgets on desktop to Never. On macOS 27 you can also Control-click the widget, choose Edit “Photos” and turn on Always Display In Full Color.",
-          "It disappeared. In the same place, check that Show Widgets: On Desktop is on.",
-          "It shows the wrong pictures or a blank tile. Open Photos and check that the album still exists and its pictures have downloaded, then choose the album again with Edit “Photos”."
-        ],
-        links: [
-          { href: "/guides/fix-mac-desktop-photo-widget-black-and-white", label: "More on black and white widgets" }
-        ]
-      },
-      {
-        id: "arras-method",
-        title: "Add an uncropped photo from Finder",
-        paragraphs: [
-          "Arras puts a single picture on your desktop in its own shape. It doesn’t need an album or an account, and it’s free on the Mac App Store."
-        ],
-        steps: [
-          { name: "Install Arras", text: "Get Arras from the Mac App Store and open it. Its icon appears in the menu bar." },
-          { name: "Add a picture", text: "Drag a JPEG, PNG, HEIC, WebP or GIF onto the menu bar icon, or choose Add → Add Photos or Videos." },
-          { name: "Place it", text: "Drag the photo where you want it and resize it from a corner. Choose a frame in Appearance, or leave it plain." }
-        ],
-        links: [
-          { href: "/guides/mac-desktop-slideshow-from-finder-folder", label: "Turn a Finder folder into a slideshow" }
-        ]
-      },
-      {
-        id: "macbook-tips",
-        title: "On a MacBook with an external display",
-        paragraphs: [
-          "Arras remembers where each photo sits on each display. Unplug the monitor and its photos hide; plug it back in and they return to the same place.",
-          "To clear photos away during calls or in full-screen apps, open Settings → Privacy in Arras."
-        ],
-        links: [
-          { href: "/guides/best-mac-desktop-photo-widget-apps", label: "Compare Mac photo widget apps" },
-          { href: "/support", label: "Get setup help" }
-        ]
-      }
-    ]
-  },
   "polaroid-photo-widget-mac-desktop": {
     title: "Polaroid-Style Photo Widgets for Mac",
-    description: "Style Mac desktop photos with instant-photo Polaroid frames, handwritten-style captions, subtle tilt, and editable photo walls using Arras.",
-    updated: "2026-12-03",
-    shot: { src: "/puremac/arras/2.6/mac-film-lab.webp", width: 1440, height: 900 },
-    alt: "Film Lab settings in Arras beside three instant prints on a Mac desktop",
-    caption: "Film Lab in Arras Pro develops instant prints. The Print look is free.",
-    quickAnswer: "Add your photos in Arras, open Appearance in Settings, and pick the Print or Warm Paper look (or White Polaroid for a collage). Add a subtle −4° to +5° tilt and a short caption, then use Copy Appearance to match every print in one click.",
-    howToName: "How to add Polaroid photo widgets to your Mac desktop",
+    description: "Turn photos into instant prints on your Mac desktop, with white borders, handwritten captions and a little tilt. Free with Arras.",
+    updated: "2027-01-01",
+    ...scene("instant-prints-mac", "A cat photo as a classic, square and wide instant print, expired film, a half-frame pair and a photo-booth strip", "Film stocks in Film Lab. The Print look is always free."),
+    quickAnswer: "Add your photos in Arras and choose the Print look for a white border like an instant photo. Tilt each one a few degrees and let the edges overlap. Print is free. Film Lab adds film colors, slow developing and handwritten captions.",
+    howToName: "How to make Polaroid-style photos on a Mac desktop",
     sections: [
       {
         id: "polaroid-look",
-        title: "Give any photo an instant print frame",
-        paragraphs: [
-          "Instant-photo borders look best when the proportions of the photograph stay intact instead of being squeezed into a rigid system widget box. Arras lets you frame portraits, squares, and wide prints with a crisp paper mat and soft two-layer drop shadow that sits naturally over your wallpaper."
-        ],
+        title: "Make a print",
+        paragraphs: ["You can do this with any photo, tall, square or wide."],
         steps: [
-          { name: "Import your favorite photos", text: "Drag one or more pictures from Finder onto the Arras menu bar icon, or choose Add → Add Photos or Videos." },
-          { name: "Pick a Polaroid paper look", text: "Open Appearance in Arras Settings and choose Print or Warm Paper for standalone frames, or start with White Polaroid inside an editable collage." },
-          { name: "Dial in mat width, shadow, and tilt", text: "Adjust the mat width, corner radius, border stroke, and a subtle tilt between −4° and +5° (Arras supports −12° to +12°) so the cluster feels like real prints pinned beside your workspace." }
+          { name: "Add your photos", text: "Drag one or more from Finder onto the Arras menu bar icon." },
+          { name: "Choose Print", text: "Open the photo’s Style tab and choose Print. Warm Paper gives a softer, cream-colored edge." },
+          { name: "Tilt it", text: "Three or four degrees is enough. Lean some left and some right." },
+          { name: "Match the rest", text: "Use Copy Appearance on the first print, then paste it onto the others." }
+        ]
+      },
+      {
+        id: "film",
+        title: "Use real film colors",
+        paragraphs: [
+          "Film Lab has six stocks, from a clean classic print to expired film with a warm leak of light. Set a photo to develop over a minute, or leave it overnight and see it in the morning. Shake the print by dragging it and it develops faster.",
+          "Classic Instant is free right now. The other five are part of Arras Pro."
         ]
       },
       {
         id: "captions-and-wall",
-        title: "Add captions and group prints into an editable photo wall",
+        title: "Build a wall of prints",
+        figure: scene("macbook-neo-prints", "Three captioned instant prints on a MacBook with a dusk wallpaper", "Short captions, small tilts."),
         paragraphs: [
-          "Drag one Polaroid photo onto another to form a live editable collage, then add a collage caption or place free-standing text labels with custom fonts for dates, trips, or short notes. Unlike flattened collage images, every print inside the wall stays individually movable and resizable.",
-          "Use Copy Appearance to apply your Polaroid mat, shadow, and border style to every photo in one click without replacing their images or placement. When you finish arranging your photo wall, save it in Setups (or export a portable .arras backup) so you can switch to a minimalist work desktop for calls and restore your Polaroid wall right after."
+          "Five or six prints make a wall. Overlap the corners, leave one straight and keep captions short: a place, a date, a name.",
+          "Drag one print onto another to group them so they move together. Save the wall under Setups, and you can clear the desktop for a call and bring it back afterwards."
         ],
         links: [
-          { href: "/guides/mac-desktop-collage", label: "Build an editable Mac desktop collage" },
-          { href: "/vs/cozy", label: "Compare Arras vs Cozy for aesthetic Mac setups" }
-        ]
-      }
-    ]
-  },
-  "open-pur-file-on-mac": {
-    title: "Open a PureRef .pur File on Mac",
-    description: "Open a .pur board with PureRef for Mac, or bring its embedded PNG and JPEG pictures into an Arras board. What each one keeps, and what it leaves out.",
-    updated: "2026-12-29",
-    image: "appearance",
-    alt: "Independently shaped photo references and transparent collages on a real Mac desktop",
-    caption: "Reference pictures placed on a Mac desktop with Arras.",
-    quickAnswer: "A .pur file is a PureRef board, so PureRef for Mac opens it complete, with its layout and notes. Arras Pro with Reference can import the PNG and JPEG pictures stored inside a .pur file onto a board of its own. It doesn’t import the layout, drawings or text notes.",
-    howToName: "How to import pictures from a .pur file into Arras",
-    sections: [
-      {
-        id: "pureref",
-        title: "Open the whole board in PureRef",
-        paragraphs: [
-          "If you need the board exactly as it was arranged, install PureRef for Mac and open the file there. It is the only one of the two that reads the layout, drawings and notes, or that can save changes back to the .pur file."
-        ]
-      },
-      {
-        id: "arras",
-        title: "Bring the pictures into Arras",
-        paragraphs: [
-          "Use this when you want the pictures more than the arrangement: to float them above your drawing app, check their values or keep some on the desktop. Boards and .pur import need Arras Pro with Reference, a one-time purchase."
-        ],
-        steps: [
-          { name: "Make a board", text: "In Arras, open Reference and choose New Board…." },
-          { name: "Choose the file", text: "Select the .pur file. Arras copies out the PNG and JPEG pictures stored inside it." },
-          { name: "Float it", text: "Choose Float Board to keep the set above your drawing app, or open one picture in Study Window." }
-        ],
-        links: [
-          { href: "/reference", label: "See Reference for artists" },
-          { href: "/pro", label: "Compare what’s free and what’s paid" }
-        ]
-      },
-      {
-        id: "limits",
-        title: "If some pictures are missing",
-        paragraphs: [
-          "Arras only finds pictures saved inside the file as PNG or JPEG. A board holds up to 200 pictures. Your .pur file is never changed, so you can always go back to PureRef."
-        ],
-        links: [
-          { href: "/vs/pureref", label: "Compare Arras and PureRef" }
+          { href: "/guides/photo-frames-for-mac-desktop", label: "Wood, brass and white frames" },
+          { href: "/guides/mac-desktop-collage", label: "Make a desktop collage" }
         ]
       }
     ]
@@ -666,66 +814,12 @@ export const guides = {
       }
     ]
   },
-  "snow-on-mac-desktop": {
-    title: "Make It Snow on Your Mac Desktop",
-    description: "Let snow fall on your Mac desktop and settle on your photo frames. Free for everyone in Arras through January 7, 2027.",
-    published: "2026-12-31",
-    updated: "2026-12-31",
-    shot: { src: "/puremac/arras/2.6/snow.webp", width: 1440, height: 810 },
-    alt: "Snow settling along the tops of framed photos on a Mac desktop",
-    caption: "Snow collects on each frame. Pass your pointer over it to brush it off.",
-    quickAnswer: "Install Arras from the Mac App Store, open its window and choose Decorations → Snow. Snow falls across the desktop and settles on your photo frames. It’s free for everyone through January 7, 2027, and part of Arras Pro after that.",
-    howToName: "How to make it snow on a Mac desktop",
-    sections: [
-      {
-        id: "turn-on",
-        title: "Turn on the snow",
-        paragraphs: [
-          "Snow is in the Mac App Store version of Arras."
-        ],
-        steps: [
-          { name: "Get Arras", text: "Install it from the Mac App Store and add a photo or two, so the snow has somewhere to land." },
-          { name: "Open Decorations", text: "Click the menu bar icon, choose Open Arras, then click Decorations in the sidebar." },
-          { name: "Choose Snow", text: "Click Snow and use the Intensity slider to go from a few flakes to a proper snowfall." },
-          { name: "Turn it off", text: "Click Turn Off in the same place. The snow goes and your photos stay." }
-        ]
-      },
-      {
-        id: "play",
-        title: "Play with it",
-        paragraphs: [
-          "Snow builds up along the top of each frame and slowly melts. Brush it off with your pointer. Drag a photo and its snow comes along, or move the photo quickly to shake it loose."
-        ]
-      },
-      {
-        id: "battery",
-        title: "Battery and Reduce Motion",
-        paragraphs: [
-          "The snow pauses when your photos are covered by other windows. In Low Power Mode it moves less to save battery. With Reduce Motion on, it stays still."
-        ]
-      },
-      {
-        id: "other-seasons",
-        title: "Christmas lights, leaves and rain",
-        paragraphs: [
-          "Arras Pro has 11 more decorations. String lights hang from your frames in warm white or colors, and can twinkle or chase. There are Christmas baubles, New Year confetti, autumn leaves, spring petals, rain and fireflies, and sets for Diwali, Holi, Halloween and Ramadan.",
-          "Pro is one payment, with no subscription."
-        ],
-        links: [
-          { href: "/pro", label: "See every decoration" },
-          { href: "/guides/aesthetic-macbook-widgets", label: "More desktop ideas" }
-        ]
-      }
-    ]
-  },
   "stickers-on-mac-desktop": {
     title: "How to Put Stickers on Your Mac Desktop",
     description: "Put a transparent PNG on your Mac desktop, or lift your dog out of a photo and make a sticker of your own. Move, resize and tilt it anywhere.",
     published: "2026-12-31",
-    updated: "2026-12-31",
-    shot: { src: "/puremac/arras/2.6/mac-desktop.webp", width: 1440, height: 900 },
-    alt: "A dog sticker with a white edge among framed photos and a postage stamp on a Mac desktop",
-    caption: "The dog is a sticker cut out of a photo. Its neighbors are ordinary framed pictures.",
+    updated: "2027-01-01",
+    ...scene("dog-sticker-above-windows", "A golden retriever sticker with a white edge sitting on top of an open window", "A sticker cut out of an ordinary photo."),
     quickAnswer: "Drag a transparent PNG onto the Arras menu bar icon and it sits on your desktop with nothing behind it. To cut a sticker out of your own photo, open the photo’s Effects tab and choose Cutout & 3D Depth. PNG stickers are free. Cutouts are part of Arras Pro.",
     howToName: "How to put a sticker on a Mac desktop",
     sections: [
@@ -774,80 +868,356 @@ export const guides = {
       }
     ]
   },
-  "aesthetic-macbook-widgets": {
-    title: "Aesthetic MacBook Widgets: 6 Desktop Ideas",
-    description: "Six desktop ideas for a MacBook, from one quiet photo to a wall of instant prints, with the widgets and settings to copy for each.",
+  "snow-on-mac-desktop": {
+    title: "Make It Snow on Your Mac Desktop",
+    description: "Let snow fall on your Mac desktop and settle on your photo frames. Free for everyone in Arras through January 7, 2027.",
     published: "2026-12-31",
     updated: "2026-12-31",
-    shot: { src: "/puremac/arras/2.6/mac-desktop.webp", width: 1440, height: 900 },
-    alt: "Framed photos, instant prints, a stamp and a dog sticker arranged on a Mac desktop",
-    caption: "Different shapes sit together when the frames and colors repeat.",
-    quickAnswer: "Start with a plain wallpaper, pick two or three photos that share a color, and give them the same frame. macOS has the calendar and weather widgets. Arras, free on the Mac App Store, adds photos in their own shape, collages and slideshows.",
+    shot: { src: "/puremac/arras/2.6/snow.webp", width: 1440, height: 810 },
+    alt: "Snow settling along the tops of framed photos on a Mac desktop",
+    caption: "Snow collects on each frame. Pass your pointer over it to brush it off.",
+    quickAnswer: "Install Arras from the Mac App Store, open its window and choose Decorations → Snow. Snow falls across the desktop and settles on your photo frames. It’s free for everyone through January 7, 2027, and part of Arras Pro after that.",
+    howToName: "How to make it snow on a Mac desktop",
     sections: [
       {
-        id: "one-photo",
-        title: "1. One quiet photo",
+        id: "turn-on",
+        title: "Turn on the snow",
         paragraphs: [
-          "Put a single picture in a corner and leave the rest of the desktop empty. In Arras, choose Thin Frame or Soft Shadow and resize the photo until it’s about a quarter of the screen height. This one suits a small MacBook display best."
+          "Snow is in the Mac App Store version of Arras."
+        ],
+        steps: [
+          { name: "Get Arras", text: "Install it from the Mac App Store and add a photo or two, so the snow has somewhere to land." },
+          { name: "Open Decorations", text: "Click the menu bar icon, choose Open Arras, then click Decorations in the sidebar." },
+          { name: "Choose Snow", text: "Click Snow and use the Intensity slider to go from a few flakes to a proper snowfall." },
+          { name: "Turn it off", text: "Click Turn Off in the same place. The snow goes and your photos stay." }
         ]
       },
       {
-        id: "instant-prints",
-        title: "2. A wall of instant prints",
+        id: "play",
+        title: "Play with it",
         paragraphs: [
-          "Add five or six photos and choose the Print look. Tilt each one a few degrees, some left and some right, and let the edges overlap. Style one, then use Copy Appearance for the others."
+          "Snow builds up along the top of each frame and slowly melts. Brush it off with your pointer. Drag a photo and its snow comes along, or move the photo quickly to shake it loose."
+        ]
+      },
+      {
+        id: "battery",
+        title: "Battery and Reduce Motion",
+        paragraphs: [
+          "The snow pauses when your photos are covered by other windows. In Low Power Mode it moves less to save battery. With Reduce Motion on, it stays still."
+        ]
+      },
+      {
+        id: "other-seasons",
+        title: "Christmas lights, leaves and rain",
+        figure: scene("string-lights-mac-desktop", "String lights glowing along the tops of framed photos on a Mac desktop", "String lights in warm white."),
+        paragraphs: [
+          "Arras Pro has 11 more decorations. String lights hang from your frames in warm white or colors, and can twinkle or chase. There are Christmas baubles, New Year confetti, autumn leaves, spring petals, rain and fireflies, and sets for Diwali, Holi, Halloween and Ramadan.",
+          "Pro is one payment, with no subscription."
         ],
         links: [
-          { href: "/guides/polaroid-photo-widget-mac-desktop", label: "Make Polaroid-style prints" }
+          { href: "/pro", label: "See every decoration" },
+          { href: "/guides/aesthetic-macbook-widgets", label: "More desktop ideas" }
+        ]
+      }
+    ]
+  },
+  "photo-on-mac-desktop-without-cropping": {
+    title: "Put a Photo on Your Mac Desktop Without Cropping",
+    description: "Show a whole photo on your Mac desktop. Keep portraits tall and panoramas wide, as a widget over your wallpaper or as the wallpaper itself.",
+    updated: "2027-01-01",
+    ...scene("photo-widget-sizes", "A lighthouse photo trimmed to small, medium and large widget sizes, beside the whole photo in a white frame", "One photo in three fixed widget sizes, and the same photo in Arras."),
+    quickAnswer: "Install Arras free from the Mac App Store and drag a photo onto its menu bar icon. The photo sits on your desktop in its own shape, with nothing cut off, and you can resize it from any corner.",
+    howToName: "How to put a photo on a Mac desktop without cropping it",
+    sections: [
+      {
+        id: "wallpaper-vs-widget",
+        title: "Why photos get cropped",
+        paragraphs: [
+          "The photo widgets in macOS come in fixed sizes, close to square or twice as wide. Your photo is trimmed to fill the box. A tall portrait loses the most.",
+          "If you want the photo as your wallpaper, open System Settings → Wallpaper and change Fill Screen to Fit to Screen. The whole picture shows, with a plain color on either side."
         ]
       },
       {
-        id: "one-color",
-        title: "3. One color",
-        paragraphs: [
-          "Take a color from your wallpaper and only use photos that have it too. Warm Paper mats work with beige, brown and green. Dark Mat works with night skies and black and white pictures."
+        id: "add",
+        title: "Add the whole photo with Arras",
+        paragraphs: ["In Arras the frame takes the photo’s shape."],
+        steps: [
+          { name: "Add the photo", text: "Drag it from Finder onto the Arras icon in the menu bar, or choose Add → Add Photos or Videos." },
+          { name: "Move it", text: "Drag it anywhere. Hold Shift to move in a straight line, or Command to stop it snapping to other photos." },
+          { name: "Resize it", text: "Point at a corner and drag. The proportions never change." }
         ]
       },
       {
-        id: "calendar",
-        title: "4. Photos beside your calendar",
+        id: "fit",
+        title: "Slideshows and shapes",
         paragraphs: [
-          "Control-click the desktop, choose Edit Widgets and add Calendar and Weather from macOS. Put one Arras photo next to them and match its height. Apple’s widgets can fade to gray while you work. To keep their color, open System Settings → Desktop & Dock and set Dim widgets on desktop to Never."
+          "For a slideshow, choose Dynamic sizing and each picture keeps its own shape as it comes up. Fixed sizing fills one frame every time and trims to do it.",
+          "If you’d like a circle or an arch, those are there too. They’re a choice, and you can undo them."
+        ]
+      },
+      {
+        id: "place",
+        title: "Keep it where you put it",
+        paragraphs: [
+          "Lock the photo’s position so a stray click can’t move it. Set Depth to On Desktop to keep it with your files, or Floating to keep it above your windows. Arras keeps its own copy, so you can tidy up the original file without losing the photo on your desktop."
         ],
         links: [
-          { href: "/guides/fix-mac-desktop-photo-widget-black-and-white", label: "Keep widgets in color" }
+          { href: "/guides/photo-frames-for-mac-desktop", label: "Choose a frame for it" },
+          { href: "/guides/how-to-add-photo-widgets-on-macbook", label: "More about photo widgets on a MacBook" }
+        ]
+      }
+    ]
+  },
+  "reference-images-on-mac-desktop": {
+    title: "Keep an Image Always on Top on Mac",
+    description: "Float a photo, screenshot or PDF page above every window on your Mac, free with Arras. Useful for drawing references, designs and notes.",
+    updated: "2027-01-01",
+    ...scene("floating-photo-above-window-mac", "A framed parrot photo floating above an open document on a Mac", "A photo set to Floating stays above the window you’re working in."),
+    quickAnswer: "Add the picture in Arras, right-click the Arras menu bar icon, open the photo’s submenu under Widgets and choose Float Above Windows. The picture stays on top of your other apps, and typing or drawing underneath carries on as normal.",
+    howToName: "How to keep an image on top of other windows on a Mac",
+    sections: [
+      {
+        id: "float",
+        title: "Float a photo above your windows",
+        paragraphs: ["This is free, and works with as many pictures as you need."],
+        steps: [
+          { name: "Add the picture", text: "Drag it onto the Arras menu bar icon." },
+          { name: "Float it", text: "Right-click the icon, open Widgets, choose your photo and select Float Above Windows. You can also set Depth to Floating in the Arras window." },
+          { name: "Place it", text: "Drag it beside your canvas, resize it from a corner and lock its position." }
         ]
       },
       {
-        id: "slideshow",
-        title: "5. A frame that changes",
+        id: "context",
+        title: "Screenshots, PDF pages and drawing tools",
         paragraphs: [
-          "Link a Finder folder or a Photos album and let one frame rotate through it. Choose Fixed sizing so the frame stays put when the picture changes. A slow pace is easier to live with."
+          "Open Settings → General → Menu bar and turn on Paste as Widget, Capture Screen Region and Add PDF Page. Then a copied image, part of your screen or one page of a PDF can go straight onto the desktop. macOS asks for permission the first time you capture the screen.",
+          "Tools → Reference Tools can crop, turn, flip or gray a picture without changing the original. The regular grid, notan, squint, mirror, palette, measuring and timed drawing are free as well.",
+          "Arras Pro with Reference adds the Study Window, boards of up to 200 pictures, three to five values, a color picker, unit measuring, more grids and drawing classes."
         ],
-        links: [
-          { href: "/guides/mac-desktop-slideshow-from-finder-folder", label: "Play a folder as a slideshow" }
+        links: [{ href: "/reference", label: "See the drawing tools" }]
+      },
+      {
+        id: "reuse",
+        title: "Keep each project’s pictures together",
+        paragraphs: [
+          "Group a palette, a sketch and a photo into one collage and float the whole thing. Save it as a Setup, and next week you can bring that project back in one click. To keep a picture on a single desktop Space, choose Pin to this Space.",
+          "Before you share your screen, hide anything private with your shortcut. Recent screen recorders can still pick up a window that’s visible."
+        ]
+      }
+    ]
+  },
+  "fix-mac-desktop-photo-widget-black-and-white": {
+    title: "Why Mac Widgets Turn Black and White, and the Fix",
+    description: "Mac widgets fade to black and white when you click into an app. Set Dim widgets on desktop to Never in System Settings to keep them in color.",
+    updated: "2027-01-01",
+    ...scene("photo-beside-gray-widgets-mac", "Gray calendar and weather widgets beside a photo in full color while a document is open", "The calendar and weather have faded behind an open window. The Arras photo hasn’t."),
+    quickAnswer: "macOS dims desktop widgets when you click into an app. Open System Settings → Desktop & Dock → Widgets and set Dim widgets on desktop to Never. On macOS 27 the Photos widget also has its own Always Display In Full Color switch. On older versions the main setting is called Widget style, and the choice is Full-color.",
+    howToName: "How to stop Mac widgets turning black and white",
+    sections: [
+      {
+        id: "why-monochrome",
+        title: "Why your widgets lose their color",
+        paragraphs: [
+          "macOS switches desktop widgets to monochrome while an app is in front, so they blend into the wallpaper. Click the desktop and the color returns. That suits a clock. It’s less welcome on a photo of your family."
         ]
       },
       {
-        id: "season",
-        title: "6. Something for the season",
+        id: "system-settings-fix",
+        title: "Keep every widget in color",
         paragraphs: [
-          "Snow can settle on your frames in winter, and leaves in autumn. Snow is free through January 7, 2027. The other decorations are part of Arras Pro."
+          "One setting covers all desktop widgets."
         ],
-        links: [
-          { href: "/guides/snow-on-mac-desktop", label: "Make it snow" }
+        steps: [
+          { name: "Open Desktop & Dock", text: "Choose Apple menu → System Settings, then click Desktop & Dock in the sidebar." },
+          { name: "Find Widgets", text: "Scroll down to the Widgets section." },
+          { name: "Turn dimming off", text: "Set Dim widgets on desktop to Never. On older versions of macOS, set Widget style to Full-color." }
         ]
       },
       {
-        id: "keep-it",
-        title: "Keep the look you like",
+        id: "settings-explained",
+        title: "What the three choices do",
         paragraphs: [
-          "Save the arrangement under Setups before you try another one, and switch back whenever you want. To hide personal photos on calls, open Settings → Privacy."
+          "Automatically switches between monochrome and color. Always keeps widgets monochrome. Never keeps them in color. On older versions these are Automatic, Monochrome and Full-color."
+        ]
+      },
+      {
+        id: "arras-full-color",
+        title: "Keep only your photos in color",
+        paragraphs: [
+          "On macOS 27, Apple’s Photos widget can stay bright while the others fade. Control-click it, choose Edit “Photos” and turn on Always Display In Full Color.",
+          "Earlier versions have one setting for every widget. Arras photos are ordinary windows instead of macOS widgets, so they stay in color whichever setting you choose, on macOS 14 and later. They also keep their own shape instead of being cropped."
         ],
         links: [
-          { href: "/mac-desktop-customization", label: "The full desktop customization guide" },
-          { href: "/guides/make-mac-widgets-transparent", label: "Make widgets clear or tinted" },
-          { href: "/guides/macbook-neo-widget-ideas", label: "Ideas for the MacBook Neo" }
+          { href: "/guides/how-to-add-photo-widgets-on-macbook", label: "Add or change a photo widget on Mac" },
+          { href: "/vs/apple-photos-widget", label: "Compare Arras and Apple’s Photos widget" }
+        ]
+      }
+    ]
+  },
+  "animated-gif-and-video-on-mac-desktop": {
+    title: "How to Put a GIF or Video on Your Mac Desktop",
+    description: "Play a GIF, APNG or silent video on your Mac desktop, at any size and with a transparent background. Free with Arras, with steps and battery tips.",
+    updated: "2027-01-01",
+    image: "slideshow-layers",
+    alt: "A photo slideshow and a floating picture on a Mac desktop, made with Arras",
+    caption: "GIFs and videos sit on the desktop beside your still photos.",
+    quickAnswer: "Install Arras free from the Mac App Store and drag the GIF or video onto its menu bar icon. It plays on a loop on your desktop, in its own shape. Videos play without sound.",
+    howToName: "How to put a GIF or video on a Mac desktop",
+    sections: [
+      {
+        id: "add-motion",
+        title: "Add a GIF or video",
+        paragraphs: ["GIF, APNG and ordinary video files all work, and Live Photos do too."],
+        steps: [
+          { name: "Drop it in", text: "Drag the file onto the Arras menu bar icon, or choose Add → Add Photos or Videos." },
+          { name: "Place it", text: "Drag it where you want it and pull a corner to resize it." },
+          { name: "Choose a look", text: "Pick Plain for a GIF with a transparent background, or give a video a frame." }
+        ]
+      },
+      {
+        id: "why-native-fails",
+        title: "Why it doesn’t move in Apple’s widget",
+        paragraphs: [
+          "macOS widgets show a still picture that updates now and then. Put a GIF in the album for Apple’s Photos widget and you’ll see one frame of it. Arras plays the file itself."
+        ]
+      },
+      {
+        id: "battery-and-motion",
+        title: "Battery and quiet moments",
+        paragraphs: [
+          "Videos pause when they’re hidden, when a window covers them and in Low Power Mode. One short loop in a corner is easier to live with than several at once.",
+          "To hide everything during calls or in full-screen apps, open Settings → Privacy in Arras."
+        ],
+        links: [
+          { href: "/guides/desktop-pets-for-mac", label: "Put a pet on your desktop" },
+          { href: "/guides/stickers-on-mac-desktop", label: "Add stickers" },
+          { href: "/guides/mac-desktop-collage", label: "Mix GIFs and photos in a collage" }
+        ]
+      }
+    ]
+  },
+  "single-photo-on-mac-desktop-without-album": {
+    title: "Pin a Picture to Your Mac Desktop, No Album",
+    description: "Pin one picture to your Mac desktop straight from Finder or the clipboard. You don’t need to make a one-photo album in Apple Photos.",
+    updated: "2027-01-01",
+    ...scene("single-photo-mac-desktop", "One mountain photo in a walnut frame on a MacBook desktop", "One photo, straight from Finder."),
+    quickAnswer: "Drag the picture from Finder onto the Arras menu bar icon. It appears on your desktop, whole, and stays there. Arras is free on the Mac App Store. Apple’s Photos widget can only show one particular picture if you make an album with nothing else in it.",
+    howToName: "How to pin a single picture to a Mac desktop",
+    sections: [
+      {
+        id: "no-album-workaround",
+        title: "Pin the picture",
+        paragraphs: ["JPEG, PNG, HEIC, TIFF, WebP and GIF files all work."],
+        steps: [
+          { name: "Add it", text: "Drag the file onto the Arras menu bar icon. For something you’ve copied, turn on Paste as Widget in Settings → General → Menu bar and paste it." },
+          { name: "Size it", text: "Drag it into place and pull a corner. The picture keeps its shape." },
+          { name: "Lock it", text: "Right-click it and lock its position so it can’t be knocked." }
+        ]
+      },
+      {
+        id: "style-and-lock",
+        title: "Make it look good",
+        paragraphs: [
+          "Choose Thin Frame, Print, Soft Shadow, Dark Mat or Warm Paper, or leave it plain. You can also round the corners, change the shadow, fade it or tilt it a little.",
+          "Set Depth to Behind Icons if the picture sits under your files, or Floating if you want it above every window."
+        ],
+        links: [{ href: "/guides/photo-frames-for-mac-desktop", label: "See all the frames" }]
+      },
+      {
+        id: "replace-and-backup",
+        title: "Change the picture later",
+        figure: scene("replace-photo-same-frame", "The same walnut frame before and after its photo is replaced", "Replace Image swaps the photo and keeps the frame."),
+        paragraphs: [
+          "Open Photo Tools → Replace Image and pick another one. It takes the same place, size and frame. Arras keeps its own copy, so moving or renaming the original file changes nothing on your desktop."
+        ],
+        links: [
+          { href: "/guides/photo-on-mac-desktop-without-cropping", label: "Show a photo without cropping" },
+          { href: "/guides/how-to-add-photo-widgets-on-macbook", label: "Add a photo widget on a MacBook" }
+        ]
+      }
+    ]
+  },
+  "pin-transparent-png-screenshot-or-pdf-on-mac-desktop": {
+    title: "Pin a PNG, Screenshot or PDF to Your Mac Desktop",
+    description: "Keep a transparent PNG, part of your screen or one page of a PDF on your Mac desktop, or floating above your apps. Free with Arras.",
+    updated: "2027-01-01",
+    ...scene("floating-photo-above-window-mac", "A picture floating above an open document on a Mac", "Anything you pin can float above your windows."),
+    quickAnswer: "Drag a PNG onto the Arras menu bar icon and choose the Plain look to keep its transparent background. For screenshots and PDF pages, open Settings → General → Menu bar in Arras and turn on Capture Screen Region and Add PDF Page.",
+    howToName: "How to pin a PNG, screenshot or PDF page to a Mac desktop",
+    sections: [
+      {
+        id: "transparent-png",
+        title: "Pin a transparent PNG",
+        paragraphs: [
+          "Logos, stickers and cutouts look wrong on a white card. Arras keeps the transparent parts transparent, so only the shape shows on your wallpaper. If you see a border, choose Plain in the picture’s Style tab."
+        ],
+        links: [{ href: "/guides/stickers-on-mac-desktop", label: "Make a sticker from a photo" }]
+      },
+      {
+        id: "screenshot-and-pdf",
+        title: "Pin a screenshot or a PDF page",
+        paragraphs: ["Good for a timetable, a color palette, a recipe or a list of shortcuts you keep looking up."],
+        steps: [
+          { name: "Turn on the commands", text: "Open Settings → General → Menu bar and switch on Capture Screen Region, Add PDF Page and Paste as Widget." },
+          { name: "Pick what to keep", text: "Choose Add → Capture Screen Region and drag around it, or Add → Add PDF Page and choose the page." },
+          { name: "Keep it in view", text: "Set Depth to Floating. Use Tools → Reference Tools to crop or turn it, or to add a note." }
+        ]
+      },
+      {
+        id: "permissions-and-cleanup",
+        title: "What Arras asks for",
+        paragraphs: [
+          "Pictures, pasted images and PDF pages need no special permission. macOS asks about screen recording the first time you capture part of the screen, and Arras only looks when you use that command.",
+          "When you’re finished with something, right-click it and choose Remove."
+        ],
+        links: [
+          { href: "/guides/reference-images-on-mac-desktop", label: "Keep an image always on top" },
+          { href: "/vs/screenfloat", label: "Arras and ScreenFloat compared" }
+        ]
+      }
+    ]
+  },
+  "open-pur-file-on-mac": {
+    title: "Open a PureRef .pur File on Mac",
+    description: "Open a .pur board with PureRef for Mac, or bring its embedded PNG and JPEG pictures into an Arras board. What each one keeps, and what it leaves out.",
+    updated: "2026-12-29",
+    image: "appearance",
+    alt: "Independently shaped photo references and transparent collages on a real Mac desktop",
+    caption: "Reference pictures placed on a Mac desktop with Arras.",
+    quickAnswer: "A .pur file is a PureRef board, so PureRef for Mac opens it complete, with its layout and notes. Arras Pro with Reference can import the PNG and JPEG pictures stored inside a .pur file onto a board of its own. It doesn’t import the layout, drawings or text notes.",
+    howToName: "How to import pictures from a .pur file into Arras",
+    sections: [
+      {
+        id: "pureref",
+        title: "Open the whole board in PureRef",
+        paragraphs: [
+          "If you need the board exactly as it was arranged, install PureRef for Mac and open the file there. It is the only one of the two that reads the layout, drawings and notes, or that can save changes back to the .pur file."
+        ]
+      },
+      {
+        id: "arras",
+        title: "Bring the pictures into Arras",
+        paragraphs: [
+          "Use this when you want the pictures more than the arrangement: to float them above your drawing app, check their values or keep some on the desktop. Boards and .pur import need Arras Pro with Reference, a one-time purchase."
+        ],
+        steps: [
+          { name: "Make a board", text: "In Arras, open Reference and choose New Board…." },
+          { name: "Choose the file", text: "Select the .pur file. Arras copies out the PNG and JPEG pictures stored inside it." },
+          { name: "Float it", text: "Choose Float Board to keep the set above your drawing app, or open one picture in Study Window." }
+        ],
+        links: [
+          { href: "/reference", label: "See Reference for artists" },
+          { href: "/pro", label: "Compare what’s free and what’s paid" }
+        ]
+      },
+      {
+        id: "limits",
+        title: "If some pictures are missing",
+        paragraphs: [
+          "Arras only finds pictures saved inside the file as PNG or JPEG. A board holds up to 200 pictures. Your .pur file is never changed, so you can always go back to PureRef."
+        ],
+        links: [
+          { href: "/vs/pureref", label: "Compare Arras and PureRef" }
         ]
       }
     ]
@@ -856,10 +1226,8 @@ export const guides = {
     title: "Make a Mood Board on Your Mac Desktop",
     description: "Collect pictures, colors and labels on your Mac desktop, change them any time, and float the board above your work. Start free with Arras.",
     published: "2026-12-31",
-    updated: "2026-12-31",
-    image: "collages",
-    alt: "Two groups of framed photos with captions arranged like mood boards on a Mac desktop",
-    caption: "Each group moves as one, and every photo in it can still be moved or swapped.",
+    updated: "2027-01-01",
+    ...scene("collage-on-macbook", "Four summer photos arranged as a mood board on a MacBook desktop", "A mood board in Arras. Every picture can still be moved or swapped."),
     quickAnswer: "In Arras, choose Add → Create Collage, pick your pictures and choose a background. Drag the pictures around, add labels, and set Depth to Floating to keep the board above your other windows. Collages are free.",
     howToName: "How to make a mood board on a Mac desktop",
     sections: [
@@ -906,9 +1274,9 @@ export const guides = {
       },
       {
         id: "freeform",
-        title: "When Freeform is a better fit",
+        title: "Why not use a whiteboard app?",
         paragraphs: [
-          "Apple’s Freeform is free and already on your Mac. Choose it for an endless canvas, drawing, or a board you edit with other people. Choose Arras when you want the board on the desktop itself, or floating beside your work."
+          "A board in Freeform or Miro lives inside that app’s window. Close it and the pictures are gone until you go looking for them. A board on your desktop is there every time you glance up, so it keeps doing its job while you work on something else."
         ],
         links: [
           { href: "/vs/apple-freeform", label: "Arras and Freeform compared" }
@@ -917,23 +1285,22 @@ export const guides = {
     ]
   },
   "how-to-make-a-collage-on-mac": {
-    title: "How to Make a Collage on a Mac: 5 Free Ways",
-    description: "Make a photo collage on a Mac or MacBook for free with your browser, Shortcuts, Freeform, Preview or Photos. Steps for each and which one to pick.",
+    title: "How to Make a Collage on a Mac: 6 Free Ways",
+    description: "Make a photo collage on a Mac or MacBook for free: on the desktop with Arras, in your browser, or with Shortcuts, Freeform, Preview or Photos.",
     published: "2026-12-31",
-    updated: "2026-12-31",
-    shot: { src: "/puremac/arras/2.6/collage-grid.webp", width: 1440, height: 936 },
-    alt: "Seven photos fitted together edge to edge as a MacBook wallpaper",
-    caption: "Made with our free collage maker at the size of a MacBook Air screen.",
-    quickAnswer: "For a wallpaper, use our free MacBook collage maker: add photos, choose your Mac and download the picture. To stay in Apple’s own apps, combine photos into a grid with Shortcuts, arrange them by hand in Freeform or paste them together in Preview. The Photos app has no collage button, but it can print a contact sheet.",
+    updated: "2027-01-01",
+    ...scene("collage-on-macbook", "Four photos in a collage on a MacBook desktop", "A desktop collage made with Arras. Each photo is still a separate piece."),
+    quickAnswer: "Use Arras, a free Mac app, for a collage you can keep changing: drag one photo onto another on your desktop and they become a group. For a single picture to use as a wallpaper, open our free MacBook collage maker, add photos and download it. The Photos app has no collage button.",
     howTo: false,
     sections: [
       {
         id: "which",
         title: "Which one should you use?",
-        paragraphs: ["All five are free. Four of them are already on your Mac."],
+        paragraphs: ["All six are free. We make the first two."],
         table: {
           head: ["What you want", "Use"],
           rows: [
+            ["A collage you can change any time", "Arras"],
             ["A wallpaper that fits your MacBook", "The free collage maker"],
             ["A quick grid from your photo library", "Shortcuts"],
             ["To arrange photos by hand, with text and shapes", "Freeform"],
@@ -943,8 +1310,22 @@ export const guides = {
         }
       },
       {
+        id: "arras",
+        title: "1. Make it on your desktop with Arras",
+        paragraphs: ["Most collage tools give you one flat picture, so changing a photo means starting again. In Arras every photo stays a separate piece. Move it, resize it or swap it a month later."],
+        steps: [
+          { name: "Get Arras", text: "Install it free from the Mac App Store and open it." },
+          { name: "Add your photos", text: "Choose Add → Create Collage and pick them, or drag one desktop photo onto another." },
+          { name: "Choose a background", text: "White paper, ink, glass, or nothing at all." },
+          { name: "Arrange it", text: "Drag photos around and pull a corner to resize. The background grows to fit. Add a caption if you like." }
+        ],
+        figure: scene("glass-collage-on-macbook", "The same four photos on a glass background", "The same collage on glass."),
+        links: [{ href: "/guides/mac-desktop-collage", label: "More about desktop collages" }]
+      },
+      {
         id: "browser",
-        title: "1. Make a wallpaper collage in your browser",
+        title: "2. Make a wallpaper collage in your browser",
+        figure: { shot: { src: "/puremac/arras/2.6/collage-grid.webp", width: 1440, height: 936 }, alt: "Seven photos fitted together edge to edge as a MacBook wallpaper", caption: "Made with the collage maker at the size of a MacBook Air screen." },
         paragraphs: ["The MacBook collage maker works in Safari, Chrome and other browsers. It draws the picture on your Mac, so your photos aren’t uploaded."],
         steps: [
           { name: "Add your photos", text: "Open the collage maker and drop your pictures on the preview." },
@@ -956,7 +1337,7 @@ export const guides = {
       },
       {
         id: "shortcuts",
-        title: "2. Make a grid with Shortcuts",
+        title: "3. Make a grid with Shortcuts",
         paragraphs: ["Shortcuts comes with macOS and can combine photos into one picture. Build this once and you can run it again with other photos."],
         steps: [
           { name: "Start a shortcut", text: "Open Shortcuts and click the plus button." },
@@ -968,7 +1349,7 @@ export const guides = {
       },
       {
         id: "freeform",
-        title: "3. Arrange photos by hand in Freeform",
+        title: "4. Arrange photos by hand in Freeform",
         paragraphs: [
           "Freeform is Apple’s whiteboard app. Drag photos from Finder or Photos onto a new board, then move, resize and overlap them as you like. You can add text, shapes and sticky notes.",
           "When it’s done, choose File → Export as PDF. If you want a picture instead, press Shift-Command-4 and drag around the board."
@@ -977,7 +1358,7 @@ export const guides = {
       },
       {
         id: "preview",
-        title: "4. Join a few pictures in Preview",
+        title: "5. Join a few pictures in Preview",
         paragraphs: ["Preview has no collage feature, but you can paste pictures onto a bigger canvas."],
         steps: [
           { name: "Make a canvas", text: "Copy any photo, then choose File → New from Clipboard." },
@@ -988,17 +1369,8 @@ export const guides = {
       },
       {
         id: "contact-sheet",
-        title: "5. Print a contact sheet from Photos",
+        title: "6. Print a contact sheet from Photos",
         paragraphs: ["In Photos, select the pictures, choose File → Print and pick Contact Sheet. You can set the number of columns. To keep it as a file, save it as a PDF from the print window."]
-      },
-      {
-        id: "keep-changing",
-        title: "Make a collage you can still change tomorrow",
-        paragraphs: [
-          "Everything above gives you one finished picture. Swapping a photo later means making it again.",
-          "Arras builds the collage on the desktop itself. Every photo stays a separate piece, so you can drag it, resize it, swap it or give it a frame whenever you like. Group a few and they move together. It’s free on the Mac App Store."
-        ],
-        links: [{ href: "/guides/mac-desktop-collage", label: "Make a collage on your desktop" }]
       }
     ]
   },
@@ -1006,10 +1378,8 @@ export const guides = {
     title: "How to Change the Photo Widget on a Mac",
     description: "Choose which album or photo your Mac’s Photos widget shows, change its size, and find out why there is no option to edit it.",
     published: "2026-12-31",
-    updated: "2026-12-31",
-    image: "appearance",
-    alt: "Photos in round, arched and rectangular frames on a Mac desktop, made with Arras",
-    caption: "These photos are in Arras, where each one can be swapped without moving it.",
+    updated: "2027-01-01",
+    ...scene("replace-photo-same-frame", "The same walnut frame before and after its photo is replaced", "In Arras you can swap a photo and keep its place, size and frame."),
     quickAnswer: "Control-click the widget, choose Edit “Photos” and pick another album. If there’s no album to pick, you added the Featured widget, which chooses photos for you. Remove it, open Edit Widgets, and add the Photos widget called Album.",
     howToName: "How to change the album in the Mac Photos widget",
     sections: [
@@ -1062,7 +1432,7 @@ export const guides = {
       },
       {
         id: "arras",
-        title: "Choose any photo, in any shape",
+        title: "Skip the albums: use any photo",
         paragraphs: [
           "Arras is a free Mac app that puts the exact picture you pick on your desktop. It works with files from Finder as well as your photo library, and it doesn’t crop them.",
           "To change a photo later, right-click the Arras menu bar icon, open that photo’s submenu and choose Replace Image…. The new picture keeps the same place, size and frame."
@@ -1078,10 +1448,8 @@ export const guides = {
     title: "How to Make Mac Widgets Transparent or Clear",
     description: "Make Mac widgets see-through with the Clear style, tint them any color, or go back to solid. Plus what to do on older versions of macOS.",
     published: "2026-12-31",
-    updated: "2026-12-31",
-    image: "collages",
-    alt: "A photo collage on a paper background beside one with a transparent background on a Mac desktop",
-    caption: "A paper collage and a transparent one in Arras. The wallpaper shows between the photos.",
+    updated: "2027-01-01",
+    ...scene("glass-collage-on-macbook", "Four photos on a see-through glass background on a MacBook desktop", "A glass collage in Arras, with the wallpaper showing through."),
     quickAnswer: "On macOS 26 or later, open System Settings → Appearance and set Icon & widget style to Clear. Your widgets and app icons turn to clear glass. Choose Default to make them solid again.",
     howToName: "How to make Mac widgets transparent",
     sections: [
@@ -1136,132 +1504,6 @@ export const guides = {
           { href: "/guides/stickers-on-mac-desktop", label: "Put a transparent PNG on your desktop" },
           { href: "/guides/mac-desktop-collage", label: "Make a transparent collage" }
         ]
-      }
-    ]
-  },
-  "macbook-neo-widget-ideas": {
-    title: "MacBook Neo Widget Ideas for a Small Screen",
-    description: "Five desktop layouts for the 13-inch MacBook Neo, with colors for silver, blush, citrus and indigo and a wallpaper size that fits exactly.",
-    published: "2026-12-31",
-    updated: "2026-12-31",
-    shot: { src: "/puremac/arras/2.6/collage-prints.webp", width: 1440, height: 900 },
-    alt: "Seven instant prints scattered on a blush background, sized for a MacBook Neo screen",
-    caption: "A 2408 × 1506 wallpaper for the MacBook Neo, made with our free collage maker.",
-    quickAnswer: "The MacBook Neo has a 13-inch, 2408 × 1506 screen, so two or three widgets are plenty. Put a photo and your calendar down one side, match them to your Mac’s color, and leave the middle clear for windows.",
-    sections: [
-      {
-        id: "room",
-        title: "Make some room first",
-        paragraphs: [
-          "Open System Settings → Desktop & Dock and turn on Automatically hide and show the Dock. Then Control-click the desktop and choose Use Stacks, which sorts loose files into a few neat piles.",
-          "Keep widgets to one side. macOS stacks your files on the right, so the left edge is usually the easiest place."
-        ]
-      },
-      {
-        id: "one-column",
-        title: "1. One tidy column",
-        paragraphs: ["Add a small Calendar widget and a small Weather widget from Edit Widgets. Put one portrait photo under them and make it the same width. It reads as a single strip and leaves most of the screen free."],
-        links: [{ href: "/guides/how-to-add-photo-widgets-on-macbook", label: "Add a photo widget" }]
-      },
-      {
-        id: "match-color",
-        title: "2. Match your MacBook",
-        paragraphs: ["Pick photos that pick up the color of the lid, then use the same shade behind them."],
-        table: {
-          head: ["Your Neo", "Photos that suit it", "Background"],
-          rows: [
-            ["Silver", "Black and white, snow, city streets", "White or pale gray"],
-            ["Blush", "Sunsets, flowers, skin tones", "Warm pink or cream"],
-            ["Citrus", "Lemons, summer grass, yellow doors", "Soft yellow or white"],
-            ["Indigo", "Night skies, the sea, dusk", "Deep blue or black"]
-          ]
-        }
-      },
-      {
-        id: "prints",
-        title: "3. A few instant prints",
-        paragraphs: ["Three small prints with a slight tilt look good in the top corner. In Arras, choose the Print look, tilt each one a few degrees and let the edges overlap."],
-        links: [{ href: "/guides/polaroid-photo-widget-mac-desktop", label: "Make Polaroid-style prints" }]
-      },
-      {
-        id: "wallpaper",
-        title: "4. A collage that fits the screen",
-        paragraphs: ["If you’d rather have no widgets at all, put the photos in the wallpaper. Our collage maker has a MacBook Neo size, and an option that leaves room for your desktop icons."],
-        links: [{ href: "/macbook-collage-maker", label: "Make a MacBook Neo collage wallpaper" }]
-      },
-      {
-        id: "study",
-        title: "5. One desktop for class, one for home",
-        paragraphs: ["Keep Reminders, Calendar and one calm photo for class. Fill the desktop with friends and trips for the evening. In Arras you can save each arrangement as a Setup and switch from the menu bar."]
-      },
-      {
-        id: "apps",
-        title: "Which apps to use",
-        paragraphs: ["Calendar, Weather, Reminders and Clock widgets come with macOS. Arras adds photos in their own shape, frames, collages and slideshows. It’s free on the Mac App Store, and it runs on the MacBook Neo and any other Mac with macOS 14 or later."],
-        links: [
-          { href: "/guides/aesthetic-macbook-widgets", label: "Six aesthetic MacBook layouts" },
-          { href: "/guides/make-mac-widgets-transparent", label: "Make widgets clear or tinted" }
-        ]
-      }
-    ]
-  },
-  "desktop-pets-for-mac": {
-    title: "Desktop Pets for Mac: 7 to Try for Free",
-    description: "Seven pet apps for Mac that are free to download, with cats, dogs and tiny creatures for the Dock, menu bar or desktop, and what each one needs.",
-    published: "2026-12-31",
-    updated: "2026-12-31",
-    shot: { src: "/puremac/arras/2.6/mac-desktop.webp", width: 1440, height: 900 },
-    alt: "A golden retriever cut out as a sticker among framed photos on a Mac desktop",
-    caption: "Your own dog as a desktop sticker, made with Arras.",
-    quickAnswer: "Dockitty puts a cat in your Dock, Macopet walks a dachshund along the bottom of the screen, and Pets Therapy lets pixel animals wander over your windows. All seven apps here are free to download from the Mac App Store. To put your own pet on the desktop, cut it out of a photo and add it as a sticker.",
-    sections: [
-      {
-        id: "list",
-        title: "Seven desktop pet apps",
-        paragraphs: ["We read each app’s Mac App Store page on December 31, 2026. We haven’t tested them ourselves."],
-        table: {
-          head: ["App", "The pet", "Needs", "Paid extras"],
-          rows: [
-            [{ href: "https://apps.apple.com/app/id6743999434", label: "Dockitty" }, "A cat that lives in your Dock", "macOS 14.6", "Yes"],
-            [{ href: "https://apps.apple.com/app/id6830164265", label: "Macopet" }, "A dachshund that lives along the bottom of the screen and on your windows", "macOS 13", "Yes"],
-            [{ href: "https://apps.apple.com/app/id1575542220", label: "Pets Therapy" }, "Pixel animals that walk along your windows, from more than 100 kinds", "macOS 12", "Yes"],
-            [{ href: "https://apps.apple.com/app/id6760296752", label: "Wandow" }, "A dog that sits at the edge of the screen and reacts to your pointer", "macOS 15.5", "Yes"],
-            [{ href: "https://apps.apple.com/app/id6754293545", label: "Sheepo Desktop" }, "Sheep you collect by finishing focus sessions and breaks", "macOS 13.1", "None listed"],
-            [{ href: "https://apps.apple.com/app/id6822832831", label: "Nuzzle" }, "A pixel pet in the menu bar that pops out for short visits", "macOS 14", "None listed"],
-            [{ href: "https://apps.apple.com/app/id6813994296", label: "Pibochi" }, "A menu bar pet that grows as you use your Mac", "macOS 14", "Yes"]
-          ]
-        }
-      },
-      {
-        id: "choose",
-        title: "Which kind to pick",
-        paragraphs: [
-          "A menu bar pet stays out of the way, so it suits a small MacBook screen. A Dock pet is easy to see but disappears if you hide the Dock. A pet that walks over your windows is the most fun, and the most distracting in a meeting.",
-          "Anything that moves all day uses some battery. If your MacBook runs down faster than usual, quit the pet when you’re unplugged."
-        ]
-      },
-      {
-        id: "your-own",
-        title: "Put your own pet on the desktop",
-        paragraphs: ["These steps use a photo you already have. Arras is a free photo widget app for Mac, and we make it."],
-        steps: [
-          { name: "Cut out your pet", text: "In Finder, Control-click the photo and choose Quick Actions → Remove Background. Finder saves a PNG next to the original." },
-          { name: "Add it to the desktop", text: "Drag the PNG onto the Arras menu bar icon." },
-          { name: "Place it", text: "Drag your pet to a corner and resize it. Set Depth to Floating if you want it above your windows." }
-        ],
-        links: [{ href: "/guides/stickers-on-mac-desktop", label: "More ways to make stickers" }]
-      },
-      {
-        id: "eyes",
-        title: "Give it googly eyes",
-        paragraphs: ["Arras can add a pair of eyes to any photo, and they follow your pointer around the screen. The Classic eyes are free."],
-        links: [{ href: "/guides/googly-eyes-on-mac", label: "Try the eyes on a sample photo" }]
-      },
-      {
-        id: "gif",
-        title: "Use an animated GIF",
-        paragraphs: ["If you have a GIF of a walking cat or a bouncing slime, drop it on the Arras menu bar icon. It plays on the desktop with a transparent background if the file has one."],
-        links: [{ href: "/guides/animated-gif-and-video-on-mac-desktop", label: "Put a GIF on your Mac desktop" }]
       }
     ]
   },
@@ -1332,5 +1574,5 @@ export const guides = {
         paragraphs: ["An iPad on a stand makes a good photo frame and uses less power than a Mac. You can add the Photos widget to its Home Screen, or start a slideshow in the Photos app."]
       }
     ]
-  }
+  },
 };

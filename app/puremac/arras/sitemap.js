@@ -40,6 +40,7 @@ export default async function sitemap() {
       url: `${SITE_URL}/${path}`, lastModified: launchDate, changeFrequency: "monthly", priority: 0.9,
       images: gallery[path].map(asset => SITE_URL + asset.src),
     })),
+    { url: `${SITE_URL}/photo-widget-mac`, lastModified: "2027-01-01", changeFrequency: "monthly", priority: 0.9, images: ["macbook-photo-wall", "photo-widget-sizes", "photo-frames-mac", "folder-slideshow-mac", "photo-widgets-beside-work-mac"].map(name => `${SITE_URL}/puremac/arras/2.6/${name}.webp`) },
     { url: `${SITE_URL}/mac-desktop-customization`, lastModified: launchDate, changeFrequency: "monthly", priority: 0.7, images: ["collages", "appearance", "slideshow-layers"].map(name => `${SITE_URL}/puremac/arras/features/${name}.webp`) },
     ...Object.values(collagePages).map(({ path }) => ({
       url: `${SITE_URL}/${path}`, lastModified: COLLAGE_MAKER_UPDATED, changeFrequency: "monthly", priority: 0.8,
@@ -52,7 +53,7 @@ export default async function sitemap() {
       lastModified: guide.updated ?? guidePublishedDate,
       changeFrequency: "monthly",
       priority: 0.7,
-      images: [SITE_URL + guideImage(guide).src],
+      images: [guideImage(guide), ...guide.sections.flatMap(section => section.figure ? [section.figure.shot] : [])].map(shot => SITE_URL + shot.src),
     })),
     { url: `${SITE_URL}/changelog`, lastModified: lastModified, changeFrequency: "monthly", priority: 0.6 },
     ...Object.entries(comparisons).map(([slug, item]) => ({

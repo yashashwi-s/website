@@ -98,13 +98,13 @@ export default async function ComparisonPage({ params }) {
       <section id="how-we-compared">
         <h2>How we compared</h2>
         <p>
-          We evaluated Arras and {comparison.name} across five practical macOS criteria: aspect-ratio handling and cropping behavior, editable multi-photo collages, floating depth layers above active apps, macOS version and Apple Silicon or Intel support, and pricing or open-source licensing.
+          We looked at five things: whether photos are cropped, whether you can group them, whether they can float above other windows, which Macs each app runs on, and what it costs.
         </p>
         <p>
-          Arras behavior is verified directly against Arras {arrasProduct.publicRelease.version} and our published feature documentation. Facts for {comparison.name} come from direct testing where available and the official vendor documentation or App Store listings linked in <a href="#sources">Sources</a>, checked on <time dateTime={comparisonDate}>{displayDate}</time>.
+          The Arras details are for version {arrasProduct.publicRelease.version}. The details for {comparison.name} come from its maker’s own pages, linked in <a href="#sources">Sources</a> and checked on <time dateTime={comparisonDate}>{displayDate}</time>.
         </p>
         <p className="ar-fine">
-          Maker disclosure: Written by <a href={arrasProduct.publisher.url}>{arrasProduct.publisher.name}</a>, creator of Arras. Where {comparison.name} fits a workflow better, we state that directly.
+          Maker disclosure: Written by <a href={arrasProduct.publisher.url}>{arrasProduct.publisher.name}</a>, creator of Arras. Something out of date? <a href={links.support}>Tell us</a> and we’ll fix it.
         </p>
       </section>
       <div className="ar-download-actions">

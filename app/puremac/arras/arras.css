@@ -173,6 +173,8 @@ html:has(#arras-page) { scroll-behavior: auto; }
 .ar-purchase-note span { color: #66635e; font-size: 12px; font-weight: 400; }
 
 /* Desktop guide: real captures within the existing reading layout. */
+.ar-desktop-shot + :is(p, ol) { margin-top: 22px; }
+.ar-document-body > .ar-desktop-shot + section { margin-top: 44px; }
 .ar-guide-shot { margin: 28px 0 32px; }
 .ar-guide-shot>a { display: block; border: 1px solid #29292725; border-radius: 10px; overflow: hidden; }
 .ar-guide-shot img { display: block; width: 100%; height: auto; }
