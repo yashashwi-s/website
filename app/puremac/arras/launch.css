@@ -93,6 +93,8 @@
 .film-screen { position: relative; aspect-ratio: 16/9; background: #f7f2e7; }
 .film-screen :is(img,video) { position: absolute; inset: 0; width: 100%; height: 100%; }
 .film-screen video:not([data-ready=true]) { opacity: 0; }
+/* The tilt would otherwise let the poster's color show along the video's edges. */
+.film-screen:has(video[data-ready=true]) img { opacity: 0; transition: opacity 0s .2s; }
 .film-toggle { position: absolute; right: 10px; bottom: 10px; background: #151310dc; color: white; padding: 13px; border-radius: 50%; }
 .film-print figcaption { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: clamp(16px,1.4vw,22px); padding-block: clamp(8px,1vw,18px); }
 .film-print figcaption span { color: #625f57; font-variant-numeric: tabular-nums; }
@@ -161,7 +163,7 @@
   .film-print::before { height: 5%; top: -2%; width: 40%; left: 30%; }
   .film-print figcaption { padding-block: 4px; font-size: 14px; }
   .film-print figcaption button { gap: 6px; }
-  .film-toggle { padding: 11px; }
+  .film-toggle { padding: 9px; right: 5px; bottom: 5px; }
   .board-shots { grid-template-columns: 1fr; gap: 24px; }
   .board-shots a:last-child { width: 74%; justify-self: center; }
   .phone-row { grid-template-columns: 1fr 1fr; padding: 0 0 42px; }
