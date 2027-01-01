@@ -13,7 +13,7 @@ export const comparisonRevised = "2027-01-01";
 export const comparisons = {
   "apple-photos-widget": {
     name: "Apple Photos widget",
-    title: "Arras vs Apple’s Photos widget on Mac",
+    title: "Arras vs Apple’s Photos Widget on Mac and MacBook",
     description: "Compare Arras with macOS’s built-in Photos widget: true aspect ratios, Finder folders, floating layers, and editable collages vs. Apple’s widget grid.",
     image: "appearance",
     imageAlt: "Arras photo widgets with different shapes and frames on a Mac desktop",
@@ -54,7 +54,7 @@ export const comparisons = {
   },
   "widgetwall": {
     name: "WidgetWall",
-    title: "Arras vs WidgetWall for Mac desktop widgets",
+    title: "WidgetWall Alternative for Mac: Arras Compared",
     description: "WidgetWall is a broad desktop widget suite. Arras focuses on uncropped photos, editable desktop collages, folder slideshows, and floating references.",
     image: "collages",
     imageAlt: "Two editable Arras collages with independent frames and captions on a Mac desktop",
@@ -158,7 +158,7 @@ export const comparisons = {
   },
   "color-widgets": {
     name: "Color Widgets",
-    title: "Arras vs Color Widgets for Mac desktop",
+    title: "Color Widgets for MacBook vs Arras: Photo Widgets",
     description: "Compare Arras and Color Widgets on Mac: private, uncropped native photo widgets with zero subscription vs. themed cross-device widget packs.",
     image: "collages",
     imageAlt: "Uncropped Arras desktop photo collages with glass and paper styling on macOS",
