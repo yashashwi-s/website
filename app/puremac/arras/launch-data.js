@@ -11,8 +11,8 @@ export const launchPages = {
   },
   reference: {
     label: "Reference",
-    title: "Reference Boards for Artists on Mac | Arras",
-    description: "Float a reference board above your drawing app on Mac, import pictures from .pur files and study color, proportion and values as you draw.",
+    title: "Reference Boards for Artists & Designers on Mac | Arras",
+    description: "Float reference pictures above Photoshop, Figma or any drawing app on your Mac. Add a grid, check values, pick colors and import PureRef pictures.",
   },
   pro: {
     label: "Pro & pricing",

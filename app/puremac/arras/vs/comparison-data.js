@@ -76,14 +76,16 @@ export const comparisons = {
   "pureref": {
     name: "PureRef",
     title: "PureRef Alternative for Mac: Arras Compared",
-    description: "Compare Arras and PureRef on Mac: persistent desktop photo widgets and floating collages vs. a cross-platform infinite reference canvas.",
+    description: "Arras floats your references above Photoshop or Figma, with a free grid, notan and palette beside the picture. See how it compares with PureRef on Mac.",
     image: "slideshow-layers",
     imageAlt: "Arras showing a desktop slideshow and a separate reference set to Floating",
     caption: "The Floating reference is independent from the slideshow on the desktop.",
     rows: [
       ["Working surface", "Independent desktop images, editable collages and floating boards. With Pro with Reference, Mac can import PNG and JPEG pictures from .pur files, excluding layout, notes and drawings.", "Dedicated zoomable infinite canvas for large reference collections."],
       ["Above your work", "Set any widget or collage to Floating for free. Pro with Reference adds a resizable Study Window with adjustable opacity and board navigation.", "Offers Always on Top and a documented free-floating mode."],
-      ["Platforms", "Mac, with iPhone and iPad coming soon. Pro with Reference includes boards, three to five values, color picking, unit measurements, square and diagonal grids and drawing classes.", "Mac, Windows and Linux."],
+      ["Studying the picture", "Grid, grayscale, two-value notan, squint, mirror, palette, measuring and timed drawing are free. Pro with Reference adds three to five values, a color picker, unit measurements, square grids, diagonals and drawing classes.", "Shows the canvas in grayscale, picks colors, and adds notes and drawings to it."],
+      ["Platforms", "Mac, with iPhone and iPad coming soon.", "Mac, Windows and Linux."],
+      ["Price", "Free. Pro with Reference is a one-time purchase.", "Pay what you want for personal use. Commercial work needs a paid license (January 1, 2027)."],
     ],
     sections: [
       ["Keep a few references within reach", "A palette, a sketch and a crop of your current brief often work best as small windows next to the work itself. In Arras, set each to Floating, give it a note or source link, and keep it where you want it. The rest of your desktop can keep its photos or slideshows at another layer."],

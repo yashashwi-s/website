@@ -754,7 +754,7 @@ export const guides = {
     title: "Googly Eyes for Mac: Put Them on Your Photos",
     description: "Put googly eyes on a photo of your dog, cat or friend, and they follow your pointer around the Mac desktop. Free with Arras.",
     published: "2026-12-31",
-    updated: "2026-12-31",
+    updated: "2027-01-01",
     shot: { src: "/puremac/arras/2.6/poster.webp", width: 1440, height: 810 },
     alt: "Biscuit, a puppy sticker with googly eyes, watching the pointer",
     caption: "Move your pointer or tap the photo. Luna is watching.",
@@ -788,7 +788,7 @@ export const guides = {
         title: "If the eyes don’t move",
         paragraphs: [
           "Check Reduce Motion in System Settings → Accessibility. Arras keeps the eyes still while it’s on.",
-          "On a MacBook, Arras 2.6.0 also rests them in Low Power Mode, and when the battery is at 20% or less. Plug in, or turn off Low Power Mode, and they start again."
+          "On a MacBook, Arras 2.6.0 also rested them in Low Power Mode and on a low battery. Version 2.6.1 keeps them moving, so update Arras in the App Store if yours go still."
         ]
       },
       {
@@ -994,7 +994,11 @@ export const guides = {
           "Tools → Reference Tools can crop, turn, flip or gray a picture without changing the original. The regular grid, notan, squint, mirror, palette, measuring and timed drawing are free as well.",
           "Arras Pro with Reference adds the Study Window, boards of up to 200 pictures, three to five values, a color picker, unit measuring, more grids and drawing classes."
         ],
-        links: [{ href: "/reference", label: "See the drawing tools" }]
+        links: [
+          { href: "/guides/keep-references-on-top-of-figma", label: "Keep references on top of Figma" },
+          { href: "/guides/grid-over-photo-for-drawing-mac", label: "Put a grid over a photo" },
+          { href: "/reference", label: "See the drawing tools" }
+        ]
       },
       {
         id: "reuse",
@@ -1003,6 +1007,399 @@ export const guides = {
           "Group a palette, a sketch and a photo into one collage and float the whole thing. Save it as a Setup, and next week you can bring that project back in one click. To keep a picture on a single desktop Space, choose Pin to this Space.",
           "Before you share your screen, hide anything private with your shortcut. Recent screen recorders can still pick up a window that’s visible."
         ]
+      }
+    ]
+  },
+  "keep-references-on-top-of-figma": {
+    title: "Keep References on Top of Figma on Mac",
+    description: "Float inspiration, screenshots and brand photos above Figma on your Mac, copy colors straight from them, and keep a separate board for each project.",
+    published: "2027-01-01",
+    updated: "2027-01-01",
+    ...scene("design-references-beside-work-mac", "A café identity open in a design window on a Mac, with three reference photos floating beside it", "Three photos set to Floating stay above the design while you work on it."),
+    quickAnswer: "Drag a picture onto the Arras menu bar icon. Right-click the icon, open Widgets, choose the picture and select Float Above Windows. It now stays above Figma, Illustrator, your browser and every other window. Floating is free, for as many pictures as you like.",
+    howToName: "How to keep reference images on top of Figma on a Mac",
+    sections: [
+      {
+        id: "float",
+        title: "Float a picture above your file",
+        paragraphs: [
+          "Paste references into the design file and you end up zooming out to see them, zooming in to work, and deleting them before handover. A floating picture keeps its size while you zoom around the canvas, and never ends up in the file."
+        ],
+        steps: [
+          { name: "Add the picture", text: "Get Arras free from the Mac App Store, open it, then drag an image onto its menu bar icon." },
+          { name: "Float it", text: "Right-click the icon, open Widgets, choose the picture and select Float Above Windows." },
+          { name: "Park it", text: "Drag it over a quiet corner of the canvas and pull a corner to resize it. Lock its position so you can’t nudge it by accident." }
+        ]
+      },
+      {
+        id: "collect",
+        title: "Collect from the web as you go",
+        paragraphs: [
+          "Copy an image in your browser, then choose Add → More Sources → Paste as Widget. Found a layout you like? Choose Capture Region from the same menu and drag around it. macOS asks for permission the first time you capture the screen.",
+          "Working from a brand PDF? Add PDF Page puts a single page on your desktop, so the logo rules stay in view while you lay things out."
+        ]
+      },
+      {
+        id: "projects",
+        title: "Give each project its own board",
+        paragraphs: [
+          "Group a project’s pictures into a collage, float the collage and save everything as a Setup. On Monday you can bring back the café, and after lunch switch to the bank. This part is free.",
+          "For a bigger collection, Pro with Reference has boards of up to 200 pictures. Make one from a folder, press Float Board to bring out the whole set, and put it away when you’re done."
+        ],
+        figure: scene("design-reference-board-mac", "A reference board named Café rebrand with five pictures in the Arras window on a Mac", "A Reference board for one project. Its palette sits below the picture."),
+        links: [
+          { href: "/guides/mood-board-on-mac", label: "Make a mood board on your desktop" },
+          { href: "/reference", label: "See Reference boards" }
+        ]
+      },
+      {
+        id: "colors",
+        title: "Take the colors with you",
+        paragraphs: [
+          "Open a photo under Reference in the Arras window and you’ll see six colors from it. Click one to copy its hex code, then paste that into Figma’s fill field. With Pro with Reference you can also point at an exact spot and read its color."
+        ],
+        links: [{ href: "/guides/hex-color-from-image-on-mac", label: "Get a hex color from an image" }]
+      },
+      {
+        id: "full-screen",
+        title: "If you work in full screen",
+        paragraphs: [
+          "Use the Study Window in Pro with Reference. It follows you to every Space and sits beside full-screen apps. ⌘← and ⌘→ move through the board, and the slider takes the picture down to 35% opacity, so you can lay a screenshot over your own version and compare the spacing."
+        ]
+      },
+      {
+        id: "calls",
+        title: "Before you share your screen",
+        paragraphs: [
+          "Client work has a habit of turning up in the wrong meeting. Set a shortcut in Arras that hides everything, or let it hide your pictures during calls. Share only the Figma window and the floating pictures are usually left out, but do a quick test first."
+        ]
+      }
+    ]
+  },
+  "reference-image-apps-for-mac": {
+    title: "Best Reference Image Apps for Mac (2027)",
+    description: "Five ways to keep reference pictures beside your canvas on a Mac, what each is good for, and what it costs. Prices checked January 1, 2027.",
+    published: "2027-01-01",
+    updated: "2027-01-01",
+    ...scene("reference-beside-canvas-mac", "A half-painted macaw on a MacBook with the reference photo open in a floating Study Window beside it", "The Arras Study Window beside a painting in progress."),
+    quickAnswer: "Choose Arras to float references above your drawing or design app, with a grid, value studies and color tools beside the picture. Floating images and the basic study tools are free. PureRef gives you one large canvas to arrange by hand, and Eagle is built for sorting thousands of saved files.",
+    sections: [
+      {
+        id: "shortlist",
+        title: "Five apps compared",
+        paragraphs: [
+          "I make Arras, so I know it far better than the others. Their prices and features come from each maker’s own site."
+        ],
+        table: {
+          head: ["App", "Good for", "Works on", "Price"],
+          rows: [
+            [{ label: "Arras", href: "/reference" }, "Floating pictures above your work and studying them as you draw", "macOS 14 or later", "Free. Pro with Reference is US$19.99 once, or US$14.99 through January 4, 2027"],
+            [{ label: "PureRef", href: "https://www.pureref.com" }, "Arranging a pile of images on one canvas", "Mac, Windows, Linux", "Pay what you want for personal use, paid license for commercial work"],
+            [{ label: "Eagle", href: "https://eagle.cool" }, "Tagging and searching a large image library", "Mac, Windows", "US$34.95 once, for two devices"],
+            [{ label: "Milanote", href: "https://milanote.com" }, "Boards you build with a team online", "Web, Mac, Windows, phones", "Free up to 100 items, then from US$9.99 a month billed yearly"],
+            [{ label: "Freeform", href: "/vs/apple-freeform" }, "Loose notes and sketches with a few pictures", "Built into the Mac", "Free"]
+          ]
+        }
+      },
+      {
+        id: "draw",
+        title: "If you draw or paint",
+        paragraphs: [
+          "You’ll look at the reference every few seconds, so it should sit right beside the canvas. In Arras, any photo on your desktop can float above Photoshop, Krita or Clip Studio Paint. Open it under Reference and you get a grid, grayscale, two-value notan, a mirror, a palette, a measuring tool and timed drawing. All of that is free.",
+          "Pro with Reference adds a resizable Study Window with an opacity slider, studies in three to five values, a color picker and drawing classes. It’s a one-time purchase."
+        ],
+        links: [
+          { href: "/guides/grid-over-photo-for-drawing-mac", label: "Put a grid over a photo" },
+          { href: "/guides/value-study-from-photo-mac", label: "Make a value study" }
+        ]
+      },
+      {
+        id: "design",
+        title: "If you design",
+        paragraphs: [
+          "Keep one board per client. You can make one from a folder of up to 200 pictures, float the lot over Figma and put it away with one click. Click a color under any picture to copy its hex code."
+        ],
+        figure: scene("design-reference-board-mac", "A reference board named Café rebrand with five pictures in the Arras window on a Mac", "One board for one project, with the photo’s palette underneath."),
+        links: [{ href: "/guides/keep-references-on-top-of-figma", label: "Keep references on top of Figma" }]
+      },
+      {
+        id: "pureref",
+        title: "Coming from PureRef",
+        paragraphs: [
+          "Choose New Board… in Arras and pick your .pur file. Arras copies out the PNG and JPEG pictures and makes a board from them. The arrangement, notes and drawings stay in the original file, which Arras never changes, so you can use both apps.",
+          "Boards and .pur import are part of Pro with Reference."
+        ],
+        links: [
+          { href: "/guides/open-pur-file-on-mac", label: "Open a .pur file on Mac" },
+          { href: "/vs/pureref", label: "Arras and PureRef compared" }
+        ]
+      },
+      {
+        id: "start",
+        title: "Start with one picture",
+        paragraphs: [
+          "Download Arras, drag in the reference you need today and float it. You’ll know within one drawing whether you want it there."
+        ],
+        links: [{ href: "/guides/reference-images-on-mac-desktop", label: "Keep an image always on top" }]
+      }
+    ]
+  },
+  "grid-over-photo-for-drawing-mac": {
+    title: "Put a Grid Over a Photo for Drawing on Mac",
+    description: "Lay a drawing grid over any photo on your Mac for free, match it to your paper and copy the picture one box at a time. The photo itself never changes.",
+    published: "2027-01-01",
+    updated: "2027-01-01",
+    ...scene("grid-over-photo-for-drawing-mac", "A macaw photo with a square grid in Arras beside a pencil drawing on paper with the same grid", "The same boxes on the photo and the paper. Copy one at a time."),
+    quickAnswer: "Add the photo to Arras, free on the Mac App Store. Open Reference in the Arras window, click Grid and choose 2 × 2, 3 × 3, 4 × 4, 6 × 6 or 8 × 8. Draw the same number of boxes on your paper and copy the picture box by box.",
+    howToName: "How to put a drawing grid over a photo on a Mac",
+    sections: [
+      {
+        id: "add",
+        title: "Add the grid",
+        paragraphs: [
+          "The lines are only drawn over the picture while you look at it, so there’s nothing to erase from the photo later."
+        ],
+        steps: [
+          { name: "Add the photo", text: "Install Arras and drag the photo onto its menu bar icon." },
+          { name: "Open Reference", text: "Click Reference in the sidebar of the Arras window and select the photo." },
+          { name: "Choose a grid", text: "Click Grid and pick a size, or press G to step through them." },
+          { name: "Zoom in", text: "Press = to go closer and 0 to see the whole picture again. The grid stays fixed to the photo." }
+        ]
+      },
+      {
+        id: "paper",
+        title: "Match the grid to your paper",
+        paragraphs: [
+          "The regular grid splits each side of the photo into equal parts, so the photo and the paper need the same shape. Choose Crop & Notes… and trim the photo until it matches. Your original file isn’t changed.",
+          "Then divide the paper the same way. On an 8 × 10 inch sheet, a 4 × 4 grid means a line every 2 inches across and every 2½ inches down.",
+          "Prefer true squares? Square Cells, in Pro with Reference, makes every box a square whatever shape the photo is. Choose 4 and you get four squares along the short side. On a sheet 8 inches wide, rule 2-inch squares and stop where the photo stops."
+        ]
+      },
+      {
+        id: "size",
+        title: "Which grid size to use",
+        paragraphs: [
+          "Start with the largest boxes you can copy from. With too many, it’s easy to get every line right and still miss the pose."
+        ],
+        table: {
+          head: ["Grid", "Use it for"],
+          rows: [
+            ["3 × 3", "Placing the subject and the horizon"],
+            ["4 × 4", "Most drawings, including animals and buildings"],
+            ["6 × 6", "Portraits, where a small slip in the eyes shows"],
+            ["8 × 8", "Large paper and busy scenes"]
+          ]
+        }
+      },
+      {
+        id: "copy",
+        title: "Copy one box at a time",
+        paragraphs: [
+          "Look for the places where an outline crosses a grid line. Mark those points on the same lines on your paper, then join them. Do the big outline first, across every box, before you draw any detail.",
+          "Halfway through, press M to mirror the photo and hold your drawing up to a mirror. Mistakes you’ve stopped noticing become easy to see."
+        ]
+      },
+      {
+        id: "measure",
+        title: "Check proportions without a grid",
+        paragraphs: [
+          "Press R and drag a line across the picture to read its length and angle. That’s free. In Pro with Reference you can measure a head, choose Set as Unit, and read every other length in heads."
+        ],
+        figure: scene("measure-proportions-photo-mac", "An arctic fox in Arras with a measuring line that reads 2.54 times the unit", "The head is the unit here. From ears to paws, this fox is 2.54 heads tall."),
+        links: [{ href: "/reference", label: "See all the drawing tools" }]
+      }
+    ]
+  },
+  "value-study-from-photo-mac": {
+    title: "Make a Value Study from a Photo on Mac",
+    description: "Turn a photo into two, three, four or five flat values on your Mac and see its light and dark shapes before you start painting. Two values are free.",
+    published: "2027-01-01",
+    updated: "2027-01-01",
+    ...scene("value-study-from-photo-mac", "A macaw photo beside the same photo reduced to five, four, three and two values", "One photo in five, four, three and two values, all from Arras."),
+    quickAnswer: "Add the photo to Arras and open Reference. Press V to step from the original to grayscale, values and squint. Two values, also called notan, is free and has a threshold slider. Three, four and five values come with Pro with Reference.",
+    howToName: "How to make a value study from a photo on a Mac",
+    sections: [
+      {
+        id: "make",
+        title: "Make the study",
+        paragraphs: [
+          "Value means how light or dark a color is. A yellow feather and a pale blue sky can share the same value, which is hard to believe until the color is gone."
+        ],
+        steps: [
+          { name: "Add the photo", text: "Install Arras free from the Mac App Store and drag your photo onto its menu bar icon." },
+          { name: "Open Reference", text: "Click Reference in the sidebar of the Arras window and select the photo." },
+          { name: "Choose Values", text: "Start with 2. Everything turns black or white." },
+          { name: "Move the slider", text: "Drag Threshold until the subject still reads as one clear shape. With three or more values, the slider is called Balance and moves every boundary together." }
+        ]
+      },
+      {
+        id: "read",
+        title: "What to look for",
+        paragraphs: [
+          "Look at the macaw above. In two values, its beak, wing and crown join into one dark shape, and the yellow chest disappears into the light. You could recognize the bird from that alone, so the composition works.",
+          "With three values, the background gets a middle tone. With four, the chest turns gray and separates from the white cheek. If a photo is a muddle in two values, try another crop before you paint it."
+        ]
+      },
+      {
+        id: "how-many",
+        title: "How many values to use",
+        paragraphs: [
+          "Arras splits the photo by perceived lightness, so the steps follow how light each color looks to you."
+        ],
+        table: {
+          head: ["Values", "Use it for"],
+          rows: [
+            ["Two", "Thumbnails, and choosing between photos"],
+            ["Three", "Blocking in light, middle and dark"],
+            ["Four or five", "A plan to keep beside you as you paint"]
+          ]
+        }
+      },
+      {
+        id: "squint",
+        title: "Squint without squinting",
+        paragraphs: [
+          "Squint blurs the detail away and keeps the color, much like half-closing your eyes. Use it near the end, when you’re tempted to paint every feather. Grayscale keeps the detail and drops the color. Both are free."
+        ],
+        figure: scene("study-views-mac", "The same photo in three Arras windows set to grayscale, squint and four values", "Grayscale, Squint and four Values, side by side.")
+      },
+      {
+        id: "paint",
+        title: "Keep it beside your painting",
+        paragraphs: [
+          "The Study Window in Pro with Reference floats above your painting app with every view one key away. Point the color picker at any part of the photo to read its value from 0 for black to 100 for white, even while you’re looking at it in gray.",
+          "Only need a gray copy of the picture? Preview can do that. Choose Tools → Adjust Color and drag Saturation to the left."
+        ],
+        links: [
+          { href: "/reference", label: "See Reference for artists and designers" },
+          { href: "/guides/grid-over-photo-for-drawing-mac", label: "Put a grid over the same photo" }
+        ]
+      }
+    ]
+  },
+  "gesture-drawing-with-your-own-photos": {
+    title: "Gesture Drawing with Your Own Photos on Mac",
+    description: "Time your sketches with photos you choose, from 30 seconds to 10 minutes each. Free on your Mac, works offline, with a 15-minute session to start with.",
+    published: "2027-01-01",
+    updated: "2027-01-01",
+    ...scene("gesture-drawing-your-own-photos-mac", "Timed drawing in Arras, with the session settings beside a running pose", "Choose a session, press Start, and the next photo appears when the time is up."),
+    quickAnswer: "Add your photos to Arras, open Reference and click Timed Drawing. Choose 30 seconds, 1, 2, 5 or 10 minutes, pick how many photos to draw and press Start. It’s free, it works offline and your photos stay on your Mac.",
+    howToName: "How to run a timed gesture drawing session with your own photos",
+    sections: [
+      {
+        id: "start",
+        title: "Set up a session",
+        paragraphs: [
+          "Every photo you’ve added to Arras on its own can be in the session. Pictures inside a collage are left out."
+        ],
+        steps: [
+          { name: "Add your photos", text: "Get Arras free from the Mac App Store, choose Add → Add Photos or Videos and select ten or more pictures." },
+          { name: "Open the timer", text: "Click Reference in the sidebar, then Timed Drawing." },
+          { name: "Choose the time", text: "Pick a time per photo, then 5, 10, 20 or all of them." },
+          { name: "Press Start", text: "Space pauses. ← and → move between photos. The clock turns orange for the last five seconds." }
+        ]
+      },
+      {
+        id: "fifteen",
+        title: "A 15-minute session to try",
+        paragraphs: [
+          "Draw ten photos at 30 seconds each. Don’t rub anything out. You only have time for the tilt of the shoulders and where the weight sits, and that’s the exercise.",
+          "Then draw five photos at two minutes each. Start with the same quick lines and use the extra time for the big shapes of the head, ribs and hips. Turn on Chime between photos so you can keep your eyes on the paper."
+        ]
+      },
+      {
+        id: "photos",
+        title: "Which photos to use",
+        paragraphs: [
+          "Pick pictures where you can see the whole body and something is happening: a friend mid-throw, a dog shaking off water, a dancer, a market stall. Hands and faces can have a session of their own.",
+          "Use photos you took, or ones you’re allowed to use. To keep your desktop clear, hide the widgets once they’re added. They’ll still be there under Reference."
+        ]
+      },
+      {
+        id: "classes",
+        title: "Sessions that get longer as you go",
+        paragraphs: [
+          "Pro with Reference has three ready-made classes. Each one starts quickly and slows down."
+        ],
+        table: {
+          head: ["Class", "Poses", "Time"],
+          rows: [
+            ["Warm-up", "10 × 30 sec, 5 × 1 min", "10 minutes"],
+            ["Class", "8 × 30 sec, 4 × 1 min, 2 × 5 min, 1 × 10 min", "28 minutes"],
+            ["Long study", "4 × 1 min, 2 × 5 min, 1 × 15 min, 1 × 30 min", "59 minutes"]
+          ]
+        },
+        links: [{ href: "/reference", label: "See the drawing classes" }]
+      },
+      {
+        id: "harder",
+        title: "Make the same photos harder",
+        paragraphs: [
+          "Run the set again with Mirror turned on and the poses feel new. Turn on Grayscale to draw light and dark without the color pulling at you. With Pro with Reference, keep a board for hands, one for animals and one for people, then run a session from whichever you need."
+        ],
+        links: [{ href: "/guides/value-study-from-photo-mac", label: "Study light and dark in a photo" }]
+      }
+    ]
+  },
+  "hex-color-from-image-on-mac": {
+    title: "Get a Hex Color from an Image on Mac",
+    description: "Read the hex code of any color on your Mac screen with Digital Color Meter, or copy a six-color palette from a photo with Arras. Both are free.",
+    published: "2027-01-01",
+    updated: "2027-01-01",
+    ...scene("hex-color-from-photo-mac", "The Arras color picker reading #D3554E from a tulip photo beside a poster that uses the same red", "The red in the poster came from the tulip."),
+    quickAnswer: "Open Digital Color Meter, which is already on your Mac. Choose View → Display Values → as Hexadecimal, point at the color and press Shift-Command-C to copy it. To get several colors from a photo, open it in Arras under Reference and click a color in the palette to copy its hex code.",
+    howToName: "How to get a hex color from an image on a Mac",
+    sections: [
+      {
+        id: "digital-color-meter",
+        title: "One color: Digital Color Meter",
+        paragraphs: [
+          "This works on anything you can see, including websites and video."
+        ],
+        steps: [
+          { name: "Open it", text: "Press Command-Space, type Digital Color Meter and press Return." },
+          { name: "Show hex codes", text: "Choose View → Display Values → as Hexadecimal." },
+          { name: "Choose sRGB", text: "Set the pop-up menu in the window to Display in sRGB. Web and most design tools use it." },
+          { name: "Copy the color", text: "Point at the color and press Shift-Command-C. Press Command-L first if you want to hold the position." }
+        ],
+        links: [{ href: "https://support.apple.com/guide/digital-color-meter/welcome/mac", label: "Apple’s Digital Color Meter guide" }]
+      },
+      {
+        id: "palette",
+        title: "A whole palette: Arras",
+        paragraphs: [
+          "Picking colors from a photo one pixel at a time usually gives you near misses. Arras looks at the whole picture and shows six colors from it."
+        ],
+        steps: [
+          { name: "Add the photo", text: "Get Arras free from the Mac App Store and drag your photo onto its menu bar icon." },
+          { name: "Open Reference", text: "Click Reference in the sidebar of the Arras window and select the photo." },
+          { name: "Click a color", text: "Its hex code is copied. Paste it into Figma, Canva or your CSS." }
+        ]
+      },
+      {
+        id: "exact",
+        title: "An exact spot in the photo",
+        paragraphs: [
+          "The color picker in Pro with Reference always reads the photo’s original colors, even while you’re viewing it in gray. It averages a small square of pixels, so a speck of noise doesn’t end up as your brand color. Click the code to copy it.",
+          "Beside each code is its value, from 0 for black to 100 for white. Two colors with close values will be hard to read on top of each other, so look for a wide gap between your text and its background."
+        ],
+        links: [{ href: "/reference", label: "See the color picker" }]
+      },
+      {
+        id: "different",
+        title: "Why the same color gives two codes",
+        paragraphs: [
+          "Mac screens can show more colors than a typical web image uses, so macOS converts each one for your display. Digital Color Meter starts out showing the display’s own numbers. Choose Display in sRGB and they should land much closer to the code in the file.",
+          "Night Shift and True Tone change how a color looks to you. Turn them off before you choose colors by eye."
+        ]
+      },
+      {
+        id: "use",
+        title: "Use the color in Pages or Keynote",
+        paragraphs: [
+          "Open the Colors window, click the sliders at the top and choose RGB Sliders. Paste the code into Hex Color # and press Return. Drag the color into the swatches at the bottom to keep it for next time."
+        ],
+        links: [{ href: "/guides/keep-references-on-top-of-figma", label: "Keep the photo beside your design" }]
       }
     ]
   },
@@ -1180,10 +1577,8 @@ export const guides = {
   "open-pur-file-on-mac": {
     title: "Open a PureRef .pur File on Mac",
     description: "Open a .pur board with PureRef for Mac, or bring its embedded PNG and JPEG pictures into an Arras board. What each one keeps, and what it leaves out.",
-    updated: "2026-12-29",
-    image: "appearance",
-    alt: "Independently shaped photo references and transparent collages on a real Mac desktop",
-    caption: "Reference pictures placed on a Mac desktop with Arras.",
+    updated: "2027-01-01",
+    ...scene("design-reference-board-mac", "A Reference board with five pictures and a color palette in the Arras window on a Mac", "A Reference board in Arras. Import a .pur file and its pictures arrive on a board like this one."),
     quickAnswer: "A .pur file is a PureRef board, so PureRef for Mac opens it complete, with its layout and notes. Arras Pro with Reference can import the PNG and JPEG pictures stored inside a .pur file onto a board of its own. It doesn’t import the layout, drawings or text notes.",
     howToName: "How to import pictures from a .pur file into Arras",
     sections: [

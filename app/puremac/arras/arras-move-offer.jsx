@@ -12,5 +12,5 @@ function subscribe() {
 export default function ArrasMoveOffer({ className }) {
   const active = useSyncExternalStore(subscribe, () => isArrasMoveOfferActive(), () => false);
   if (!active) return null;
-  return <p className={className}>Moving from the direct download? Check Move to App Store… for the migration offer through January 4, 2027.</p>;
+  return <p className={className}>Moving from the GitHub download? Version 2.6.0 has a Redeem 20% Off… button for Arras Pro, through January 4, 2027.</p>;
 }

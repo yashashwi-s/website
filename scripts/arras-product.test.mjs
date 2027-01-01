@@ -54,7 +54,9 @@ test("Store answers describe the free app, Arras Pro, early buyers and the final
   assert.match(faqs["direct-edition"], /final direct-download release.*never locked/);
   assert.match(faqs["app-store-library"], /removes nothing/);
   assert.doesNotMatch(Object.values(faqs).join(" "), /20% off|Living Portrait|Shared Frames/);
-  assert.match(faqs["reference-boards"], /\$4\.99 for the upgrade/);
+  const { reference, upgrade } = fallback.appStore.inAppPurchases;
+  assert.ok(faqs["reference-boards"].includes(`Pro with Reference is $${purchasePrice(reference)} and the Reference Upgrade is $${purchasePrice(upgrade)}`));
+  assert.doesNotMatch(faqs["reference-boards"], /undefined|12\.99/);
   const notLive = structuredClone(fallback);
   notLive.appStore.status = "in-review";
   assert.deepEqual(getArrasStoreFaqs(notLive), []);
@@ -291,11 +293,11 @@ test("installation leads with the Mac App Store and keeps the final direct downl
   assert.match(installation.faqAnswer[1], new RegExp(installation.explanation.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
 });
 
-test("US prices switch together on January 5, 2027", () => {
+test("Pro with Reference and the upgrade rise on January 5, 2027 and Arras Pro does not", () => {
   const { pro, reference, upgrade } = fallback.appStore.inAppPurchases;
   const at = iso => [pro, reference, upgrade].map(item => purchasePrice(item, new Date(iso)));
   assert.deepEqual(at("2027-01-04T23:59:59Z"), ["9.99", "14.99", "4.99"]);
-  assert.deepEqual(at("2027-01-05T00:00:00Z"), ["12.99", "19.99", "6.99"]);
+  assert.deepEqual(at("2027-01-05T00:00:00Z"), ["9.99", "19.99", "6.99"]);
 });
 
 test("remote product metadata does not overwrite reviewed website telemetryDisclosure", async () => {
