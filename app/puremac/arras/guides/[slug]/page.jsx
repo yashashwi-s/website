@@ -18,7 +18,9 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const guide = Object.hasOwn(guides, slug) ? guides[slug] : null;
   if (!guide) notFound();
-  return supportMetadata(`guides/${slug}`, `${guide.title} | Arras`, guide.description, { ogImage: guide.social });
+  // Google shows the site name above each result, so a long title can do without it.
+  const title = guide.title.length > 52 ? guide.title : `${guide.title} | Arras`;
+  return supportMetadata(`guides/${slug}`, title, guide.description, { ogImage: guide.social });
 }
 
 export default async function GuidePage({ params }) {
