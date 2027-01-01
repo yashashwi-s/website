@@ -37,6 +37,12 @@ const publicPaths = [
     "photo-frames-for-mac-desktop",
     "decorate-mac-desktop",
     "widget-apps-for-mac",
+    "keep-references-on-top-of-figma",
+    "reference-image-apps-for-mac",
+    "grid-over-photo-for-drawing-mac",
+    "value-study-from-photo-mac",
+    "gesture-drawing-with-your-own-photos",
+    "hex-color-from-image-on-mac",
   ].map(slug => `/guides/${slug}`),
   ...[
     "apple-photos-widget",
@@ -175,7 +181,7 @@ for (const field of ["title", "description"]) {
 }
 const homeAnchors = anchors(pages["/"].html);
 const websiteStoreUrl = product.appStore.customProductPages.website;
-check(homeAnchors.some(link => link.href === websiteStoreUrl && link.text.includes("Get Arras, free on the Mac App Store")), "Homepage main button must open the website custom product page");
+check(homeAnchors.some(link => link.href === websiteStoreUrl && link.name.includes("Get Arras, free on the Mac App Store")), "Homepage main button must open the website custom product page");
 check(homeAnchors.some(link => link.href === product.repositoryUrl && /Source code on GitHub/.test(link.text)), "Homepage needs the secondary Source code on GitHub link");
 check(homeAnchors.some(link => link.href === product.appStore.customProductPages.moveFromDirect), "Homepage needs the move-from-direct App Store link for direct-download users");
 for (const path of Object.keys(pages)) check(!/20% off|US\$7\.99/.test(pages[path].text), `${path}: the time-limited move offer must not be server-rendered`);

@@ -8,8 +8,8 @@ import { collagePages } from "./macbook-collage-maker/localized-pages";
 import { launchDate, launchPages, launchAssets as shots } from "./launch-data";
 
 const SITE_URL = arrasCanonicalUrl;
-// When the homepage content last changed.
-const HOME_UPDATED = "2026-12-31";
+// When the homepage, Pro and Reference pages last changed.
+const HOME_UPDATED = "2027-01-01";
 const COLLAGE_MAKER_UPDATED = "2026-12-31";
 const GUIDES_UPDATED = Object.values(guides).reduce(
   (latest, { updated }) => updated && updated > latest ? updated : latest,
@@ -26,7 +26,7 @@ export default async function sitemap() {
   const gallery = {
     "iphone-ipad": [shots.phone, shots.tablet, shots.crop, shots.looks, shots.note, shots.standby, shots.slideshow, shots.wide, shots.inbox],
     pro: [shots.event, shots.snow, shots.lab, shots.styles, shots.frame, shots.sync, shots.lights],
-    reference: [shots.boards, shots.study, shots.reference, shots.notan, shots.values, shots.picker, shots.unit, shots.grid, shots.classes],
+    reference: [shots.boards, shots.study, ...["reference-beside-canvas-mac", "design-references-beside-work-mac", "value-study-from-photo-mac", "hex-color-from-photo-mac", "measure-proportions-photo-mac", "grid-over-photo-for-drawing-mac", "gesture-drawing-your-own-photos-mac"].map(name => ({ src: `/puremac/arras/2.6/${name}.webp` }))],
   };
   return [
     {
@@ -37,7 +37,7 @@ export default async function sitemap() {
       images: [shots.film.poster, shots.devices.src, shots.mac.src, shots.window.src, shots.controls.src, shots.boards.src, shots.inbox.src].map(path => SITE_URL + path),
     },
     ...Object.keys(launchPages).map(path => ({
-      url: `${SITE_URL}/${path}`, lastModified: launchDate, changeFrequency: "monthly", priority: 0.9,
+      url: `${SITE_URL}/${path}`, lastModified: path === "iphone-ipad" ? launchDate : HOME_UPDATED, changeFrequency: "monthly", priority: 0.9,
       images: gallery[path].map(asset => SITE_URL + asset.src),
     })),
     { url: `${SITE_URL}/photo-widget-mac`, lastModified: "2027-01-01", changeFrequency: "monthly", priority: 0.9, images: ["macbook-photo-wall", "photo-widget-sizes", "photo-frames-mac", "folder-slideshow-mac", "photo-widgets-beside-work-mac"].map(name => `${SITE_URL}/puremac/arras/2.6/${name}.webp`) },

@@ -8,7 +8,12 @@ export const metadata = supportMetadata("changelog", "Arras 2.6 Changelog | Free
 export default async function ChangelogPage() {
   const links = await getArrasLinks();
   return <SupportPage links={links} active="changelog" label="Published updates" title="What’s new in Arras." intro="Arras is now free on the Mac App Store. From 2.6.0, new features ship through the App Store."
-    sections={[["v260", "2.6.0"], ["v253", "2.5.3"], ["v252", "2.5.2"], ["v251", "2.5.1"], ["v250", "2.5.0"]]}>
+    sections={[["v261", "2.6.1"], ["v260", "2.6.0"], ["v253", "2.5.3"], ["v252", "2.5.2"], ["v251", "2.5.1"], ["v250", "2.5.0"]]}>
+    <section id="v261">
+      <h2>2.6.1 · January 1, 2027</h2>
+      <p>Googly Eyes and 3D Depth now keep following your pointer in Low Power Mode and on a low battery.</p>
+      <p>Enjoying Arras? There’s a Rate Arras button in Settings → About. This version is on the Mac App Store only.</p>
+    </section>
     <section id="v260">
       <h2>2.6.0</h2>
       <p><strong>Mac App Store edition.</strong> Arras is now free on the Mac App Store as Arras: Photo Widgets. Photo, GIF, Live Photo and video widgets, editable collages, slideshows, linked folders and Photos albums, frames, layers, snapping and backups cost nothing. New free Googly Eyes finds the faces of people and pets on your Mac, follows the pointer and wobbles when you drag and drop a photo.</p>

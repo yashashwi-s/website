@@ -35,10 +35,10 @@ function check(condition, message) {
 const websiteStoreUrl = metadata.appStore?.customProductPages?.website;
 check(metadata.appStore?.status === "live" && metadata.appStore.price.free === true && Number(metadata.appStore.price.amount) === 0, "Arras 2.6.0 is free on the Mac App Store");
 check(metadata.appStore?.listingName === "Arras: Photo Widgets" && metadata.appStore?.subtitle === "Picture frames for your screen", "The Store listing name and subtitle must match App Store Connect");
-check(metadata.appStore?.inAppPurchases?.pro?.priceUSD === "9.99" && metadata.appStore.inAppPurchases.pro.type === "one-time", "Arras Pro must be US$9.99 once");
+check(metadata.appStore?.inAppPurchases?.pro?.priceUSD === "9.99" && !metadata.appStore.inAppPurchases.pro.priceAfterLaunchUSD && metadata.appStore.inAppPurchases.pro.type === "one-time", "Arras Pro must be US$9.99 once, with no later increase");
 check(Boolean(websiteStoreUrl) && new URL(websiteStoreUrl).searchParams.get("ppid") && new URL(websiteStoreUrl).searchParams.get("ct") === "website", "The website custom product page must carry its ppid and website campaign");
 check(sources.client.includes("getArrasWebsiteStoreUrl(product)") && sources.client.includes("Get Arras, free on the Mac App Store") && sources.client.includes("Source code on GitHub"), "Homepage CTAs must lead with the free Mac App Store listing and the GitHub source");
-check(sources.client.includes("ArrasNextPreview"), "Homepage should keep the What's cooking preview section");
+check(!sources.client.includes("ArrasNextPreview"), "Homepage must describe the app people can get today, not widgets from a future version");
 check(sources.client.includes("ArrasMoveOffer") && !/20% off/.test(`${sources.page}${sources.client}${sources.faqs}${sources.llms}`), "The time-limited move offer must only render through its client-side date gate");
 check(!/\/blob\/v\d+\.\d+\.\d+\/FEATURES\.md/.test(`${sources.faqs} ${sources.faqData}`), "Current feature documentation must not pin a historical release tag");
 

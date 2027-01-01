@@ -77,14 +77,14 @@ export function MobileStory() {
 }
 
 export default function ReferenceStory() {
-  return <section className="upcoming" aria-label="Reference for artists">
+  return <section className="upcoming" aria-label="Reference for artists and designers">
     <div className="ar-wrap"><article id="reference" className="reference-preview">
       <div className="upcoming-copy">
-        <p className="upcoming-label">For artists · Mac</p>
+        <p className="upcoming-label">For artists and designers · Mac</p>
         <h2>Arras <em>Reference.</em></h2>
-        <p>Build a board from pictures, a folder or images inside a PureRef (.pur) file. Float the whole board above your drawing app on Mac. Put it away in a click.</p>
-        <p>Try a grid, grayscale or two-value notan free on Mac. Pro with Reference adds the floating Study Window, boards, color picking and drawing classes.</p>
-        <a href="/reference">See the artist’s workflow →</a>
+        <p>Build a board from pictures, a folder or images inside a PureRef (.pur) file. Float the whole board above Photoshop, Figma or your drawing app. Put it away in a click.</p>
+        <p>Floating a picture is free, and so are the grid, the palette and two-value notan. Pro with Reference adds the Study Window, boards, color picking and drawing classes.</p>
+        <a href="/reference">See Reference →</a>
       </div>
       <img className="launch-visual" {...launchAssets.boards} loading="lazy" />
     </article></div>

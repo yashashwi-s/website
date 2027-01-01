@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import { arrasCanonicalUrl, arrasProduct } from "@/data/arras-product";
 import { getArrasWebsiteStoreUrl, purchasePrice } from "@/lib/arras-installation.mjs";
 import { ArrasNavigation, ArrasFooter } from "./arras-navigation";
@@ -23,7 +24,7 @@ export function Badge({product = arrasProduct}) {
 
 const coverage = {
   pro: "All 12 Mac decorations, Film Lab, Hanging Frames, Frame Materials and more. Will also cover Pro on iPhone when Arras arrives there.",
-  reference: "Everything in Pro, plus Mac boards, .pur import and Study Window. Study three to five values, sample colors, compare proportions, add square grids and diagonals or run a drawing class. Will also cover iPad when Arras arrives there.",
+  reference: "For artists and designers. Everything in Pro, plus reference boards, .pur import, the floating Study Window, value studies, a color picker and drawing classes. Will also cover iPad when Arras arrives there.",
   upgrade: "For people who already own Arras Pro. Adds everything in Pro with Reference without buying Pro again.",
 };
 
@@ -48,9 +49,61 @@ export function Pricing({product = arrasProduct, full = false}) {
       {items.map(item => <div key={item.name}>
         <dt>{item.name} <span>${item.price}</span></dt>
         <dd>{item.description}</dd>
-        {item.price !== item.priceAfterLaunchUSD && <dd className="launch-rise">${item.priceAfterLaunchUSD} from January 5, 2027</dd>}
+        {item.priceAfterLaunchUSD && item.price !== item.priceAfterLaunchUSD && <dd className="launch-rise">${item.priceAfterLaunchUSD} from January 5, 2027</dd>}
       </div>)}
     </dl>
+  </section>;
+}
+
+// Each row names the first tier that includes it: 0 free, 1 Arras Pro, 2 Pro with Reference.
+const tierRows = [
+  ["On your desktop", [
+    ["Photos, GIFs, Live Photos and videos", 0],
+    ["Collages and slideshows", 0],
+    ["Pictures that float above other windows", 0],
+    ["Linked Finder folders and Photos albums", 0],
+    ["Saved Setups and backups", 0],
+    ["Classic Googly Eyes and Flip Over", 0],
+  ]],
+  ["Frames and effects", [
+    ["12 Desktop Decorations, with a few free each season", 1],
+    ["Film Lab with six film stocks", 1],
+    ["Six frame materials and five ways to hang a photo", 1],
+    ["Stickers cut from your photos, and 3D Depth", 1],
+    ["More Googly Eyes styles", 1],
+    ["Notes on the back of a photo", 1],
+    ["Setups that switch with Focus, time or appearance", 1],
+  ]],
+  ["Drawing and design", [
+    ["Grid, grayscale, two-value notan, squint and mirror", 0],
+    ["Six-color palette and measuring", 0],
+    ["Timed drawing, 30 seconds to 10 minutes a photo", 0],
+    ["Study Window that floats beside full-screen apps", 2],
+    ["Boards of up to 200 pictures, with .pur import", 2],
+    ["Studies in three, four or five values", 2],
+    ["Color picker with hex code and value", 2],
+    ["Square grid, diagonals and measuring in units", 2],
+    ["Drawing classes that build to longer poses", 2],
+  ]],
+];
+
+export function TierTable({product = arrasProduct}) {
+  const { pro, reference } = product.appStore.inAppPurchases;
+  const tiers = [["Free", "$0"], ["Pro", `$${purchasePrice(pro)}`], ["Pro with Reference", `$${purchasePrice(reference)}`]];
+  return <section className="ar-wrap tier-table" id="compare">
+    <h2>What you get <em>with each.</em></h2>
+    <table>
+      <thead><tr><th scope="col"><span className="tier-hidden">Feature</span></th>
+        {tiers.map(([name, price]) => <th key={name} scope="col">{name}<span>{price}</span></th>)}</tr></thead>
+      {tierRows.map(([group, rows]) => <tbody key={group}>
+        <tr><th scope="rowgroup" colSpan={4}>{group}</th></tr>
+        {rows.map(([feature, from]) => <tr key={feature}><th scope="row">{feature}</th>
+          {tiers.map(([name], tier) => <td key={name}>{tier >= from
+            ? <><Check size={20} aria-hidden="true" /><span className="tier-hidden">Included</span></>
+            : <><span aria-hidden="true">–</span><span className="tier-hidden">Not included</span></>}</td>)}</tr>)}
+      </tbody>)}
+    </table>
+    <p>Prices are one-time, in US dollars. Already own Arras Pro? The Reference Upgrade adds the last column.</p>
   </section>;
 }
 

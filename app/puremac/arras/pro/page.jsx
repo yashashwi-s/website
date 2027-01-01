@@ -1,6 +1,6 @@
 import { arrasProduct } from "@/data/arras-product";
 import { getArrasAppStoreOffer, getArrasWebsiteStoreUrl } from "@/lib/arras-installation.mjs";
-import { LaunchPage, launchMetadata, Pricing } from "../launch";
+import { LaunchPage, launchMetadata, Pricing, TierTable } from "../launch";
 import { launchAssets } from "../launch-data";
 import { FeatureClip } from "../arras-demo";
 import HeroImage from "../hero-image";
@@ -11,9 +11,10 @@ export const metadata = launchMetadata("pro");
 export default function ProPage() {
   const offer = getArrasAppStoreOffer(arrasProduct);
   return <LaunchPage path="pro" title={<>Arras Pro. <em>Make it yours.</em></>}
-    intro="Pin a print to your desktop with washi tape. Watch snow settle on its frame. Buy once, with no subscription. Choose Pro with Reference for advanced study tools."
+    intro="Pin a print to your desktop with washi tape. Watch snow settle on its frame. Buy once, with no subscription. Draw or design? Pro with Reference adds boards and study tools."
     visual={<HeroImage shot={launchAssets.event} className="launch-visual" fetchPriority="high" />}>
     <Pricing full />
+    <TierTable />
     {offer?.pro && <ProShowcase pro={offer.pro} version={arrasProduct.publicRelease.version} storeUrl={getArrasWebsiteStoreUrl(arrasProduct)} />}
     <section className="ar-wrap launch-pair">
       <article>

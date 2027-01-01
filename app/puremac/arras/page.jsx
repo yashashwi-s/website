@@ -15,7 +15,7 @@ import { ARRAS_SUPPORT_EMAIL } from "@/lib/arras-support.mjs";
 const SITE_URL = arrasCanonicalUrl;
 const ARRAS_URL = SITE_URL;
 const OFFICIAL_DMG_URL = `${arrasProduct.repositoryUrl}/releases/latest/download/Arras.dmg`;
-const CONTENT_UPDATED_AT = "2026-12-31";
+const CONTENT_UPDATED_AT = "2027-01-01";
 const TITLE = "Photo Widgets for Mac, Uncropped on Your Desktop | Arras";
 const DESCRIPTION =
   "Put photos on your Mac desktop without cropping them. Make collages, play slideshows and float reference images. Free on the Mac App Store.";
@@ -142,7 +142,7 @@ function ArrasJsonLd({ release, downloads, dateModified, product }) {
         name: item.name,
         description: "One-time in-app purchase. " + item.description,
         price: item.price,
-        ...(item.price !== item.priceAfterLaunchUSD && { priceValidUntil: "2027-01-04" }),
+        ...(item.priceAfterLaunchUSD && item.price !== item.priceAfterLaunchUSD && { priceValidUntil: "2027-01-04" }),
         priceCurrency: "USD",
         availability: "https://schema.org/InStock",
         url: storeOffer.url,

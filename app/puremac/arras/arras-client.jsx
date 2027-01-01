@@ -10,7 +10,6 @@ import ArrasDemo, { FeatureClip } from "./arras-demo";
 import ArrasStar from "./arras-star";
 import ArrasAnswer from "./arras-answer";
 import ArrasCommunity from "./arras-community";
-import ArrasNextPreview from "./arras-next-preview";
 import ArrasMoveOffer from "./arras-move-offer";
 import { ArrasDownloadLink } from "./arras-attribution";
 import { comparisons } from "./vs/comparison-data";
@@ -171,7 +170,6 @@ export default function ArrasClient({ downloads, stars, links, product }) {
         </div>
       </section>
       <Install {...{ product, storeUrl, storeOffer, stars, downloads, links }} />
-      <ArrasNextPreview storeOffer={storeOffer} storeUrl={storeUrl} />
       <ArrasFooter links={links} />
     </main>
   );
