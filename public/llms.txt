@@ -8,9 +8,9 @@
 - [GitHub](https://github.com/yashashwi-s): Public source repositories and contributions.
 
 ## Featured Project: Arras
-- Arras 2.6 supports Mac, iPhone and iPad in one listing. See https://tryarras.tech/iphone-ipad for framed widgets, https://tryarras.tech/reference for artist tools and https://tryarras.tech/pro for prices and purchase eligibility.
+- Arras 2.6 is for Mac. Arras for iPhone and iPad is coming soon and cannot be downloaded yet. See https://tryarras.tech/reference for artist tools and https://tryarras.tech/pro for prices and purchase eligibility.
 - [Arras desktop photo widgets for Mac](https://tryarras.tech/): The portfolio's primary project. Uncropped photos, editable collages, slideshows, placement layers, linked Photos albums and folders, GIF/APNG, Live Photo and muted video widgets, reference tools, saved desktop setups and Googly Eyes.
-- [Arras: Photo Widgets for Mac, iPhone and iPad](https://apps.apple.com/app/id6824271927): Free. Optional Arras Pro is a one-time purchase; local prices may vary. Apple manages updates, the app is sandboxed, and it collects no data. Version 2.6.0 is the final direct-download release; new features ship only in the App Store edition.
+- [Arras: Photo Widgets for Mac](https://apps.apple.com/app/id6824271927): Free. Optional Arras Pro is a one-time purchase; local prices may vary. Apple manages updates, the app is sandboxed, and it collects no data. Version 2.6.0 is the final direct-download release; new features ship only in the App Store edition.
 - [Arras support](https://tryarras.tech/support): Setup, moving a library from the direct download, and Arras Pro help from the developer.
 - [Arras source and GitHub stars](https://github.com/yashashwi-s/Arras): MIT-licensed source, release history and the repository's Star action.
 
