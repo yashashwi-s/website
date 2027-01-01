@@ -23,8 +23,8 @@ export function Badge({product = arrasProduct}) {
 }
 
 const coverage = {
-  pro: "All 12 Mac decorations, Film Lab, Hanging Frames, Frame Materials and more. Will also cover Pro on iPhone when Arras arrives there.",
-  reference: "For artists and designers. Everything in Pro, plus reference boards, .pur import, the floating Study Window, value studies, a color picker and drawing classes. Will also cover iPad when Arras arrives there.",
+  pro: "All 12 Mac decorations, Film Lab, Hanging Frames, Frame Materials and more. Will also cover iPhone and iPad when Arras arrives there.",
+  reference: "For artists and designers. Everything in Pro, plus reference boards, .pur import, the floating Study Window, value studies, a color picker and drawing classes. Will also add the Reference tab on iPad when Arras arrives there.",
   upgrade: "For people who already own Arras Pro. Adds everything in Pro with Reference without buying Pro again.",
 };
 
@@ -113,7 +113,7 @@ export function SyncPrivacy() {
     <div>
     <article><p className="launch-kicker">Coming soon · iCloud sync</p><h2>From your pocket <em>to your desk.</em></h2>
       <p>When Arras arrives on iPhone and iPad, turn on Sync with iCloud to bring photos, looks, names, notes and crops along. On Mac, incoming pictures will appear under Add → From iPhone &amp; iPad…</p>
-      <a href="/pro">Will need Pro on Mac and iPhone, Pro with Reference on iPad →</a></article>
+      <a href="/pro">Sync will need Arras Pro →</a></article>
     <article><h3>Local by default</h3>
       <p>No Arras account, ads or tracking. Photos stay on your device unless you choose to sync through your private iCloud database. The App Store app collects no data.</p>
       <a href="/security">Read about storage and permissions →</a></article>

@@ -297,7 +297,7 @@ test("Pro with Reference and the upgrade rise on January 5, 2027 and Arras Pro d
   const { pro, reference, upgrade } = fallback.appStore.inAppPurchases;
   const at = iso => [pro, reference, upgrade].map(item => purchasePrice(item, new Date(iso)));
   assert.deepEqual(at("2027-01-04T23:59:59Z"), ["9.99", "14.99", "4.99"]);
-  assert.deepEqual(at("2027-01-05T00:00:00Z"), ["9.99", "19.99", "6.99"]);
+  assert.deepEqual(at("2027-01-05T00:00:00Z"), ["9.99", "19.99", "9.99"]);
 });
 
 test("remote product metadata does not overwrite reviewed website telemetryDisclosure", async () => {

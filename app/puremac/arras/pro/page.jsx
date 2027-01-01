@@ -37,7 +37,7 @@ export default function ProPage() {
       <article>
         <p className="launch-kicker">Coming soon · iPad</p>
         <h2>A frame <em>of its own.</em></h2>
-        <p>Give a print a walnut border. Set up a full-screen slideshow, or open Reference to sample a color, measure in units or run a full-screen drawing class.</p>
+        <p>Arras Pro will cover your iPad too. Give a print a walnut border, or set up a full-screen slideshow. Pro with Reference will add a tab where you can sample a color, measure in units or run a full-screen drawing class.</p>
         <a href="/reference">See Reference on Mac →</a>
       </article>
       <div className="shot-row">

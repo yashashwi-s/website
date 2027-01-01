@@ -36,14 +36,14 @@ export default function MobilePage() {
           <img {...shots.standby} loading="lazy" />
           <img {...shots.slideshow} loading="lazy" />
         </div>
-        <p>Pro will add Photo Frame on iPhone. Set the pace of a full-screen slideshow, shuffle the pictures or show a clock.</p>
+        <p>Pro will add Photo Frame on iPhone and iPad. Set the pace of a full-screen slideshow, shuffle the pictures or show a clock.</p>
         <p className="shot-note">The Lock Screen and StandBy picture is an illustration made with real Arras widgets.</p>
       </article>
       <article>
         <h2>More room <em>on iPad.</em></h2>
         <p>Give a landscape the width of an Extra Large widget. Pinch to zoom in on a detail or fit the entire picture in the wide crop.</p>
         <img {...shots.wide} className="launch-visual" loading="lazy" />
-        <p>Every widget size will be free, including Extra Large. So will Plain, Gallery and Instant. Dark, Brass and Walnut will need Pro on iPhone or Pro with Reference on iPad.</p>
+        <p>Every widget size will be free, including Extra Large. So will Plain, Gallery and Instant. Dark, Brass and Walnut will need Pro. One Arras Pro purchase will cover your Mac, iPhone and iPad.</p>
         <a href="/reference">Explore Reference on Mac →</a>
       </article>
     </section>
